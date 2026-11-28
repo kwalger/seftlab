@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download, Printer, FileCheck } from 'lucide-react';
 import { toast } from 'sonner';
+import QRCode from 'qrcode';
 import {
   Dialog,
   DialogContent,
@@ -18,7 +19,26 @@ interface CertificateModalProps {
   labTitle: string;
   skillLevel: string;
   xpEarned: number;
+  /** Stable code printed on the certificate. */
+  certificateId?: string;
+  /** Public page where anyone can confirm the same lab results. */
+  verifyUrl?: string;
   triggerLabel?: string;
+}
+
+/**
+ * Deterministic certificate code for a student + lab (FNV-1a hash).
+ * The same student and lab always produce the same code.
+ */
+export function getCertificateId(username: string, labId: string): string {
+  let hash = 0x811c9dc5;
+  const input = `${username.toLowerCase()}:${labId}`;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  const code = hash.toString(36).toUpperCase().padStart(7, '0').slice(-7);
+  return `SEFT-${labId.slice(0, 3).toUpperCase()}-${code}`;
 }
 
 export function CertificateModal({
@@ -26,9 +46,27 @@ export function CertificateModal({
   labTitle,
   skillLevel,
   xpEarned,
+  certificateId,
+  verifyUrl,
   triggerLabel = 'عرض الشهادة',
 }: CertificateModalProps) {
   const [open, setOpen] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open || !verifyUrl) return;
+    let cancelled = false;
+    QRCode.toDataURL(verifyUrl, { margin: 1, width: 240, color: { dark: '#0A1630', light: '#FFFFFF' } })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, verifyUrl]);
 
   const handleDownloadImage = () => {
     const canvas = document.createElement('canvas');
@@ -85,13 +123,32 @@ export function CertificateModal({
       655
     );
 
-    const dataUrl = canvas.toDataURL('image/png');
-    const link = document.createElement('a');
-    link.download = `SEFT_Lab_Certificate_${labTitle.replace(/\s+/g, '_')}.png`;
-    link.href = dataUrl;
-    link.click();
+    if (certificateId) {
+      ctx.fillStyle = '#0A1630';
+      ctx.font = '600 20px monospace';
+      ctx.fillText(certificateId, 600, 690);
+    }
 
-    toast.success('تم تنزيل الشهادة بصيغة PNG');
+    const finish = () => {
+      const dataUrl = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = `SEFT_Lab_Certificate_${labTitle.replace(/\s+/g, '_')}.png`;
+      link.href = dataUrl;
+      link.click();
+      toast.success('تم تنزيل الشهادة بصيغة PNG');
+    };
+
+    if (qrDataUrl) {
+      const img = new window.Image();
+      img.onload = () => {
+        ctx.drawImage(img, 980, 560, 130, 130);
+        finish();
+      };
+      img.onerror = finish;
+      img.src = qrDataUrl;
+    } else {
+      finish();
+    }
   };
 
   return (
@@ -139,9 +196,49 @@ export function CertificateModal({
             <span>المستوى المحقق: {skillLevel}</span>
             <span>·</span>
             <span className="font-tabular text-[#2F6BFF]">
-              الرصيد: {xpEarned} XP
+              الرصيد: <bdi dir="ltr">{xpEarned} XP</bdi>
             </span>
           </div>
+
+          {(certificateId || verifyUrl) && (
+            <div className="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between">
+              <div className="text-center sm:text-start">
+                {certificateId && (
+                  <p className="text-xs text-[#0A1630]/70 dark:text-[#94A3B8]">
+                    رمز الشهادة:{' '}
+                    <bdi dir="ltr" className="font-mono font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
+                      {certificateId}
+                    </bdi>
+                  </p>
+                )}
+                {verifyUrl && (
+                  <p className="mt-1.5 text-xs text-[#0A1630]/70 dark:text-[#94A3B8]">
+                    للتحقق: امسح الرمز أو افتح{' '}
+                    <a
+                      href={verifyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      dir="ltr"
+                      className="font-mono text-[#2F6BFF] underline-offset-2 hover:underline"
+                    >
+                      {verifyUrl.replace(/^https?:\/\//, '')}
+                    </a>
+                    . تظهر هناك نفس نتائج المختبر.
+                  </p>
+                )}
+              </div>
+              {qrDataUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={qrDataUrl}
+                  alt="رمز QR يفتح صفحة التحقق العامة"
+                  width={96}
+                  height={96}
+                  className="h-24 w-24 shrink-0 rounded-[8px] border border-[#E3E8F0] bg-white p-1"
+                />
+              )}
+            </div>
+          )}
 
           <div className="mt-6 flex items-center justify-between border-t border-[#E3E8F0] pt-4 text-[11px] text-[#0A1630]/60 dark:border-[#1E325C] dark:text-[#94A3B8]">
             <span>منصة SEFT Lab — seftlab.com</span>
