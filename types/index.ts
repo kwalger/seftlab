@@ -1,4 +1,4 @@
-export type LabId = 'accounting' | 'marketing' | 'management' | 'python';
+export type LabId = 'accounting' | 'marketing' | 'management' | 'python' | 'anatomy';
 
 export type UserRole = 'student' | 'teacher' | 'company' | 'admin';
 

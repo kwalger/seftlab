@@ -418,10 +418,11 @@ export function mapFirestoreDocToStudentTalent(
     marketing: toFiniteNumber(rawLabXp.marketing, 0),
     management: toFiniteNumber(rawLabXp.management, 0),
     python: toFiniteNumber(rawLabXp.python, 0),
+    anatomy: toFiniteNumber(rawLabXp.anatomy, 0),
   };
 
   const sumXp =
-    labXp.accounting + labXp.marketing + labXp.management + labXp.python;
+    labXp.accounting + labXp.marketing + labXp.management + labXp.python + labXp.anatomy;
   const totalXp =
     typeof data.totalXp === 'number' && Number.isFinite(data.totalXp)
       ? data.totalXp

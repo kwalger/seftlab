@@ -60,6 +60,10 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
           label: pick('مختبر المحاسبة', 'Accounting Lab'),
           href: '/lab/accounting',
         },
+        {
+          label: pick('المختبر التشريحي', 'Anatomy Lab'),
+          href: '/lab/anatomy',
+        },
       ],
     },
     {

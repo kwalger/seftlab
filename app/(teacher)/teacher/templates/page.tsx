@@ -22,6 +22,7 @@ const LAB_NAMES: Record<LabId, string> = {
   marketing: 'مختبر التسويق الرقمي',
   management: 'مختبر إدارة الأعمال',
   python: 'مختبر البرمجة (Python)',
+  anatomy: 'المختبر التشريحي',
 };
 
 export default function TeacherTemplatesLibraryPage() {

@@ -1,0 +1,2882 @@
+{
+ "FMA5018": {
+  "nameAr": "عظم",
+  "nameLatin": "os",
+  "descriptionAr": "عضو صلب يكوّن جزء من الهيكل العظمي",
+  "descriptionEn": "rigid organ that constitutes part of the endoskeleton of vertebrates",
+  "wikidata": "Q265868",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7474": {
+  "nameAr": "عظم طويل",
+  "nameLatin": "Os longum",
+  "descriptionAr": "هي العظام التي يكون طولها أكثر من عرضها",
+  "descriptionEn": "bone that is longer than it is wide",
+  "wikidata": "Q1512017",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7475": {
+  "nameAr": "عظم قصير",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bones that are as wide as they are long",
+  "wikidata": "Q1568840",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7476": {
+  "nameAr": "عظم مسطح",
+  "nameLatin": "Os planum",
+  "descriptionAr": null,
+  "descriptionEn": "type of bone, whose principal function is either extensive protection or the provision of broad surfaces for muscular attachment",
+  "wikidata": "Q928150",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7477": {
+  "nameAr": "عظام غير منتظمة",
+  "nameLatin": "Os irregulare",
+  "descriptionAr": null,
+  "descriptionEn": "bone of irregular shape",
+  "wikidata": "Q2672189",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7478": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q11744833",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7574": {
+  "nameAr": "ضلع",
+  "nameLatin": "costa",
+  "descriptionAr": "عظمة منحنية طويلة تحيط بالصدر",
+  "descriptionEn": "long curved bone surrounding the chest",
+  "wikidata": "Q196672",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7592": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q7847575",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7593": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503092",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7594": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "rib not directly connected to the sternum; e.g. the 8th to 12th ribs in humans",
+  "wikidata": "Q3772305",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7595": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bone in the human rib cage not connected to the sternum",
+  "wikidata": "Q2304654",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7596": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503095",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7597": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q5454239",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7620": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q12068630",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7638": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51077755",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7749": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51077998",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7776": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51078062",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7830": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51079017",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7857": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503349",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7882": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503374",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7909": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503401",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7957": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503449",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA7987": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503478",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8012": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503503",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8039": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503530",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8066": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503559",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8093": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503588",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8120": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51093562",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8147": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51078161",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8148": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503640",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8175": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503667",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8202": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503699",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8229": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503727",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8256": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503755",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8283": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503782",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8310": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503810",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8337": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q51094520",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8364": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503861",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8391": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503887",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8418": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q7700897",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8445": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503935",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8472": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66503958",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8499": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q5359828",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8515": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the bones forming the human rib cage",
+  "wikidata": "Q7857568",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8531": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66504013",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8532": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66504014",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8533": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66504015",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA8534": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66504016",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9139": {
+  "nameAr": "فقرة صدرية",
+  "nameLatin": "vertebrae thoracicae",
+  "descriptionAr": null,
+  "descriptionEn": "one of the vertebra between the cervical vertebrae and the lumbar vertebrae",
+  "wikidata": "Q578786",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9165": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992872",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9187": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "the second of the thoracic vertebrae in a human",
+  "wikidata": "Q46992873",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9209": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992874",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9248": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992875",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9611": {
+  "nameAr": "عظم فخذ",
+  "nameLatin": "Os femoris",
+  "descriptionAr": "أطول عظام الهيكل العظمي عند الإنسان",
+  "descriptionEn": "femur bone",
+  "wikidata": "Q176503",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9612": {
+  "nameAr": "مشط اليد",
+  "nameLatin": "Metacarpus",
+  "descriptionAr": null,
+  "descriptionEn": "bones of hand",
+  "wikidata": "Q237229",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9613": {
+  "nameAr": "عظم جداري",
+  "nameLatin": "Os parietale",
+  "descriptionAr": null,
+  "descriptionEn": "bone in the human skull which, when joined together, forms the sides and roof of the cranium",
+  "wikidata": "Q16298",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9708": {
+  "nameAr": "عظم الكاحل",
+  "nameLatin": "astragalus",
+  "descriptionAr": null,
+  "descriptionEn": "one of the group of foot bones forming the lower part of the ankle joint",
+  "wikidata": "Q13100",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9710": {
+  "nameAr": "عظم حاجزي",
+  "nameLatin": "Vomer",
+  "descriptionAr": null,
+  "descriptionEn": "facial bone",
+  "wikidata": "Q193527",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9711": {
+  "nameAr": "فك علوي",
+  "nameLatin": "Maxilla",
+  "descriptionAr": null,
+  "descriptionEn": "upper jawbone formed from the fusion of two maxillary bones; includes the frontal portion of the palate of the mouth",
+  "wikidata": "Q182895",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9914": {
+  "nameAr": "فقرة",
+  "nameLatin": "Vertebra",
+  "descriptionAr": null,
+  "descriptionEn": "bone in the spinal column",
+  "wikidata": "Q180323",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9915": {
+  "nameAr": "فقرة عنقية",
+  "nameLatin": "Vertebrae cervicales",
+  "descriptionAr": null,
+  "descriptionEn": "vertebra of the human neck",
+  "wikidata": "Q900457",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9921": {
+  "nameAr": "فقرة قطنية",
+  "nameLatin": "Vertebrae lumbales",
+  "descriptionAr": null,
+  "descriptionEn": "vertebrae in the region of the lower back, below the thoracic vertebrae and above the sacral vertebrae",
+  "wikidata": "Q405478",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9922": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992876",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9945": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992877",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9968": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the thoracic vertebrae in a human",
+  "wikidata": "Q46992878",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9991": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992879",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA10014": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992880",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA10037": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the thoracic vertebrae in a human",
+  "wikidata": "Q46992881",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA10059": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992882",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA10081": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46992883",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12519": {
+  "nameAr": "فهقة",
+  "nameLatin": "Atlas, vertebra cervicalis I",
+  "descriptionAr": null,
+  "descriptionEn": "first cervical vertebra of the spine",
+  "wikidata": "Q655357",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12520": {
+  "nameAr": "محور",
+  "nameLatin": "Axis, vertebra cervicalis II",
+  "descriptionAr": null,
+  "descriptionEn": "second cervical vertebra of the spine",
+  "wikidata": "Q792567",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12521": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the cervical vertebrae of the vertebral column",
+  "wikidata": "Q194905",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12522": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the cervical vertebrae of the vertebral column",
+  "wikidata": "Q5065361",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12523": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the cervical vertebrae of the vertebral column",
+  "wikidata": "Q5065363",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12524": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the vertebrae of the human neck",
+  "wikidata": "Q5065364",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA12525": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the vertebrae of the human neck",
+  "wikidata": "Q4010274",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13072": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46993005",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13073": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the lumbar vertebrae in a human",
+  "wikidata": "Q46993006",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13074": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46993007",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13075": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q46993008",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13076": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the lumbar vertebrae in a human",
+  "wikidata": "Q46993009",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13303": {
+  "nameAr": "عظم عضد",
+  "nameLatin": "Humerus",
+  "descriptionAr": "جزء من الهيكل العظمي البشري يوجد في العضد حيث يصل الكتف مع المرفق",
+  "descriptionEn": "long bone of the upper arm",
+  "wikidata": "Q162595",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13321": {
+  "nameAr": "ترقوة",
+  "nameLatin": "Clavicula",
+  "descriptionAr": null,
+  "descriptionEn": "plain bone of short length that serves as a strut between the scapula and the sternum",
+  "wikidata": "Q16343",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13322": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508022",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13323": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508023",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13394": {
+  "nameAr": "عظم الكتف",
+  "nameLatin": "Scapula",
+  "descriptionAr": "عظمة مسطحة زوجية تقع في الجزء الخلفي من منطقة الحزام الكتفي",
+  "descriptionEn": "bone that connects the humerus (upper arm bone) with the clavicle (collar bone)",
+  "wikidata": "Q16336",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13395": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508068",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13396": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508069",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA16202": {
+  "nameAr": "عجز",
+  "nameLatin": "Os sacrum",
+  "descriptionAr": null,
+  "descriptionEn": "triangular-shaped bone at the bottom of the spine",
+  "wikidata": "Q233316",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA16585": {
+  "nameAr": "عظم الورك",
+  "nameLatin": "Os coxae",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the pelvis",
+  "wikidata": "Q3356933",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA16586": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514139",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA16587": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514141",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23130": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515056",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23131": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515057",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23463": {
+  "nameAr": "كعبرة",
+  "nameLatin": "Radius",
+  "descriptionAr": null,
+  "descriptionEn": "one of the two long bones of the forearm",
+  "wikidata": "Q178492",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23464": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515317",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23465": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515318",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23466": {
+  "nameAr": "زند",
+  "nameLatin": "Ulna",
+  "descriptionAr": null,
+  "descriptionEn": "long bone in the forearm",
+  "wikidata": "Q199507",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23467": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515319",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23468": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515320",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23709": {
+  "nameAr": "عظم قاربي",
+  "nameLatin": "Os scaphoideum",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the carpus",
+  "wikidata": "Q13143",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23712": {
+  "nameAr": "عظم هلالي",
+  "nameLatin": "Os lunatum",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the carpus",
+  "wikidata": "Q13141",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23715": {
+  "nameAr": "عظم مثلثي",
+  "nameLatin": "os triquetrum",
+  "descriptionAr": null,
+  "descriptionEn": "bone in the wrist",
+  "wikidata": "Q278417",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23718": {
+  "nameAr": "عظم حمصي",
+  "nameLatin": "Os pisiforme",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the wrist",
+  "wikidata": "Q691942",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23721": {
+  "nameAr": "عظم مربعي",
+  "nameLatin": "Os trapezium",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the wrist",
+  "wikidata": "Q265617",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23724": {
+  "nameAr": "عظم شبه منحرف",
+  "nameLatin": "os trapezoideum",
+  "descriptionAr": null,
+  "descriptionEn": "bone in the hand",
+  "wikidata": "Q847084",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23725": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bone",
+  "wikidata": "Q66515481",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23727": {
+  "nameAr": "العظم الكبير",
+  "nameLatin": "Os capitatum",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the wrist",
+  "wikidata": "Q752369",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23730": {
+  "nameAr": "عظم كلابي",
+  "nameLatin": "Os hamatum",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the wrist",
+  "wikidata": "Q54393",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23889": {
+  "nameAr": "رسغ اليد",
+  "nameLatin": "Carpus",
+  "descriptionAr": null,
+  "descriptionEn": "one of the small bones that make up the wrist, which connect the hand to the forearm",
+  "wikidata": "Q232377",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23899": {
+  "nameAr": "العظم السنعي الأول",
+  "nameLatin": "Os metacarpale I",
+  "descriptionAr": null,
+  "descriptionEn": "Bone of the hand",
+  "wikidata": "Q724575",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23900": {
+  "nameAr": "العظم السنعي الثاني",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bone of the index finger",
+  "wikidata": "Q724555",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23901": {
+  "nameAr": "العظم السنعي الثالث",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q836581",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23902": {
+  "nameAr": "العظم السنعي الرابع",
+  "nameLatin": "Os metacarpale IV",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q724569",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23903": {
+  "nameAr": "العظم السنعي الخامس",
+  "nameLatin": "Os metacarpale V",
+  "descriptionAr": null,
+  "descriptionEn": "metacarpal bone of the little finger",
+  "wikidata": "Q724563",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23914": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "phalanges of hands of humans",
+  "wikidata": "Q468140",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23918": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515604",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23919": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515605",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23920": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515606",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23921": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515607",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23922": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515608",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23933": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515609",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23934": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515610",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23935": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515611",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23936": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515612",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23938": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515613",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23940": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515614",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23942": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515615",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23944": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515616",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23945": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515617",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23946": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515618",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23947": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515619",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23948": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515620",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23949": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515621",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23951": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515622",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23953": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515623",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23955": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515624",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23957": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515625",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23959": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515626",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24435": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515960",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24436": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515961",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24437": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515962",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24438": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515963",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24439": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515964",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24440": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515965",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24441": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515966",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24442": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515967",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24443": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515968",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24444": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515969",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24445": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bone",
+  "wikidata": "Q66515970",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24446": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515971",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24447": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515972",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24448": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515973",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24449": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515974",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24450": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515976",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24451": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515977",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24452": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515978",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24453": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515979",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24454": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515980",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24455": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515981",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24456": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515982",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24457": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515983",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24458": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515984",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24459": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515985",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24460": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515986",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24461": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515987",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24462": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515988",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24463": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515990",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24464": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515991",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24465": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515992",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24466": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515993",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24467": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515994",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24468": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515995",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24469": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515996",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24470": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515997",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24471": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515998",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24472": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515999",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24473": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516000",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24474": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516001",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24475": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516002",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24476": {
+  "nameAr": "قصبة الساق",
+  "nameLatin": "Tibia",
+  "descriptionAr": "عَظْمُ اَلْظُّنْبُوْبِ",
+  "descriptionEn": "long bone of the lower leg",
+  "wikidata": "Q178366",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24477": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516003",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24478": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516004",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24479": {
+  "nameAr": "شظية",
+  "nameLatin": "Fibula",
+  "descriptionAr": null,
+  "descriptionEn": "leg bone next to the tibia",
+  "wikidata": "Q302896",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24480": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516005",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24481": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516006",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24482": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516007",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24483": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516008",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24485": {
+  "nameAr": "رضفة",
+  "nameLatin": "Patella",
+  "descriptionAr": "عظمة سميكة مستديرة ومثلثة الشكل تتمفصل مع عظم الفخذ، وتغطي الجزء الأمامي لسطح مفصل الركبة",
+  "descriptionEn": "bone of the leg in front of the knee",
+  "wikidata": "Q229081",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24486": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516009",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24487": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516010",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24491": {
+  "nameAr": "رصغ",
+  "nameLatin": "Tarsus",
+  "descriptionAr": "مجموعة عظام صغيرة في مفصل القدم عند الفقاريات",
+  "descriptionEn": "bones of the foot",
+  "wikidata": "Q1059724",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24492": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q119216715",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24493": {
+  "nameAr": "سلاميات القدم",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "phalanges of feet of humans",
+  "wikidata": "Q184494",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24496": {
+  "nameAr": "عقبي",
+  "nameLatin": "Calcaneus",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the foot",
+  "wikidata": "Q13075",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24497": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516011",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24498": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516012",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24499": {
+  "nameAr": "عظم زورقي",
+  "nameLatin": "Os naviculare",
+  "descriptionAr": "عظم صغير في رصغ القدم أو عظم الكاحل عند أغلب الثدييات",
+  "descriptionEn": "bone of the ankle",
+  "wikidata": "Q958194",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24500": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516013",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24501": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516014",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24502": {
+  "nameAr": null,
+  "nameLatin": "Os metatarsale I",
+  "descriptionAr": null,
+  "descriptionEn": "bone in the foot",
+  "wikidata": "Q5454211",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24503": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "Long bone in the foot",
+  "wikidata": "Q7443737",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24504": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "Long bone in the foot",
+  "wikidata": "Q7785071",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24505": {
+  "nameAr": null,
+  "nameLatin": "Os metatarsale IV",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q5476258",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24506": {
+  "nameAr": null,
+  "nameLatin": "Os metatarsale V",
+  "descriptionAr": null,
+  "descriptionEn": "long bone in the foot",
+  "wikidata": "Q5447591",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24507": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516020",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24508": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516021",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24509": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516022",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24510": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516023",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24511": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516024",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24512": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516025",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24513": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516026",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24514": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516027",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24515": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516028",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24516": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516029",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24517": {
+  "nameAr": "عظام إسفينية",
+  "nameLatin": null,
+  "descriptionAr": "ثلاثة عظام صغيرة موجودة في قدم الإنسان",
+  "descriptionEn": "set of bones in the human foot",
+  "wikidata": "Q1422057",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24518": {
+  "nameAr": "العظم الإسفيني الإنسي",
+  "nameLatin": "Cuneiforme mediale",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the ankle",
+  "wikidata": "Q1884889",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24519": {
+  "nameAr": "العظم الإسفيني المتوسط",
+  "nameLatin": "Cuneiforme intermedium",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the ankle",
+  "wikidata": "Q3493614",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24520": {
+  "nameAr": "عظم إسفيني وحشي",
+  "nameLatin": "Cuneiforme laterale",
+  "descriptionAr": "أصغر عظام الرصغ حجماً ويكون على شكل الوتد",
+  "descriptionEn": "bone of the ankle",
+  "wikidata": "Q615837",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24521": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516031",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24522": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516032",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24523": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516033",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24524": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516034",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24525": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516035",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24526": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516036",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24527": {
+  "nameAr": "عظم نردي",
+  "nameLatin": "Os cuboideum",
+  "descriptionAr": null,
+  "descriptionEn": "bone of the ankle",
+  "wikidata": "Q658424",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24528": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516037",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA24529": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66516038",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32618": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523088",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32619": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523089",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32620": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523090",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32621": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523091",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32623": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523092",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32624": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523093",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32625": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523094",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32627": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523095",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32628": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523096",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32629": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523097",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32630": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523098",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32631": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523099",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32634": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523100",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32635": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523101",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32636": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523102",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32637": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523103",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32638": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523104",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32639": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523105",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32640": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523106",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32641": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523107",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32642": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523108",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32643": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523109",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32644": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523110",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32645": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523111",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32646": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523112",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32647": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523113",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32650": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523114",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32651": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523115",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32652": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523116",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32653": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523117",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32654": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523118",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32655": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523120",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32656": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523121",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32657": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523122",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32658": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523123",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32659": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523124",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32672": {
+  "nameAr": "عظم سمسمي",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "bone embedded within a tendon or muscle",
+  "wikidata": "Q1365684",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32884": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523296",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32899": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523304",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32900": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523305",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32901": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523306",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32902": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523307",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA33302": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523628",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA33303": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523629",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA35477": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66525341",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA35480": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66525342",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA35483": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66525343",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA35486": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66525344",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA35489": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66525345",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43252": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66532383",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43253": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66532386",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43254": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66532387",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45096": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66535539",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45097": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66535540",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45098": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66535541",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52734": {
+  "nameAr": "عظم جبهي",
+  "nameLatin": "Os frontale",
+  "descriptionAr": null,
+  "descriptionEn": "skull bone",
+  "wikidata": "Q16295",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52735": {
+  "nameAr": "عظم قذالي",
+  "nameLatin": "Os occipitale",
+  "descriptionAr": "العظم الرئيسي للقذال (الجزء الخلفي والسفلي من الجمجمة)",
+  "descriptionEn": "saucer-shaped membrane bone situated at the back and lower part of the cranium",
+  "wikidata": "Q16317",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52736": {
+  "nameAr": "عظم وتدي",
+  "nameLatin": "Os sphenoidale",
+  "descriptionAr": "عظم في قاعدة الجمجمة",
+  "descriptionEn": "unpaired bone situated at the front middle of the skull in front of the temporal bone and basilar part of the occipital bone",
+  "wikidata": "Q16321",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52737": {
+  "nameAr": "عظم صدغي",
+  "nameLatin": "Ossa temporalia",
+  "descriptionAr": null,
+  "descriptionEn": "bones situated at the sides and base of the skull, and lateral to the temporal lobes of the cerebrum",
+  "wikidata": "Q16313",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52738": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66542943",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52739": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66542944",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52740": {
+  "nameAr": "عظم غربالي",
+  "nameLatin": "Os ethmoidale",
+  "descriptionAr": "أحد عظام الجمجمة، يفصل جوف الأنف عن الدماغ",
+  "descriptionEn": "a bone in the skull separating the brain from the nasal cavity",
+  "wikidata": "Q16331",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52741": {
+  "nameAr": "عظم دمعي",
+  "nameLatin": "Os lacrimale",
+  "descriptionAr": null,
+  "descriptionEn": "smallest and most fragile bone of the human skull and face",
+  "wikidata": "Q212721",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52745": {
+  "nameAr": "عظم أنفي",
+  "nameLatin": "Os nasale",
+  "descriptionAr": null,
+  "descriptionEn": "facial bone",
+  "wikidata": "Q38155",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52746": {
+  "nameAr": "عظم حنكي",
+  "nameLatin": "Os palatinum",
+  "descriptionAr": null,
+  "descriptionEn": "facial bone",
+  "wikidata": "Q237632",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52747": {
+  "nameAr": "عظم وجني",
+  "nameLatin": "os zygomaticum",
+  "descriptionAr": null,
+  "descriptionEn": "facial bone",
+  "wikidata": "Q186102",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52748": {
+  "nameAr": "فك سفلي (إنسان)",
+  "nameLatin": "Mandibula",
+  "descriptionAr": null,
+  "descriptionEn": "the lower jaw bone",
+  "wikidata": "Q5283631",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52749": {
+  "nameAr": "عظم لامي",
+  "nameLatin": "Os hyoideum",
+  "descriptionAr": null,
+  "descriptionEn": "horseshoe-shaped bone situated in the anterior midline of the neck between the chin and the thyroid cartilage",
+  "wikidata": "Q16332",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52788": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66542977",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52789": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66542978",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52892": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543046",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA52893": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543047",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53645": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543688",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53646": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543689",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53647": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543690",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53648": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543691",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53649": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543692",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53650": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543693",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53655": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543698",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA53656": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66543699",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA54736": {
+  "nameAr": "محارة أنفية سفلية",
+  "nameLatin": "Concha nasalis inferior",
+  "descriptionAr": "إحدى محارات الأنف الثلاثة",
+  "descriptionEn": "facial bone",
+  "wikidata": "Q552439",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA54737": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66544513",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA54738": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66544514",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65470": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561755",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA66791": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66562866",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA71908": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66569598",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA71915": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66569604",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA71916": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66569605",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA230984": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66595854",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA230986": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66595855",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA230988": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66595856",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ }
+}

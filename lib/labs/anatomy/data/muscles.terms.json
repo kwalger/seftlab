@@ -1,0 +1,4817 @@
+{
+ "FMA5022": {
+  "nameAr": "عضلة",
+  "nameLatin": "Musculus",
+  "descriptionAr": "نسيج ليفي",
+  "descriptionEn": "contractile soft tissue of animals",
+  "wikidata": "Q7365",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9616": {
+  "nameAr": "عضلة رأسية",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505013",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9617": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505014",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9619": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505015",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9620": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505016",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9621": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505017",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9622": {
+  "nameAr": "عضلات الطرف السفلي",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q11784025",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9623": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505019",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9625": {
+  "nameAr": "عضلة إبرية لامية",
+  "nameLatin": "Musculus stylohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of neck",
+  "wikidata": "Q899783",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9629": {
+  "nameAr": "عضلة فوق الشوكة",
+  "nameLatin": "Musculus supraspinatus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper back",
+  "wikidata": "Q74959",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9756": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505071",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9757": {
+  "nameAr": "عضلات بين ضلعية غائرة",
+  "nameLatin": "Musculi intercostales interni",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q1954132",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9758": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505073",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9760": {
+  "nameAr": "العضلة المستعرضة الصدرية",
+  "nameLatin": "Musculus transversus thoracis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the torso",
+  "wikidata": "Q936699",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9761": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505075",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA9762": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66505076",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13109": {
+  "nameAr": "عضلة صدرية صغيرة",
+  "nameLatin": "Musculus pectoralis minor",
+  "descriptionAr": null,
+  "descriptionEn": "human chest muscle that protracts the shoulder",
+  "wikidata": "Q757083",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13295": {
+  "nameAr": "حجاب حاجز",
+  "nameLatin": "Diaphragma",
+  "descriptionAr": "لوحة من العضلات الهيكلية الداخلية",
+  "descriptionEn": "sheet of internal skeletal muscle",
+  "wikidata": "Q9654",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13335": {
+  "nameAr": "عضلة مائلة خارجية",
+  "nameLatin": "Musculus obliquus externus abdominis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q746123",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13336": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508031",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13337": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508032",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13338": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508033",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13341": {
+  "nameAr": "عضلة قصية لامية",
+  "nameLatin": "Musculus sternohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "human neck muscle",
+  "wikidata": "Q925888",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13342": {
+  "nameAr": "عضلة كتفية لامية",
+  "nameLatin": "Musculus omohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "human neck muscle",
+  "wikidata": "Q1049279",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13343": {
+  "nameAr": "عضلة قصية درقية",
+  "nameLatin": "Musculus sternothyreoideus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of neck",
+  "wikidata": "Q545171",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13344": {
+  "nameAr": "عضلة درقية لامية",
+  "nameLatin": "Musculus thyreohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of neck",
+  "wikidata": "Q1072039",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13346": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508034",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13347": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508035",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13348": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508036",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13349": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508037",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13350": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508038",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13351": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508039",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13352": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508040",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13353": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508041",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13354": {
+  "nameAr": "عضلات بين ضلعية",
+  "nameLatin": "Musculi intercostales",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q3302518",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13375": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508054",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13376": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508055",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13379": {
+  "nameAr": "عضلة معينية كبيرة",
+  "nameLatin": "musculus rhomboideus major",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "below the trapezius",
+  "wikidata": "Q617389",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13380": {
+  "nameAr": "عضلة معينية صغيرة",
+  "nameLatin": "Musculus rhomboideus minor",
+  "descriptionAr": null,
+  "descriptionEn": "skeletal muscle of the upper back",
+  "wikidata": "Q901538",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13381": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508058",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13382": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508059",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13383": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508060",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13384": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508061",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13385": {
+  "nameAr": "الأخمعية الأمامية",
+  "nameLatin": "Musculus scalenus anterior",
+  "descriptionAr": null,
+  "descriptionEn": "one of the three pairs of muscles in the lateral neck",
+  "wikidata": "Q914148",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13386": {
+  "nameAr": "العضلة الأخمعية المتوسطة",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the three pairs of muscles in the lateral neck",
+  "wikidata": "Q1088115",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13387": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the three pairs of muscles in the lateral neck",
+  "wikidata": "Q955110",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13388": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508062",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13389": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508063",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13390": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508064",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13391": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508065",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13392": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508066",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13393": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508067",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13397": {
+  "nameAr": "عضلة منشارية أمامية",
+  "nameLatin": "Musculus serratus anterior",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle on the surface of the ribs",
+  "wikidata": "Q743294",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13398": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508070",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13399": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508071",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13400": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508072",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13401": {
+  "nameAr": null,
+  "nameLatin": "Musculus serratus posterior superior",
+  "descriptionAr": null,
+  "descriptionEn": "thin back muscle",
+  "wikidata": "Q1085940",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13402": {
+  "nameAr": null,
+  "nameLatin": "Musculus serratus posterior inferior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the mid-low back",
+  "wikidata": "Q920567",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13403": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508073",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13404": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508074",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13405": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508075",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13406": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508076",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13407": {
+  "nameAr": "عضلة قصية ترقوية حلمية",
+  "nameLatin": "Musculus sternocleidomastoideus",
+  "descriptionAr": null,
+  "descriptionEn": "paired muscle of the neck that traverses the neck between the manubrium sterni and the mastoid process",
+  "wikidata": "Q272830",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13408": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508077",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13409": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508078",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13410": {
+  "nameAr": "عضلة تحت ترقوية",
+  "nameLatin": "Musculus subclavius",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q130086",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13411": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508079",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13412": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508080",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13413": {
+  "nameAr": "عضلة تحت الكتف",
+  "nameLatin": "Musculus subscapularis",
+  "descriptionAr": "عضلة بالطرف العلوي",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q130050",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13414": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508081",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA13415": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66508082",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA18060": {
+  "nameAr": "عضلة قطنية كبيرة",
+  "nameLatin": "Musculus psoas major",
+  "descriptionAr": null,
+  "descriptionEn": "long fusiform muscle located in the lumbar region",
+  "wikidata": "Q1550323",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA19082": {
+  "nameAr": "عضلة كمثرية",
+  "nameLatin": "Musculus piriformis",
+  "descriptionAr": null,
+  "descriptionEn": "one of six small hip muscles in the lateral rotator group",
+  "wikidata": "Q1144893",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA19083": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66510297",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA19086": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66510300",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA19088": {
+  "nameAr": "عضلة عصعصية",
+  "nameLatin": "Musculus coccygeus",
+  "descriptionAr": null,
+  "descriptionEn": "Muscle of the lower back arising by its apex from the spine of the ischium",
+  "wikidata": "Q1059818",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA19728": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66511045",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA20278": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66511670",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA21930": {
+  "nameAr": "عاصرة شرجية خارجية",
+  "nameLatin": "Musculus sphincter ani externus",
+  "descriptionAr": null,
+  "descriptionEn": "flat plane of skeletal muscle fibers, elliptical in shape and intimately adherent to the skin surrounding the margin of the anus",
+  "wikidata": "Q2379958",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22298": {
+  "nameAr": "عضلة سدادية غائرة",
+  "nameLatin": "Musculus obturatorius internus",
+  "descriptionAr": null,
+  "descriptionEn": "one of six small hip muscles in the lateral rotator group",
+  "wikidata": "Q1500758",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22299": {
+  "nameAr": "عضلة سدادية خارجية",
+  "nameLatin": "Musculus obturatorius externus",
+  "descriptionAr": null,
+  "descriptionEn": "one of six small hip muscles in the lateral rotator group",
+  "wikidata": "Q1756762",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22310": {
+  "nameAr": "عضلة حرقفية",
+  "nameLatin": "Musculus iliacus",
+  "descriptionAr": null,
+  "descriptionEn": "flat, triangular muscle which fills the iliac fossa",
+  "wikidata": "Q1508879",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22314": {
+  "nameAr": "عضلة ألوية كبرى",
+  "nameLatin": "Musculus glutaeus maximus",
+  "descriptionAr": null,
+  "descriptionEn": "largest and most superficial of the three gluteal muscles",
+  "wikidata": "Q637545",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22315": {
+  "nameAr": "عضلة ألوية وسطى",
+  "nameLatin": "Musculus glutaeus medius",
+  "descriptionAr": null,
+  "descriptionEn": "one of the three gluteal muscles",
+  "wikidata": "Q1126170",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22317": {
+  "nameAr": "عضلة ألوية صغرى",
+  "nameLatin": "Musculus glutaeus minimus",
+  "descriptionAr": "أصغر من عضلات الألوية الثلاثة",
+  "descriptionEn": "smallest of the three gluteal muscles",
+  "wikidata": "Q523799",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22318": {
+  "nameAr": "عضلة توأمية علوية",
+  "nameLatin": "Musculus gemellus superior",
+  "descriptionAr": null,
+  "descriptionEn": "one of six small hip muscles in the lateral rotator group",
+  "wikidata": "Q1732695",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22319": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "gluteal muscle",
+  "wikidata": "Q66514388",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22320": {
+  "nameAr": "عضلة توأمية سفلية",
+  "nameLatin": "Musculus gemellus inferior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle in the human body",
+  "wikidata": "Q1892060",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22321": {
+  "nameAr": "عضلة مربعة فخذية",
+  "nameLatin": "Musculus quadratus femoris",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "One of six small hip muscles in the lateral rotator group",
+  "wikidata": "Q1428240",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22322": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514389",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22323": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514390",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22324": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514391",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22325": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514392",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22326": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514393",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22327": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514394",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22328": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514395",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22329": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514396",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22330": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514397",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22331": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514398",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22332": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514399",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22333": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514400",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22334": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514401",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22335": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514402",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22336": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514403",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22337": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514404",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22338": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514405",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22339": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514406",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22340": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514407",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22341": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514408",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22342": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514409",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22343": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514410",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22353": {
+  "nameAr": "عضلة خياطية",
+  "nameLatin": "Musculus sartorius",
+  "descriptionAr": "كيفيه العلاج الطبيعي لعضله sartorius",
+  "descriptionEn": "muscle in the human body",
+  "wikidata": "Q740337",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22354": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514419",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22355": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514420",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22357": {
+  "nameAr": "عضلة نصف وترية",
+  "nameLatin": "Musculus semitendinosus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle from the lower medial part of upper quadrilateral area of the ischial tuberosity",
+  "wikidata": "Q1163035",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22358": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514421",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22359": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514422",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22423": {
+  "nameAr": "عضلة موترة للفافة العريضة",
+  "nameLatin": "Musculus tensor fasciae latae",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the thigh",
+  "wikidata": "Q1429453",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22424": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66535588",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22425": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514484",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22426": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514485",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22427": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514486",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22438": {
+  "nameAr": "عضلة نصف غشائية",
+  "nameLatin": "Musculus semimembranosus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "most medial of the three hamstring muscles",
+  "wikidata": "Q1270633",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22439": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514490",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22440": {
+  "nameAr": "عضلة عانية",
+  "nameLatin": "Musculus pectineus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "adductor of the thigh",
+  "wikidata": "Q1501677",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22441": {
+  "nameAr": "عضلة مقربة طويلة",
+  "nameLatin": "Musculus adductor longus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "skeletal muscle located in the thigh",
+  "wikidata": "Q1428231",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22442": {
+  "nameAr": "عضلة مقربة قصيرة",
+  "nameLatin": "Musculus adductor brevis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle in the thigh situated immediately behind the pectineus and adductor longus",
+  "wikidata": "Q1551135",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22443": {
+  "nameAr": "عضلة مقربة كبيرة",
+  "nameLatin": "Musculus adductor magnus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle in the thigh",
+  "wikidata": "Q478040",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22448": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514495",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22449": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514496",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22450": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514497",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22451": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514498",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22452": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514499",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22454": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514500",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22456": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514501",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22457": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514502",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22459": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514503",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22460": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514504",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22470": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514508",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22471": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514509",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22472": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514510",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22473": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514511",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22474": {
+  "nameAr": "ربلة",
+  "nameLatin": "Sura",
+  "descriptionAr": "الجزء الخلفي من الجزء الأسفل من الساق",
+  "descriptionEn": "back part of lower leg, i.e. posterior compartment of leg",
+  "wikidata": "Q3216080",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22532": {
+  "nameAr": "عضلة ظنبوبية أمامية",
+  "nameLatin": "Musculus tibialis anterior",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q975054",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22533": {
+  "nameAr": "عضلة طويلة باسطة لإبهام القدم",
+  "nameLatin": "Musculus extensor hallucis longus",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1446138",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22534": {
+  "nameAr": "عضلة طويلة باسطة لأصابع القدم",
+  "nameLatin": "Musculus extensor digitorum longus",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1684283",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22538": {
+  "nameAr": "عضلة شظوية ثالثة",
+  "nameLatin": "Musculus fibularis tertius",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q1757887",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22539": {
+  "nameAr": "عضلة شظوية طويلة",
+  "nameLatin": "Musculus fibularis longus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q1386945",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22540": {
+  "nameAr": "عضلة شظوية قصيرة",
+  "nameLatin": "Musculus fibularis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the lateral compartment of the leg",
+  "wikidata": "Q1723682",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22542": {
+  "nameAr": "عضلة نعلية",
+  "nameLatin": "Musculus soleus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "Calf muscle",
+  "wikidata": "Q1954164",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22543": {
+  "nameAr": "عضلة أخمصية",
+  "nameLatin": "Musculus plantaris",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q526239",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22544": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514561",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22545": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514562",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22546": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514563",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22547": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514564",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22548": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514565",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22549": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514566",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22550": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514567",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22551": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514568",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22552": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514569",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22553": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514570",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22554": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514571",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22555": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514572",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22558": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514575",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22559": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514576",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22560": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514577",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22561": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514578",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22590": {
+  "nameAr": "عضلة مأبضية",
+  "nameLatin": "Musculus popliteus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle responsible for unlocking the knees during walking",
+  "wikidata": "Q1308051",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22591": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514606",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22592": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514607",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22593": {
+  "nameAr": "عضلة مثنية طويلة لإبهام القدم",
+  "nameLatin": "Musculus flexor hallucis longus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "one of the three deep muscles in the lower leg",
+  "wikidata": "Q1500559",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22594": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514610",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22653": {
+  "nameAr": "عضلة طاحلة رأسية",
+  "nameLatin": "Musculus splenius capitis",
+  "descriptionAr": null,
+  "descriptionEn": "a broad, straplike muscle in the back of the neck",
+  "wikidata": "Q1088126",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22681": {
+  "nameAr": "عضلة طاحلة رقبية",
+  "nameLatin": "Musculus splenius cervicis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle in the back of the neck",
+  "wikidata": "Q1076423",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22702": {
+  "nameAr": null,
+  "nameLatin": "iliocostalis lumborum",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1180020",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22703": {
+  "nameAr": null,
+  "nameLatin": "iliocostalis thoracis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514734",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22704": {
+  "nameAr": null,
+  "nameLatin": "iliocostalis cervicis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514735",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22709": {
+  "nameAr": null,
+  "nameLatin": "longissimus thoracis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q2012698",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22711": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q66514739",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22714": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514742",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22726": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514754",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22727": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514755",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22728": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514756",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22729": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514757",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22740": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514765",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22741": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514766",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22742": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514767",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22743": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514768",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22744": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514769",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22745": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514770",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22751": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514772",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22753": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514773",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22754": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514774",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22756": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514775",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22757": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514776",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22758": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514777",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22765": {
+  "nameAr": null,
+  "nameLatin": "spinalis thoracis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514780",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22779": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514793",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22780": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514794",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22823": {
+  "nameAr": "العضلات الشوكية النصفية",
+  "nameLatin": "Musculus semispinalis",
+  "descriptionAr": null,
+  "descriptionEn": "group of three muscles belonging to the transversospinales",
+  "wikidata": "Q7449673",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22828": {
+  "nameAr": null,
+  "nameLatin": "Musculus semispinalis thoracis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q2799932",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22829": {
+  "nameAr": null,
+  "nameLatin": "Musculus semispinalis cervicis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q225308",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22830": {
+  "nameAr": null,
+  "nameLatin": "Musculus semispinalis capitis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1071881",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22841": {
+  "nameAr": null,
+  "nameLatin": "Musculi interspinales",
+  "descriptionAr": null,
+  "descriptionEn": "short bundles of skeletal muscle fibre",
+  "wikidata": "Q726832",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22846": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514838",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22848": {
+  "nameAr": null,
+  "nameLatin": "Musculi intertransversarii",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q729294",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22849": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514840",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22850": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514841",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22851": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514842",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22872": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514860",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22873": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514861",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22874": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514862",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22875": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514863",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22876": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514864",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22877": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514865",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22890": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514876",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA22891": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66514877",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23081": {
+  "nameAr": "عضلات مديرة",
+  "nameLatin": "Musculi rotatores",
+  "descriptionAr": "عضلة مديرة",
+  "descriptionEn": "muscle",
+  "wikidata": "Q838638",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23082": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515023",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23083": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515024",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23084": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1180055",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23089": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515026",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA23090": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66515027",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32514": {
+  "nameAr": "العضلات أمام الفقرات",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "group of muscles of the neck",
+  "wikidata": "Q6149378",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32515": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523012",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32516": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523013",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32518": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523015",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32519": {
+  "nameAr": "عضلة رافعة للكتف",
+  "nameLatin": "Musculus levator scapulae",
+  "descriptionAr": "زاوية الكتف",
+  "descriptionEn": "muscle",
+  "wikidata": "Q755141",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32520": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523016",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32525": {
+  "nameAr": "عضلة مستقيمة رأسية خلفية كبيرة",
+  "nameLatin": "Musculus rectus capitis posterior major",
+  "descriptionAr": null,
+  "descriptionEn": "Tendon",
+  "wikidata": "Q762258",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32526": {
+  "nameAr": "عضلة مستقيمة رأسية خلفية صغيرة",
+  "nameLatin": "Musculus rectus capitis posterior minor",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q764361",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32527": {
+  "nameAr": "عضلة مائلة علوية للرأس",
+  "nameLatin": "Musculus obliquus capitis superior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q1051407",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32528": {
+  "nameAr": "عضلة مائلة سفلية للرأس",
+  "nameLatin": "Musculus obliquus capitis inferior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q1051430",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32530": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523018",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32531": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523019",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32532": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523020",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32533": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523021",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32534": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523022",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32535": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523023",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32536": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523024",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32537": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523026",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32540": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523027",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32541": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523028",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32544": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523032",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32545": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523033",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32546": {
+  "nameAr": "عضلة تحت الشوكة",
+  "nameLatin": "Musculus infraspinatus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q19087",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32547": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523034",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32548": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523035",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32549": {
+  "nameAr": "عضلة مدورة كبيرة",
+  "nameLatin": "Musculus teres major",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q56658",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32550": {
+  "nameAr": "عضلة مدورة صغيرة",
+  "nameLatin": "Musculus teres minor",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q74963",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32551": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523036",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32552": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523037",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32553": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523038",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32554": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523039",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32559": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523043",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32560": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523044",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32561": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523045",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA32582": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523063",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA33531": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66523801",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37347": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526705",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37348": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526706",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37349": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526707",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37367": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526722",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37368": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526723",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37369": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526724",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37370": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526725",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37371": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526726",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37372": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526727",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37373": {
+  "nameAr": "عضلة قصيرة مبعدة لإبهام اليد",
+  "nameLatin": "Musculus abductor pollicis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q337824",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37378": {
+  "nameAr": "عضلة مثنية قصيرة لإبهام اليد",
+  "nameLatin": "Musculus flexor pollicis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q257609",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37379": {
+  "nameAr": "عضلة مقابلة لإبهام اليد",
+  "nameLatin": "Musculus opponens pollicis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q931622",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37382": {
+  "nameAr": "عضلة مبعدة لخنصر اليد",
+  "nameLatin": "Musculus abductor digiti minimi manus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q659744",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37383": {
+  "nameAr": "عضلة مثنية قصيرة لخنصر اليد",
+  "nameLatin": "Musculus flexor digiti minimi brevis manus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q238607",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37384": {
+  "nameAr": "عضلة مقابلة للخنصر",
+  "nameLatin": "Musculus opponens digiti minimi manus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q1064676",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37386": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526730",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37387": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526731",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37388": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526732",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37389": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526733",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37390": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526734",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37391": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526735",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37396": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526740",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37397": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526741",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37398": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526742",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37399": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526743",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37400": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526744",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37401": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526745",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37448": {
+  "nameAr": "عضلة مبعدة لإبهام القدم",
+  "nameLatin": "Musculus abductor hallucis",
+  "descriptionAr": null,
+  "descriptionEn": "intrinsic muscle of the foot",
+  "wikidata": "Q1475923",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37450": {
+  "nameAr": "عضلة مثنية قصيرة للأصابع",
+  "nameLatin": "Musculus flexor digitorum brevis",
+  "descriptionAr": null,
+  "descriptionEn": "lies in the middle of the sole of the foot",
+  "wikidata": "Q1328793",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37451": {
+  "nameAr": "عضلة مبعدة لخنصر القدم",
+  "nameLatin": "Musculus abductor digiti minimi pedis",
+  "descriptionAr": null,
+  "descriptionEn": "foot muscle",
+  "wikidata": "Q1089155",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37452": {
+  "nameAr": "عضلة مربعة أخمصية",
+  "nameLatin": "Musculus quadratus plantae",
+  "descriptionAr": null,
+  "descriptionEn": "Muscles of the sole of the foot",
+  "wikidata": "Q1665277",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37453": {
+  "nameAr": null,
+  "nameLatin": "musculus lumbricalis pedis",
+  "descriptionAr": null,
+  "descriptionEn": "four small skeletal muscles",
+  "wikidata": "Q44161",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37455": {
+  "nameAr": null,
+  "nameLatin": "Musculus flexor digiti minimi brevis pedis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle under the metatarsal bone of the little toe",
+  "wikidata": "Q476952",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37456": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526783",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37458": {
+  "nameAr": null,
+  "nameLatin": "Musculi interossei plantares",
+  "descriptionAr": null,
+  "descriptionEn": "three muscles located between the metatarsal bones in the foot",
+  "wikidata": "Q2360339",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37459": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526784",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37460": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526785",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37461": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526786",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37462": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526787",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37463": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526788",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37464": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526789",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37465": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526790",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37466": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526791",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37471": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526796",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37472": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526797",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37479": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526798",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37480": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526799",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37481": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526800",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37482": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526801",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37483": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526802",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37484": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526803",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37485": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526804",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37486": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526805",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37664": {
+  "nameAr": "عضلة غرابية عضدية",
+  "nameLatin": "Musculus coracobrachialis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q730359",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37665": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526946",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37666": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526947",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37667": {
+  "nameAr": "عضلة عضدية",
+  "nameLatin": "Musculus brachialis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q752441",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37668": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526948",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37669": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526949",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37704": {
+  "nameAr": "عضلة مرفقية",
+  "nameLatin": "Musculus anconeus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q526403",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37705": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526979",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37706": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526980",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37711": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526981",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37712": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526982",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37717": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526983",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37718": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526984",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37719": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526985",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37720": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66526986",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37738": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527002",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37739": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527003",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37740": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527004",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37741": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527005",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37742": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527006",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37743": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527007",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37744": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527008",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37745": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527010",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA37746": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527011",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38453": {
+  "nameAr": "عضلة كابة مربعة",
+  "nameLatin": "Musculus pronator quadratus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q840572",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38454": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527637",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38455": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527638",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38456": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527639",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38459": {
+  "nameAr": "عضلة مثنية كعبرية للرسغ",
+  "nameLatin": "Musculus flexor carpi radialis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q914475",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38460": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527640",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38461": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527641",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38462": {
+  "nameAr": "عضلة راحية طويلة",
+  "nameLatin": "Musculus palmaris longus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q672854",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38463": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527642",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38464": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527643",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38469": {
+  "nameAr": "العضلة المثنية السطحية للأصابع",
+  "nameLatin": "Musculus flexor digitorum superficialis",
+  "descriptionAr": null,
+  "descriptionEn": "flexor muscle of the upper limb",
+  "wikidata": "Q847112",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38470": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527647",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38471": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527648",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38472": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527649",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38475": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527650",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38478": {
+  "nameAr": "عضلة مثنية عميقة للأصابع",
+  "nameLatin": "Musculus flexor digitorum profundus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q840592",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38479": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527651",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38480": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527652",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38481": {
+  "nameAr": "عضلة مثنية طويلة لإبهام اليد",
+  "nameLatin": "Musculus flexor pollicis longus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q901571",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38482": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527653",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38484": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527654",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38485": {
+  "nameAr": "عضلة عضدية كعبرية",
+  "nameLatin": "Musculus brachioradialis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q385484",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38486": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527655",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38487": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527656",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38488": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527657",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38491": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527658",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38494": {
+  "nameAr": "عضلة كعبرية طويلة باسطة للرسغ",
+  "nameLatin": "Musculus extensor carpi radialis longus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q847092",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38495": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527659",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38496": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527660",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38497": {
+  "nameAr": "عضلة كعبرية قصيرة باسطة للرسغ",
+  "nameLatin": "Musculus extensor carpi radialis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q847458",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38498": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527661",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38499": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527662",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38500": {
+  "nameAr": "عضلة باسطة للأصابع",
+  "nameLatin": "Musculus extensor digitorum",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q901101",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38501": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527663",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38502": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527664",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38503": {
+  "nameAr": "عضلة باسطة للخنصر",
+  "nameLatin": "Musculus extensor digiti minimi",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q19030",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38504": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527665",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38505": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527666",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38506": {
+  "nameAr": "عضلة زندية باسطة للرسغ",
+  "nameLatin": "Musculus extensor carpi ulnaris",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q527634",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38507": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527667",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38508": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527668",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38509": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527669",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38512": {
+  "nameAr": "عضلة باسطة",
+  "nameLatin": "Musculus supinator",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q524064",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38513": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527670",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38514": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527671",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38515": {
+  "nameAr": "عضلة طويلة مبعدة لإبهام اليد",
+  "nameLatin": "Musculus abductor pollicis longus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q915948",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38516": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527672",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38517": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527673",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38518": {
+  "nameAr": "عضلة قصيرة مادة لإبهام اليد",
+  "nameLatin": "Musculus extensor pollicis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q901116",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38519": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527674",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38520": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527676",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38521": {
+  "nameAr": "عضلة طويلة مادة لإبهام اليد",
+  "nameLatin": "Musculus extensor pollicis longus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q574632",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38522": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527677",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38523": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527678",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38524": {
+  "nameAr": "عضلة مخصوصة باسطة للسبابة",
+  "nameLatin": "Musculus extensor indicis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the upper limb",
+  "wikidata": "Q932883",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38525": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527679",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA38526": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66527680",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA42380": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66530427",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43882": {
+  "nameAr": "عضلة رقيقة",
+  "nameLatin": "Musculus gracilis",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "most superficial muscle on the medial side of the thigh",
+  "wikidata": "Q1428669",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43883": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66533805",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43884": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66533806",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43885": {
+  "nameAr": null,
+  "nameLatin": "Musculus adductor minimus",
+  "descriptionAr": null,
+  "descriptionEn": "small and flat skeletal muscle in the thigh",
+  "wikidata": "Q4681420",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43886": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66533807",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA43887": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66533808",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45738": {
+  "nameAr": "عضلة جلدية للعنق",
+  "nameLatin": "Platysma",
+  "descriptionAr": null,
+  "descriptionEn": "Human neck muscle",
+  "wikidata": "Q841422",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45739": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536039",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45740": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536040",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45826": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536100",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA45827": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536101",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46290": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536452",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46291": {
+  "nameAr": "عضلة ذات بطنين",
+  "nameLatin": "Musculus digastricus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle located under the jaw",
+  "wikidata": "Q645694",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46292": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536453",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46293": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536454",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46308": {
+  "nameAr": "العضلة الطويلة الرأسية",
+  "nameLatin": "Musculus longus capitis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of neck",
+  "wikidata": "Q1055786",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46309": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536464",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46310": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536465",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46312": {
+  "nameAr": null,
+  "nameLatin": "Musculus rectus capitis anterior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q371122",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46313": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536466",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46314": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536467",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46316": {
+  "nameAr": null,
+  "nameLatin": "Musculus rectus capitis lateralis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the neck",
+  "wikidata": "Q579641",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46317": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536468",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46318": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536469",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46320": {
+  "nameAr": "عضلة ضرسية لامية",
+  "nameLatin": "Musculus mylohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "paired muscle",
+  "wikidata": "Q927901",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46321": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536470",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46322": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536471",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46325": {
+  "nameAr": "عضلة ذقنية لامية",
+  "nameLatin": "Musculus geniohyoideus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of neck",
+  "wikidata": "Q1072007",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46326": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536472",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46327": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536473",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46443": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536528",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46444": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536529",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46562": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "striated muscle groups which move the larynx",
+  "wikidata": "Q6940335",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46576": {
+  "nameAr": "عضلة حلقية طرجهالية خلفية",
+  "nameLatin": "Musculus cricoarytaenoideus posterior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of larynx",
+  "wikidata": "Q379007",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46577": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536598",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46578": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536599",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46579": {
+  "nameAr": "عضلة حلقية طرجهالية وحشية",
+  "nameLatin": "Musculus cricoarytaenoideus lateralis",
+  "descriptionAr": "عضلة توصد فتحة المزمار لتحمي المجرى الهوائي من دخول جسم غريب",
+  "descriptionEn": "muscle of larynx",
+  "wikidata": "Q730870",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46580": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536600",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46581": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536601",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46582": {
+  "nameAr": "عضلة طرجهالية",
+  "nameLatin": "Musculus arytenoideus",
+  "descriptionAr": "عضلة تتألف من أجزاء مائلة وأخرى مستعرضة، تقوم بتقريب الغضروفين الطرجهاليين، لإغلاق فتحة المزمار",
+  "descriptionEn": "muscle of the larynx",
+  "wikidata": "Q717887",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46583": {
+  "nameAr": "عضلة طرجهالية مائلة",
+  "nameLatin": "Musculus arytenoideus obliquus",
+  "descriptionAr": "تعمل العضلة الطرجهالية اللسان مزمارية مع عضلات أخرى، كعضلة العاصرة لإغلاق الحنجرة أثناء عملية البلع أو السعال.",
+  "descriptionEn": "intrinsic muscle of larynx",
+  "wikidata": "Q3867495",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46584": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536602",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46585": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536603",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46588": {
+  "nameAr": "عضلة درقية طرجهالية",
+  "nameLatin": "Musculus thyroarytenoideus",
+  "descriptionAr": "عضلة تُشكل جسم الأحبال الصوتية وتدعم جدار بطين الحنجرة وملحقه وتعمل على استرخاء الأحبال الصوتية،والجزء العلوي منها اسمه \"العضلة الصوتية\" ويقوم بشكل أساسي بإنتاج الكلام المنطوق.",
+  "descriptionEn": "muscle of larynx",
+  "wikidata": "Q932571",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46589": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536604",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46590": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536605",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46591": {
+  "nameAr": "العضلة الصوتية",
+  "nameLatin": "Musculus vocalis",
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q1180067",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46592": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536606",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46593": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536607",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46619": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536630",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46620": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "one of the muscles that serves to constrict the pharynx",
+  "wikidata": "Q7180880",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46621": {
+  "nameAr": "عضلة مضيقة بلعومية علوية",
+  "nameLatin": "Musculus constrictor pharyngis superior",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q537486",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46622": {
+  "nameAr": null,
+  "nameLatin": "Musculus constrictor pharyngis medius",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q254855",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46623": {
+  "nameAr": "عضلة مضيقة بلعومية سفلية",
+  "nameLatin": "Musculus constrictor pharyngis inferior",
+  "descriptionAr": "عضلة هيكلية في الرقبة",
+  "descriptionEn": "muscle of pharynx",
+  "wikidata": "Q569097",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46631": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536632",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46632": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536633",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46633": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536634",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46634": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536635",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46635": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536636",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46636": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536637",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46664": {
+  "nameAr": "العضلة الإبرية البلعومية",
+  "nameLatin": "Musculus stylopharyngeus",
+  "descriptionAr": "إحدى عضلات الرأس والعنق",
+  "descriptionEn": "muscle",
+  "wikidata": "Q579449",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46665": {
+  "nameAr": "عضلة نفيرية بلعومية",
+  "nameLatin": "Musculus salpingopharyngeus",
+  "descriptionAr": "عضلة في تشريح الإنسان",
+  "descriptionEn": "muscle",
+  "wikidata": "Q1075747",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46666": {
+  "nameAr": null,
+  "nameLatin": "Musculus palatopharyngeus",
+  "descriptionAr": null,
+  "descriptionEn": "also known as palatopharyngeal muscle",
+  "wikidata": "Q932609",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46667": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536665",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46668": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536666",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46669": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536667",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46670": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536668",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46671": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536669",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46672": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536670",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46689": {
+  "nameAr": "عضلات اللسان",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "muscles that contribute to movement or deformation of the tongue",
+  "wikidata": "Q230070",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46690": {
+  "nameAr": "عضلة ذقنية لسانية",
+  "nameLatin": "Musculus genioglossus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q580326",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46691": {
+  "nameAr": "عضلة لامية لسانية",
+  "nameLatin": "Musculus hyoglossus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the human neck",
+  "wikidata": "Q247359",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46698": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536676",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46699": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536677",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46702": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536679",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46703": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536680",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46704": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536681",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46726": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536704",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46727": {
+  "nameAr": "رافعة الشراع الحنكي",
+  "nameLatin": "Musculus levator veli palatini",
+  "descriptionAr": null,
+  "descriptionEn": "muscle",
+  "wikidata": "Q1091321",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46728": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536705",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46729": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536706",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46730": {
+  "nameAr": "العضلة الموترة للحفاف",
+  "nameLatin": "Musculus tensor veli palatini",
+  "descriptionAr": null,
+  "descriptionEn": "muscle of the soft palate",
+  "wikidata": "Q1073869",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46731": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536707",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46732": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536708",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46733": {
+  "nameAr": "عضلة اللهاة",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "Human muscle",
+  "wikidata": "Q1417662",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA46751": {
+  "nameAr": "عضلة وجهية",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66536712",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49033": {
+  "nameAr": "عضلات العين",
+  "nameLatin": "Musculi externi bulbi oculi",
+  "descriptionAr": "عضلات تتحكم فى حركة العين",
+  "descriptionEn": "seven extrinsic muscles of the human eye",
+  "wikidata": "Q533979",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49035": {
+  "nameAr": "عضلة مستقيمة علوية",
+  "nameLatin": "Musculus rectus superior bulbi",
+  "descriptionAr": null,
+  "descriptionEn": "extraocular muscle that elevates the eye",
+  "wikidata": "Q1090548",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49036": {
+  "nameAr": "عضلة مستقيمة سفلية",
+  "nameLatin": "Musculus rectus inferior bulbi",
+  "descriptionAr": null,
+  "descriptionEn": "muscle in the orbit",
+  "wikidata": "Q1090267",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49037": {
+  "nameAr": "عضلة مستقيمة وسطية",
+  "nameLatin": "Musculus rectus medialis bulbi",
+  "descriptionAr": null,
+  "descriptionEn": "extraocular muscle that rotates the eye medially",
+  "wikidata": "Q1090541",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49038": {
+  "nameAr": "عضلة مستقيمة وحشية",
+  "nameLatin": "Musculus pterygoideus externus\"",
+  "descriptionAr": null,
+  "descriptionEn": "muscle on lateral side of the eye",
+  "wikidata": "Q1051835",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49039": {
+  "nameAr": "عضلة مائلة علوية",
+  "nameLatin": "Musculus obliquus superior bulbi",
+  "descriptionAr": null,
+  "descriptionEn": "part of the eye",
+  "wikidata": "Q913366",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49040": {
+  "nameAr": "عضلة مائلة سفلية",
+  "nameLatin": "Musculus obliquus inferior bulbi",
+  "descriptionAr": null,
+  "descriptionEn": "part of the eye",
+  "wikidata": "Q1051437",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49041": {
+  "nameAr": "عضلة رافعة الجفن العلوية",
+  "nameLatin": "Musculus levator palpebrae superioris",
+  "descriptionAr": null,
+  "descriptionEn": "Muscle in orbit that elevates upper eyelid",
+  "wikidata": "Q932908",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49044": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538458",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49045": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538459",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49046": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538460",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49047": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538461",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49048": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538462",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49049": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538463",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49050": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538464",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49051": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538465",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49052": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538466",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49053": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538467",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49054": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538468",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49055": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538469",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49056": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538470",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA49057": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66538471",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA51071": {
+  "nameAr": "عضلة مثنية طويلة للأصابع",
+  "nameLatin": "Musculus flexor digitorum longus",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "Muscle",
+  "wikidata": "Q1892025",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA51099": {
+  "nameAr": "عضلة ظنبوبية خلفية",
+  "nameLatin": "Musculus tibialis posterior",
+  "descriptionAr": "عضلة",
+  "descriptionEn": "muscle in the most central of all the leg muscles",
+  "wikidata": "Q1551145",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA51141": {
+  "nameAr": null,
+  "nameLatin": "Musculus extensor hallucis brevis",
+  "descriptionAr": null,
+  "descriptionEn": "muscle on the top of the foot that helps to extend the big toe",
+  "wikidata": "Q1330812",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA51144": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66540502",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA51145": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66540504",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA55226": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66544931",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA58274": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66554885",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64822": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561158",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64829": {
+  "nameAr": "عضلات أخمعية",
+  "nameLatin": "Musculi scaleni",
+  "descriptionAr": null,
+  "descriptionEn": "muscles on the sides of the neck",
+  "wikidata": "Q141615",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64875": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561208",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64916": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561284",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64917": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561286",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA64922": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": "either tensor fasciae latae, quadratus femoris, gemellus, gluteus minimus, gluteus medius, gluteus maximus, obturator muscle, or piriformis",
+  "wikidata": "Q126174587",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65004": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561310",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65008": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561318",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65014": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561330",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65015": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561332",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65016": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561334",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65017": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561336",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65018": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561338",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65019": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561340",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65020": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561342",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65045": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561353",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA65046": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66561355",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA77177": {
+  "nameAr": "عضلة حرقفية ضلعية",
+  "nameLatin": "Musculus iliocostalis",
+  "descriptionAr": "هي إحدى العضلات الناصبة للفقار",
+  "descriptionEn": "muscle of the torso",
+  "wikidata": "Q646925",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA77178": {
+  "nameAr": "عضلة طولى",
+  "nameLatin": "Musculus longissimus",
+  "descriptionAr": null,
+  "descriptionEn": "muscle organ",
+  "wikidata": "Q1085907",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA77179": {
+  "nameAr": "عضلة ناصبة شوكية",
+  "nameLatin": "Musculus spinalis",
+  "descriptionAr": null,
+  "descriptionEn": "Portion of the erector spinae",
+  "wikidata": "Q1088104",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA77180": {
+  "nameAr": "عضلة طاحلة",
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q2362434",
+  "arSource": "wikidata",
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA81752": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66588597",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA81753": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66588598",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA86033": {
+  "nameAr": null,
+  "nameLatin": "Musculus opponens digiti minimi pedis",
+  "descriptionAr": null,
+  "descriptionEn": "skeletal muscle of the foot",
+  "wikidata": "Q1954136",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA86034": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66592010",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ },
+ "FMA86035": {
+  "nameAr": null,
+  "nameLatin": null,
+  "descriptionAr": null,
+  "descriptionEn": null,
+  "wikidata": "Q66592011",
+  "arSource": null,
+  "reviewStatus": "needs_expert_review"
+ }
+}

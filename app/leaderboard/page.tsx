@@ -25,6 +25,7 @@ const LAB_TITLES_EN: Record<LabId, string> = {
   marketing: 'Digital Marketing Lab',
   management: 'Business Management Lab',
   python: 'Python Coding Lab',
+  anatomy: 'Anatomy Lab',
 };
 
 const SKILL_LEVEL_EN: Record<string, string> = {

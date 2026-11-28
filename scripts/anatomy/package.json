@@ -1,0 +1,15 @@
+{
+  "name": "seft-anatomy-asset-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "Offline build tools for the anatomy lab assets. Not part of the app bundle.",
+  "scripts": {
+    "build:skeleton": "node build-bp3d.mjs --system skeleton"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.3.0"
+  }
+}
