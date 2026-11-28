@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { BookOpenCheck, FileSpreadsheet, Table2 } from 'lucide-react';
+import { BookOpenCheck, FileSpreadsheet, Scale, Table2 } from 'lucide-react';
+import { CycleSimLab } from '@/components/labs/cycle-sim/cycle-sim-lab';
 import { useI18n } from '@/lib/i18n';
 import { Unit1GuidedLab } from '@/components/labs/accounting/guided-lab/unit1-guided-lab';
 import { PracticeLab } from '@/components/labs/practice/practice-lab';
@@ -23,11 +24,11 @@ const ExcelAccountingLab = dynamic(
   }
 );
 
-type HubMode = 'guided' | 'practice' | 'sandbox';
+type HubMode = 'cycle' | 'guided' | 'practice' | 'sandbox';
 
 export function AccountingLabHub() {
   const { pick } = useI18n();
-  const [hubMode, setHubMode] = useState<HubMode>('guided');
+  const [hubMode, setHubMode] = useState<HubMode>('cycle');
 
   return (
     <div className="space-y-4">
@@ -41,6 +42,26 @@ export function AccountingLabHub() {
         <button
           type="button"
           role="tab"
+          aria-selected={hubMode === 'cycle'}
+          onClick={() => setHubMode('cycle')}
+          data-testid="accounting-lab-cycle-tab"
+          className={cn(
+            'flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[14px] px-4 py-2 text-xs font-bold transition-all sm:flex-none sm:text-sm',
+            hubMode === 'cycle'
+              ? 'bg-[#2F6BFF] text-white shadow-xs'
+              : 'text-[#475569] hover:bg-[#F1F5F9] dark:text-[#CBD5E1] dark:hover:bg-[#070D1F]'
+          )}
+        >
+          <Scale className="h-4 w-4 shrink-0" />
+          <span className="sm:hidden">{pick('محاكاة الدورة', 'Cycle Sim')}</span>
+          <span className="hidden sm:inline">
+            {pick('محاكاة الدورة المحاسبية الكاملة', 'Full Accounting Cycle Simulation')}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
           aria-selected={hubMode === 'guided'}
           onClick={() => setHubMode('guided')}
           className={cn(
@@ -51,7 +72,8 @@ export function AccountingLabHub() {
           )}
         >
           <BookOpenCheck className="h-4 w-4 shrink-0" />
-          <span>
+          <span className="sm:hidden">{pick('الشرح', 'Guided')}</span>
+          <span className="hidden sm:inline">
             {pick(
               'الشرح المبسط والمختبر التطبيقي (الوحدة 1)',
               'Guided Learn & Practice Lab (Unit 1)'
@@ -92,12 +114,14 @@ export function AccountingLabHub() {
           )}
         >
           <FileSpreadsheet className="h-4 w-4 shrink-0" />
-          <span>
+          <span className="sm:hidden">{pick('Excel', 'Excel')}</span>
+          <span className="hidden sm:inline">
             {pick('مختبر الدفاتر الحر (Excel)', 'Free Ledger Workspace (Excel)')}
           </span>
         </button>
       </div>
 
+      {hubMode === 'cycle' && <CycleSimLab />}
       {hubMode === 'guided' && <Unit1GuidedLab onOpenExcelSandbox={() => setHubMode('sandbox')} />}
       {hubMode === 'practice' && <PracticeLab />}
       {hubMode === 'sandbox' && <ExcelAccountingLab />}
