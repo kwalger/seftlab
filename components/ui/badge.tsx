@@ -12,11 +12,11 @@ const badgeVariants = cva(
         turquoise:
           'bg-[#F1F4F9] text-[#0A1630] border border-[#E3E8F0] dark:bg-[#0F1E3E] dark:text-[#FAFBFC] dark:border-[#1E325C]',
         success:
-          'bg-[#0A1630] text-[#FAFBFC] border border-[#0A1630] dark:bg-[#2F6BFF] dark:text-[#FAFBFC] dark:border-[#2F6BFF]',
+          'bg-emerald-500/10 text-emerald-700 border border-emerald-500/30 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/30',
         warning:
-          'bg-[#F1F4F9] text-[#0A1630] border border-[#E3E8F0] dark:bg-[#0F1E3E] dark:text-[#FAFBFC] dark:border-[#1E325C]',
+          'bg-amber-500/10 text-amber-700 border border-amber-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/30',
         danger:
-          'bg-[#F1F4F9] text-[#0A1630] border border-[#E3E8F0] dark:bg-[#0F1E3E] dark:text-[#FAFBFC] dark:border-[#1E325C]',
+          'bg-red-500/10 text-red-700 border border-red-500/30 dark:bg-red-400/15 dark:text-red-300 dark:border-red-400/30',
         neutral:
           'bg-[#F1F4F9] text-[#0A1630]/80 border border-[#E3E8F0] dark:bg-[#0F1E3E] dark:text-[#94A3B8] dark:border-[#1E325C]',
         secondary:

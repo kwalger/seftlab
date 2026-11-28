@@ -4,6 +4,7 @@ import React from 'react';
 import { Bell, ShieldAlert } from 'lucide-react';
 import { useAdminStore } from '@/store/use-admin-store';
 import { ChartCard, PageHeader } from '@/components/dashboard/ui-kit';
+import { NotificationPermissionControl } from '@/components/pwa/notification-permission-control';
 
 export default function AdminNotificationsPage() {
   const { approvalRequests, auditLogs } = useAdminStore();
@@ -12,11 +13,13 @@ export default function AdminNotificationsPage() {
   ).length;
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
         title="مركز إشعارات وتنبيهات النظام"
         description="تنبيهات فورية حول طلبات التوثيق الجديدة والعمليات الأمنية في المنصة."
       />
+
+      <NotificationPermissionControl variant="card" />
 
       <ChartCard
         title="التنبيهات النشطة"

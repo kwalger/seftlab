@@ -12,17 +12,21 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { getDashboardHomeForUser } from '@/lib/auth-constants';
+import { useI18n } from '@/lib/i18n';
 import { useKeyboardOffset } from '@/hooks/use-keyboard-offset';
 import { cn } from '@/lib/utils';
 
 export function MobileBottomNav() {
   const pathname = usePathname();
   const { user } = useAppStore();
+  const { pick } = useI18n();
   const { isKeyboardOpen } = useKeyboardOffset(false);
 
   const isDashboardRoute =
     pathname === '/student' ||
     pathname.startsWith('/student/') ||
+    pathname === '/lab' ||
+    pathname.startsWith('/lab/') ||
     pathname === '/teacher' ||
     pathname.startsWith('/teacher/') ||
     pathname === '/company' ||
@@ -42,11 +46,19 @@ export function MobileBottomNav() {
   const accountHref = getDashboardHomeForUser(user);
 
   const tabs = [
-    { href: '/', label: 'الرئيسية', icon: Home },
-    { href: '/labs', label: 'المختبرات', icon: FlaskConical },
-    { href: '/leaderboard', label: 'المتصدرون', icon: Trophy },
-    { href: '/for-companies', label: 'للشركات', icon: Building2 },
-    { href: accountHref, label: 'لوحتي', icon: LayoutDashboard },
+    { href: '/', label: pick('الرئيسية', 'Home'), icon: Home },
+    { href: '/labs', label: pick('المختبرات', 'Labs'), icon: FlaskConical },
+    { href: '/leaderboard', label: pick('المتصدرون', 'Ranks'), icon: Trophy },
+    {
+      href: '/for-companies',
+      label: pick('أصحاب العمل', 'Employers'),
+      icon: Building2,
+    },
+    {
+      href: accountHref,
+      label: pick('لوحتي', 'Dashboard'),
+      icon: LayoutDashboard,
+    },
   ];
 
   return (
@@ -55,7 +67,7 @@ export function MobileBottomNav() {
       className="pointer-events-none fixed inset-x-0 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-[392px] px-2.5 md:hidden"
     >
       <nav
-        aria-label="التنقل السفلي السريع"
+        aria-label={pick('التنقل السفلي السريع', 'Quick bottom navigation')}
         className="pointer-events-auto flex h-[62px] items-center justify-around gap-0.5 rounded-[28px] border border-[#E3E8F0]/90 bg-white/92 px-1.5 shadow-[0_12px_32px_rgba(10,22,48,0.12)] backdrop-blur-xl dark:border-[#1E325C] dark:bg-[#0A1630]/92 dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
       >
         {tabs.map((tab) => {

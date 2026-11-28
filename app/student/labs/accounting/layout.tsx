@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { StudentShell } from '@/components/dashboard/student-shell';
 
 export const metadata: Metadata = {
-  title: 'مختبر المحاسبة المالية',
+  title: 'دورة المحاسبة المالية',
   description:
-    'مختبر تفاعلي تطبيقي لمبادئ المحاسبة المالية: المعادلة المحاسبية، القيود اليومية، حسابات الأستاذ، والقوائم المالية بالدينار الأردني.',
+    'تدرّب خطوة بخطوة في دورة المحاسبة المالية التفاعلية على القيود اليومية، حسابات الأستاذ، والمشاريع العملية المقررة مع تصحيح آلي فوري. ابدأ التعلم الآن.',
 };
 
 export default function StudentAccountingLabLayout({

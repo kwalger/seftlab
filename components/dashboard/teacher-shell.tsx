@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { useTeacherStore } from '@/store/use-teacher-store';
+import { useI18n } from '@/lib/i18n';
 import {
   DashboardAppShell,
   SidebarNavItem,
@@ -21,6 +22,7 @@ import {
 
 export function TeacherShell({ children }: { children: React.ReactNode }) {
   const { user } = useAppStore();
+  const { pick } = useI18n();
   const {
     notifications,
     markAllNotificationsRead,
@@ -43,48 +45,48 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
 
   const navItems: SidebarNavItem[] = [
     {
-      label: 'الرئيسية',
+      label: pick('الرئيسية', 'Overview'),
       href: '/teacher',
       icon: LayoutDashboard,
     },
     {
-      label: 'الشعب الدراسية',
+      label: pick('الشعب الدراسية', 'Classes'),
       href: '/teacher/classes',
       icon: Users,
     },
     {
-      label: 'الواجبات والتكاليف',
+      label: pick('الواجبات والتكاليف', 'Assignments'),
       href: '/teacher/assignments',
       icon: ClipboardCheck,
     },
     {
-      label: 'مكتبة القوالب (40 قالب)',
+      label: pick('مكتبة القوالب (40 قالب)', 'Template Library (40)'),
       href: '/teacher/templates',
       icon: Library,
     },
     {
-      label: 'التسليمات والمراجعة',
+      label: pick('التسليمات والمراجعة', 'Submissions & Review'),
       href: '/teacher/assignments/asg-u1-comprehensive',
       icon: CheckSquare,
       badgeCount: needsReviewCount,
     },
     {
-      label: 'سجل العلامات (Excel)',
+      label: pick('سجل العلامات (Excel)', 'Gradebook (Excel)'),
       href: '/teacher/gradebook',
       icon: FileSpreadsheet,
     },
     {
-      label: 'مختبر المحاسبة وبنك الأسئلة',
+      label: pick('مختبر المحاسبة وبنك الأسئلة', 'Accounting Lab & Question Bank'),
       href: '/labs/accounting',
       icon: FlaskConical,
     },
     {
-      label: 'الإعلانات الدراسية',
+      label: pick('الإعلانات الدراسية', 'Announcements'),
       href: '/teacher/announcements',
       icon: Megaphone,
     },
     {
-      label: 'الإعدادات',
+      label: pick('الإعدادات', 'Settings'),
       href: '/teacher/settings',
       icon: Settings,
     },
@@ -97,13 +99,16 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
       identitySubtitle={teacherOrg}
       avatarUrl={user?.avatarUrl || user?.photoURL}
       publicProfileHref="/labs"
-      publicProfileLabel="عرض المختبرات التعليمية"
+      publicProfileLabel={pick('عرض المختبرات التعليمية', 'View Educational Labs')}
       navItems={navItems}
       notifications={notifications}
       onMarkAllNotificationsRead={markAllNotificationsRead}
       onMarkNotificationRead={markNotificationRead}
-      bannerText="مكتبة القوالب الأكاديمية: يتوفر الآن 40 قالب واجب تطبيقي جاهز للنسخ والتخصيص في المختبرات الأربعة."
-      bannerActionLabel="فتح مكتبة القوالب"
+      bannerText={pick(
+        'مكتبة القوالب الأكاديمية: يتوفر الآن 40 قالب واجب تطبيقي جاهز للنسخ والتخصيص في المختبرات الأربعة.',
+        'Academic Template Library: 40 ready-to-assign practical templates are now available across all four labs.'
+      )}
+      bannerActionLabel={pick('فتح مكتبة القوالب', 'Open Templates')}
       bannerActionHref="/teacher/templates"
       bannerDismissed={announcementDismissed}
       onDismissBanner={dismissAnnouncement}

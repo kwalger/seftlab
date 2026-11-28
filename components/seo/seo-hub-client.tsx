@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import {
@@ -63,14 +63,14 @@ const CORE_SILO_LINKS = [
   },
   {
     href: '/for-companies',
-    title: 'بوابة الشركات واستقطاب الخريجين',
-    anchor: 'استكشاف الكفاءات الجامعية بناءً على نتائج المختبرات الموثقة',
-    group: 'الموهبة والتوظيف',
+    title: 'بوابة أصحاب العمل لاستعراض المخرجات العملية',
+    anchor: 'اطّلاع مجاني لأصحاب العمل على المخرجات العملية الموثقة للطلبة',
+    group: 'أصحاب العمل والمخرجات',
   },
   {
     href: '/about',
-    title: `عن منصة SEFT Lab والمؤسس ${FOUNDER_NAME}`,
-    anchor: `${FOUNDER_TITLE} والرؤية التعليمية والقانونية`,
+    title: `عن مبادرة SEFT Lab التطوعية والمؤسس ${FOUNDER_NAME}`,
+    anchor: `${FOUNDER_TITLE} والرؤية التطوعية والقانونية`,
     group: 'الحوكمة والقانون',
   },
   {
@@ -93,15 +93,19 @@ const CORE_SILO_LINKS = [
   },
 ];
 
+const emptySubscribe = () => () => {};
+
 export function SeoHubClient({ baseUrl }: SeoHubClientProps) {
   const [originOverride, setOriginOverride] = useState<string | null>(null);
-  const effectiveOrigin = useMemo(() => {
-    if (originOverride) return originOverride;
-    if (typeof window !== 'undefined' && window.location?.origin) {
-      return window.location.origin;
-    }
-    return baseUrl;
-  }, [originOverride, baseUrl]);
+  const clientOrigin = useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : baseUrl,
+    () => baseUrl
+  );
+  const effectiveOrigin = originOverride ?? clientOrigin;
 
   const copyValue = async (label: string, text: string) => {
     try {

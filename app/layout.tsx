@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Toaster } from 'sonner';
 import { Navbar } from '@/components/shared/navbar';
 import { Footer } from '@/components/shared/footer';
 import { MobileBottomNav } from '@/components/shared/mobile-bottom-nav';
 import { OfflineIndicator } from '@/components/pwa/offline-indicator';
 import { SmartPWAInstallBanner } from '@/components/pwa/pwa-install-button';
+import { PWARuntimeManager } from '@/components/pwa/pwa-runtime-manager';
+import { LocaleSyncToaster } from '@/components/providers/locale-sync';
 import { SmoothScrollProvider } from '@/components/shared/smooth-scroll-provider';
 import { PageTransition } from '@/components/shared/page-transition';
 import { FirebaseAuthSync } from '@/components/providers/firebase-auth-sync';
@@ -39,28 +40,27 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  applicationName: 'SEFT Lab — seftlab.com',
+  applicationName: 'SEFT Lab',
   title: {
-    default:
-      'SEFT Lab (seftlab.com) — Skills, Experience, Future, Training | منصة المختبرات التطبيقية',
-    template: '%s | SEFT Lab (seftlab.com)',
+    default: 'SEFT Lab - الرئيسية',
+    template: 'SEFT Lab - %s',
   },
   description:
-    'منصة SEFT Lab العالمية (Skills, Experience, Future, Training — مهارات، خبرة، مستقبل، تدريب) بقيادة المؤسس والرئيس التنفيذي حسن عبدالرحمن العرجان: مختبرات عملية وجداول محاكاة تبني للطلاب خبرة حقيقية موثقة للجامعات والشركات.',
+    'SEFT Lab مبادرة تطوعية مجانية للتطبيق العملي في المحاسبة والتسويق والإدارة وبايثون لبناء بروفايل أعمال حقيقي للطلبة والخريجين. ابدأ التدريب مجاناً الآن.',
   keywords: [
     'SEFT Lab',
     'seftlab.com',
     'Skills Experience Future Training',
-    'سيفت لاب',
+    'مبادرة تطوعية',
+    'جائزة الحسين بن عبدالله الثاني للعمل التطوعي',
     'حسن عبدالرحمن العرجان',
     'مختبر المحاسبة المالية',
-    'تأهيل الخريجين للشركات',
-    'جداول المحاسبة التطبيقية',
-    'منصة تعليمية تطبيقية',
+    'التدريب العملي المجاني للطلبة',
+    'بروفايل الأعمال العملي',
   ],
   authors: [{ name: 'حسن عبدالرحمن العرجان', url: `${baseUrl}/about` }],
-  creator: 'حسن عبدالرحمن العرجان — المؤسس والرئيس التنفيذي لمنصة SEFT Lab',
-  publisher: 'SEFT Lab — seftlab.com',
+  creator: 'حسن عبدالرحمن العرجان — مؤسس مبادرة SEFT Lab التطوعية',
+  publisher: 'SEFT Lab',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -86,77 +86,21 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'SEFT Lab (seftlab.com) — Skills, Experience, Future, Training',
+    title: 'SEFT Lab - الرئيسية',
     description:
-      'مهارات، خبرة، مستقبل، وتدريب عملي موثق: مختبرات تفاعلية تحول الدراسة الجامعية إلى خبرة عملية قابلة للقياس.',
+      'SEFT Lab مبادرة تطوعية مجانية للتطبيق العملي في المحاسبة والتسويق والإدارة وبايثون لبناء بروفايل أعمال حقيقي للطلبة والخريجين. ابدأ التدريب مجاناً الآن.',
     url: baseUrl,
-    siteName: 'SEFT Lab — seftlab.com',
+    siteName: 'SEFT Lab',
     type: 'website',
     locale: 'ar_JO',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SEFT Lab (seftlab.com) — Skills, Experience, Future, Training',
+    title: 'SEFT Lab - الرئيسية',
     description:
-      'منصة المختبرات التطبيقية العالمية لتمكين طلبة الجامعات والخريجين بمهارات وخبرة عملية موثقة.',
+      'SEFT Lab مبادرة تطوعية مجانية للتطبيق العملي في المحاسبة والتسويق والإدارة وبايثون لبناء بروفايل أعمال حقيقي للطلبة والخريجين. ابدأ التدريب مجاناً الآن.',
   },
 };
-
-const fetchDescriptorGuardScript = `
-(function () {
-  window.addEventListener(
-    'error',
-    function (event) {
-      var filename = (event && event.filename) || '';
-      var message = (event && event.message) || '';
-      if (
-        filename.indexOf('chrome-extension://') === 0 ||
-        message.indexOf('Cannot set property fetch of #<Window>') !== -1
-      ) {
-        event.stopImmediatePropagation();
-        event.preventDefault();
-      }
-    },
-    true
-  );
-
-  window.addEventListener(
-    'unhandledrejection',
-    function (event) {
-      var reason = event && event.reason;
-      var stack = (reason && reason.stack) || '';
-      var msg = (reason && reason.message) || String(reason || '');
-      if (
-        stack.indexOf('chrome-extension://') !== -1 ||
-        msg.indexOf('Cannot set property fetch of #<Window>') !== -1
-      ) {
-        event.stopImmediatePropagation();
-        event.preventDefault();
-      }
-    },
-    true
-  );
-
-  try {
-    var host = window.location && window.location.hostname;
-    if (
-      (host === 'localhost' || host === '127.0.0.1') &&
-      typeof navigator !== 'undefined' &&
-      'serviceWorker' in navigator &&
-      typeof navigator.serviceWorker.getRegistrations === 'function'
-    ) {
-      navigator.serviceWorker
-        .getRegistrations()
-        .then(function (regs) {
-          regs.forEach(function (reg) {
-            reg.unregister().catch(function () {});
-          });
-        })
-        .catch(function () {});
-    }
-  } catch (_) {}
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -172,6 +116,14 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head suppressHydrationWarning>
+        <script
+          id="seftlab-locale-init"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var l=localStorage.getItem('seftlab_lang');if(!l){var m=document.cookie.match(/(?:^|;\\s*)seftlab_lang=(en|ar)/);if(m)l=m[1];}if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -188,17 +140,13 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <script
-          id="fetch-guard-script"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: fetchDescriptorGuardScript }}
-        />
-        <script
           id="schema-jsonld-root"
           type="application/ld+json"
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(rootJsonLd) }}
         />
         <FirebaseAuthSync />
+        <PWARuntimeManager />
         <SmoothScrollProvider>
           <OfflineIndicator />
           <Navbar />
@@ -209,14 +157,7 @@ export default function RootLayout({
           <MobileBottomNav />
           <SmartPWAInstallBanner />
         </SmoothScrollProvider>
-        <Toaster
-          position="top-center"
-          dir="rtl"
-          toastOptions={{
-            className:
-              'mt-[env(safe-area-inset-top)] rounded-[12px] border border-[#E3E8F0] bg-white text-[#0A1630] font-sans text-sm font-medium shadow-lg dark:border-[#1E325C] dark:bg-[#0A1630] dark:text-[#FAFBFC]',
-          }}
-        />
+        <LocaleSyncToaster />
       </body>
     </html>
   );

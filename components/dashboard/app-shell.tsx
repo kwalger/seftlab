@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useCallback, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpLeft,
+  ArrowUpRight,
   Bell,
   ChevronDown,
   ChevronLeft,
@@ -18,16 +20,19 @@ import {
   Moon,
   Search,
   Settings,
+  ShieldCheck,
   Sun,
   User,
   X,
-  Repeat,
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { isSuperAdminEmail } from '@/lib/auth-constants';
+import { useI18n } from '@/lib/i18n';
 import { UserRole } from '@/types';
 import { DashboardNotification } from '@/data/dashboard-mock-data';
 import { DashboardCommandPalette } from '@/components/dashboard/command-palette';
+import { LanguageToggleButton } from '@/components/providers/locale-sync';
+import { NotificationPermissionControl } from '@/components/pwa/notification-permission-control';
 import { PWAInstallButton } from '@/components/pwa/pwa-install-button';
 import { TadreebakLogo } from '@/components/shared/tadreebak-logo';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
@@ -39,8 +44,6 @@ import {
 import { useKeyboardOffset } from '@/hooks/use-keyboard-offset';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
-
-const IS_DEV = process.env.NODE_ENV === 'development';
 
 export interface SidebarNavSubItem {
   label: string;
@@ -64,6 +67,48 @@ export interface SidebarNavItem {
   children?: SidebarNavChildItem[];
   section?: string;
   highlight?: boolean;
+}
+
+function SearchParamsSync({
+  onChange,
+}: {
+  onChange: (search: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
+
+  useEffect(() => {
+    onChange(search);
+  }, [search, onChange]);
+
+  return null;
+}
+
+function isExactNavHrefActive(
+  href: string,
+  currentPathname: string,
+  currentSearch: string
+): boolean {
+  const qIndex = href.indexOf('?');
+  const targetPath = qIndex === -1 ? href : href.slice(0, qIndex);
+  const targetQuery = qIndex === -1 ? '' : href.slice(qIndex + 1);
+
+  if (currentPathname !== targetPath) {
+    return false;
+  }
+
+  const activeParams = new URLSearchParams(currentSearch);
+  if (targetQuery) {
+    const targetParams = new URLSearchParams(targetQuery);
+    for (const [k, v] of targetParams.entries()) {
+      if (activeParams.get(k) !== v) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  return !activeParams.get('tab');
 }
 
 export function DashboardAppShell({
@@ -103,24 +148,30 @@ export function DashboardAppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, theme, toggleTheme, switchRole, logoutUser } = useAppStore();
+  const { user, theme, toggleTheme, logoutUser } = useAppStore();
+  const { isEn, pick } = useI18n();
+
   const isAdminSession = Boolean(
     user && (user.role === 'admin' || isSuperAdminEmail(user.email))
   );
   const { isKeyboardOpen } = useKeyboardOffset(false);
   const isMobile = useIsMobile();
 
+  const [currentSearch, setCurrentSearch] = useState('');
   const [collapsed, setCollapsed] = useState(false);
   const [mobileSheetPath, setMobileSheetPath] = useState<string | null>(null);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     'الواجبات العملية': true,
     المختبرات: true,
-    'التدريب العملي والمختبر': true,
-    'التطبيق العملي (المختبر)': true,
+    المختبر: true,
+    الدورات: true,
+    Labs: true,
+    Lab: true,
+    Courses: true,
   });
   const [openSubGroups, setOpenSubGroups] = useState<Record<string, boolean>>({
     المختبر: true,
-    'التدريب العملي': true,
+    Lab: true,
   });
   const [commandOpen, setCommandOpen] = useState(false);
   const [notifPath, setNotifPath] = useState<string | null>(null);
@@ -128,6 +179,8 @@ export function DashboardAppShell({
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [menuTourActive, setMenuTourActive] = useState(false);
   const mobileDrawerScrollRef = useRef<HTMLDivElement | null>(null);
+  const notifContainerRef = useRef<HTMLDivElement | null>(null);
+  const accountContainerRef = useRef<HTMLDivElement | null>(null);
 
   const mobileSheetOpen = mobileSheetPath === pathname;
   const notifOpen = notifPath === pathname;
@@ -139,22 +192,20 @@ export function DashboardAppShell({
   );
 
   const expandTourMenuGroups = useCallback(() => {
-    setOpenGroups((prev) => {
-      if (prev['القاعات'] && prev['التدريب العملي والمختبر']) return prev;
-      return {
-        ...prev,
-        القاعات: true,
-        'التدريب العملي والمختبر': true,
-      };
-    });
-    setOpenSubGroups((prev) => {
-      if (prev['المختبر'] && prev['التدريب العملي']) return prev;
-      return {
-        ...prev,
-        المختبر: true,
-        'التدريب العملي': true,
-      };
-    });
+    setOpenGroups((prev) => ({
+      ...prev,
+      القاعات: true,
+      المختبر: true,
+      الدورات: true,
+      Classrooms: true,
+      Lab: true,
+      Courses: true,
+    }));
+    setOpenSubGroups((prev) => ({
+      ...prev,
+      المختبر: true,
+      Lab: true,
+    }));
   }, []);
 
   const setNotifOpen = (val: boolean | ((prev: boolean) => boolean)) => {
@@ -173,6 +224,42 @@ export function DashboardAppShell({
     });
   };
 
+  useEffect(() => {
+    if (!notifOpen && !accountOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (
+        notifContainerRef.current &&
+        target &&
+        !notifContainerRef.current.contains(target)
+      ) {
+        setNotifPath(null);
+      }
+      if (
+        accountContainerRef.current &&
+        target &&
+        !accountContainerRef.current.contains(target)
+      ) {
+        setAccountPath(null);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setNotifPath(null);
+        setAccountPath(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [notifOpen, accountOpen]);
+
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const toggleGroup = (label: string) => {
@@ -181,28 +268,6 @@ export function DashboardAppShell({
 
   const toggleSubGroup = (label: string) => {
     setOpenSubGroups((prev) => ({ ...prev, [label]: !prev[label] }));
-  };
-
-  const handleSwitchDashboardRole = (targetRole?: UserRole) => {
-    const nextRole =
-      targetRole ||
-      (mode === 'student'
-        ? 'teacher'
-        : mode === 'teacher'
-        ? 'company'
-        : 'student');
-    switchRole(nextRole);
-    setAccountOpen(false);
-    setMobileSheetOpen(false);
-    const home =
-      nextRole === 'company'
-        ? '/company'
-        : nextRole === 'teacher'
-        ? '/teacher'
-        : nextRole === 'admin'
-        ? '/admin'
-        : '/student';
-    router.push(`${home}?role=${nextRole}`);
   };
 
   const confirmAndLogout = () => {
@@ -227,7 +292,9 @@ export function DashboardAppShell({
         const targetHref =
           'href' in firstChild && firstChild.href
             ? firstChild.href
-            : 'children' in firstChild && firstChild.children && firstChild.children.length > 0
+            : 'children' in firstChild &&
+              firstChild.children &&
+              firstChild.children.length > 0
             ? firstChild.children[0].href
             : '/student/labs/accounting';
         return {
@@ -243,6 +310,9 @@ export function DashboardAppShell({
     .slice(0, 4);
 
   const isNavHrefActive = (href: string) => {
+    if (href.includes('?') || href === '/student/labs/accounting') {
+      return isExactNavHrefActive(href, pathname, currentSearch);
+    }
     if (
       href === '/student' ||
       href === '/teacher' ||
@@ -260,13 +330,13 @@ export function DashboardAppShell({
     pathname === '/company' ||
     pathname === '/admin';
 
-  const renderNavLinks = (isIconOnly: boolean, isMobile = false) => {
+  const renderNavLinks = (isIconOnly: boolean, isMobileView = false) => {
     let previousSection: string | undefined = undefined;
 
     return (
       <nav
-        data-tour-menu={isMobile ? 'mobile' : 'desktop'}
-        aria-label="قائمة لوحة التحكم"
+        data-tour-menu={isMobileView ? 'mobile' : 'desktop'}
+        aria-label={pick('قائمة لوحة التحكم', 'Dashboard menu')}
         className="space-y-1"
       >
         {navItems.map((item) => {
@@ -274,7 +344,9 @@ export function DashboardAppShell({
           const hasChildren = Boolean(item.children && item.children.length > 0);
           const isGroupOpen = openGroups[item.label] ?? false;
           const isDirectActive = item.href ? isNavHrefActive(item.href) : false;
-          const showSection = Boolean(item.section && item.section !== previousSection);
+          const showSection = Boolean(
+            item.section && item.section !== previousSection
+          );
           if (item.section) {
             previousSection = item.section;
           }
@@ -286,10 +358,10 @@ export function DashboardAppShell({
                   suppressHydrationWarning
                   className={cn(
                     'px-3 pt-3.5 pb-1.5 text-[10.5px] font-bold tracking-wide transition-colors',
-                    isMobile
+                    isMobileView
                       ? 'text-[#526077] dark:text-[#94A3B8]'
                       : 'text-[#8BB2FF]/85',
-                    isIconOnly && 'text-center px-0'
+                    isIconOnly && 'px-0 text-center'
                   )}
                 >
                   {!isIconOnly ? (
@@ -314,7 +386,7 @@ export function DashboardAppShell({
                     }}
                     className={cn(
                       'flex min-h-[44px] w-full items-center justify-between rounded-[16px] px-3.5 py-2.5 text-xs font-medium transition-all',
-                      isMobile
+                      isMobileView
                         ? 'border border-[#E3E8F0] bg-[#FAFBFC] text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]'
                         : 'text-[#CBD5E1] hover:bg-white/[0.06] hover:text-white',
                       isIconOnly && 'justify-center px-0'
@@ -332,7 +404,7 @@ export function DashboardAppShell({
                             <span
                               className={cn(
                                 'font-tabular rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold',
-                                isMobile
+                                isMobileView
                                   ? 'bg-[#2F6BFF]/12 text-[#2F6BFF]'
                                   : 'bg-[#2F6BFF] text-white'
                               )}
@@ -353,8 +425,8 @@ export function DashboardAppShell({
                   {!isIconOnly && isGroupOpen && (
                     <div
                       className={cn(
-                        'mr-4 space-y-1 border-r pr-3',
-                        isMobile
+                        'ms-4 space-y-1 border-s ps-3',
+                        isMobileView
                           ? 'border-[#E3E8F0] dark:border-[#1E325C]'
                           : 'border-[#1E325C]'
                       )}
@@ -366,7 +438,8 @@ export function DashboardAppShell({
                           sub.children.length > 0;
 
                         if (hasSubChildren) {
-                          const isSubGroupOpen = openSubGroups[sub.label] ?? true;
+                          const isSubGroupOpen =
+                            openSubGroups[sub.label] ?? true;
                           return (
                             <div
                               key={sub.label || subIdx}
@@ -378,7 +451,7 @@ export function DashboardAppShell({
                                 onClick={() => toggleSubGroup(sub.label)}
                                 className={cn(
                                   'flex min-h-[34px] w-full items-center justify-between rounded-[12px] px-2.5 py-1.5 text-[11.5px] font-bold transition-all',
-                                  isMobile
+                                  isMobileView
                                     ? 'text-[#334155] hover:bg-[#F1F5F9] dark:text-[#CBD5E1] dark:hover:bg-[#0E1A38]'
                                     : 'text-[#8BB2FF]/95 hover:bg-white/[0.04] hover:text-white'
                                 )}
@@ -393,7 +466,7 @@ export function DashboardAppShell({
                                       <span
                                         className={cn(
                                           'font-tabular rounded-[6px] px-1.5 py-0.5 text-[10px] font-semibold',
-                                          isMobile
+                                          isMobileView
                                             ? 'bg-[#2F6BFF]/12 text-[#2F6BFF]'
                                             : 'bg-[#2F6BFF] text-white'
                                         )}
@@ -413,14 +486,18 @@ export function DashboardAppShell({
                               {isSubGroupOpen && (
                                 <div
                                   className={cn(
-                                    'mr-2.5 space-y-1 border-r pr-2 my-0.5',
-                                    isMobile
+                                    'my-0.5 ms-2.5 space-y-1 border-s ps-2',
+                                    isMobileView
                                       ? 'border-[#E3E8F0] dark:border-[#1E325C]'
                                       : 'border-[#1E325C]'
                                   )}
                                 >
                                   {sub.children!.map((child) => {
-                                    const childActive = pathname === child.href;
+                                    const childActive = isExactNavHrefActive(
+                                      child.href,
+                                      pathname,
+                                      currentSearch
+                                    );
                                     return (
                                       <Link
                                         key={child.href}
@@ -430,10 +507,10 @@ export function DashboardAppShell({
                                         className={cn(
                                           'flex min-h-[38px] items-center rounded-[12px] px-3 py-1.5 text-xs transition-all',
                                           childActive
-                                            ? isMobile
+                                            ? isMobileView
                                               ? 'bg-[#2F6BFF]/10 font-semibold text-[#2F6BFF]'
                                               : 'bg-[#2F6BFF] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(47,107,255,0.55)]'
-                                            : isMobile
+                                            : isMobileView
                                             ? 'text-[#526077] dark:text-[#94A3B8]'
                                             : 'text-[#94A3B8] hover:bg-white/[0.06] hover:text-white'
                                         )}
@@ -449,7 +526,11 @@ export function DashboardAppShell({
                         }
 
                         const flatChild = sub as SidebarNavSubItem;
-                        const subActive = pathname === flatChild.href;
+                        const subActive = isExactNavHrefActive(
+                          flatChild.href,
+                          pathname,
+                          currentSearch
+                        );
                         return (
                           <Link
                             key={flatChild.href}
@@ -459,10 +540,10 @@ export function DashboardAppShell({
                             className={cn(
                               'flex min-h-[42px] items-center rounded-[16px] px-3.5 py-2 text-xs transition-all',
                               subActive
-                                ? isMobile
+                                ? isMobileView
                                   ? 'bg-[#2F6BFF]/10 font-semibold text-[#2F6BFF]'
                                   : 'bg-[#2F6BFF] font-semibold text-white shadow-[0_8px_20px_-6px_rgba(47,107,255,0.55)]'
-                                : isMobile
+                                : isMobileView
                                 ? 'text-[#526077] dark:text-[#94A3B8]'
                                 : 'text-[#94A3B8] hover:bg-white/[0.06] hover:text-white'
                             )}
@@ -486,10 +567,10 @@ export function DashboardAppShell({
                     item.highlight
                       ? isDirectActive
                         ? 'bg-gradient-to-r from-[#1E56E8] to-[#2F6BFF] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(47,107,255,0.6)]'
-                        : isMobile
+                        : isMobileView
                         ? 'border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 font-semibold text-[#2F6BFF] dark:bg-[#2F6BFF]/15 dark:text-[#8BB2FF]'
-                        : 'border border-[#2F6BFF]/30 bg-[#2F6BFF]/15 font-semibold text-[#E0EAFF] hover:bg-[#2F6BFF]/25 hover:text-white shadow-xs'
-                      : isMobile
+                        : 'border border-[#2F6BFF]/30 bg-[#2F6BFF]/15 font-semibold text-[#E0EAFF] shadow-xs hover:bg-[#2F6BFF]/25 hover:text-white'
+                      : isMobileView
                       ? isDirectActive
                         ? 'bg-[#2F6BFF] text-white'
                         : 'border border-[#E3E8F0] bg-white text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]'
@@ -499,31 +580,33 @@ export function DashboardAppShell({
                     isIconOnly && 'justify-center px-0'
                   )}
                 >
-                  {!isMobile && isDirectActive && !item.highlight && (
-                    <span className="absolute right-0 top-1.5 bottom-1.5 w-[3px] rounded-l-full bg-[#2F6BFF]" />
+                  {!isMobileView && isDirectActive && !item.highlight && (
+                    <span className="absolute start-0 top-1.5 bottom-1.5 w-[3px] rounded-e-full bg-[#2F6BFF]" />
                   )}
                   <span className="flex items-center gap-3">
                     <Icon
                       className={cn(
                         'h-4 w-4 shrink-0 stroke-[1.5]',
-                        !isMobile && isDirectActive ? 'text-[#2F6BFF]' : '',
+                        !isMobileView && isDirectActive ? 'text-[#2F6BFF]' : '',
                         item.highlight ? 'text-[#60A5FA]' : ''
                       )}
                     />
                     {!isIconOnly && <span>{item.label}</span>}
                   </span>
-                  {!isIconOnly && typeof item.badgeCount === 'number' && item.badgeCount > 0 && (
-                    <span
-                      className={cn(
-                        'font-tabular rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold',
-                        isMobile && isDirectActive
-                          ? 'bg-white text-[#2F6BFF]'
-                          : 'bg-[#2F6BFF] text-white'
-                      )}
-                    >
-                      {item.badgeCount}
-                    </span>
-                  )}
+                  {!isIconOnly &&
+                    typeof item.badgeCount === 'number' &&
+                    item.badgeCount > 0 && (
+                      <span
+                        className={cn(
+                          'font-tabular rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold',
+                          isMobileView && isDirectActive
+                            ? 'bg-white text-[#2F6BFF]'
+                            : 'bg-[#2F6BFF] text-white'
+                        )}
+                      >
+                        {item.badgeCount}
+                      </span>
+                    )}
                 </Link>
               )}
             </React.Fragment>
@@ -535,6 +618,15 @@ export function DashboardAppShell({
 
   const renderDesktopSidebar = () => {
     const isIconOnly = collapsed;
+    const roleChipLabel = isAdminSession
+      ? pick('أدمن', 'Admin')
+      : mode === 'student'
+      ? pick('طالب', 'Student')
+      : mode === 'teacher'
+      ? pick('معلم', 'Educator')
+      : mode === 'company'
+      ? pick('شركة', 'Employer')
+      : pick('أدمن', 'Admin');
 
     return (
       <div className="flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#1E325C]/80 bg-gradient-to-b from-[#0A1630] to-[#0D1B3A] text-[#FAFBFC] shadow-[0_20px_50px_-20px_rgba(10,22,48,0.45)]">
@@ -542,7 +634,7 @@ export function DashboardAppShell({
           <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
             <Link
               href="/"
-              aria-label="SEFT Lab - الصفحة الرئيسية"
+              aria-label={pick('SEFT Lab - الصفحة الرئيسية', 'SEFT Lab - Home')}
               className="flex items-center gap-2 overflow-hidden whitespace-nowrap"
             >
               {isIconOnly ? (
@@ -564,10 +656,20 @@ export function DashboardAppShell({
             <button
               type="button"
               onClick={() => setCollapsed((prev) => !prev)}
-              aria-label={isIconOnly ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي'}
+              aria-label={
+                isIconOnly
+                  ? pick('توسيع الشريط الجانبي', 'Expand sidebar')
+                  : pick('طي الشريط الجانبي', 'Collapse sidebar')
+              }
               className="hidden rounded-full p-2 text-[#94A3B8] transition-colors hover:bg-white/[0.08] hover:text-white lg:inline-flex"
             >
-              {isIconOnly ? (
+              {isEn ? (
+                isIconOnly ? (
+                  <ChevronRight className="h-4 w-4 stroke-[1.5]" />
+                ) : (
+                  <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
+                )
+              ) : isIconOnly ? (
                 <ChevronLeft className="h-4 w-4 stroke-[1.5]" />
               ) : (
                 <ChevronRight className="h-4 w-4 stroke-[1.5]" />
@@ -585,19 +687,25 @@ export function DashboardAppShell({
               <Link
                 href={publicProfileHref}
                 title={`${identityName} — ${publicProfileLabel}`}
-                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-[#1E56E8] to-[#60A5FA] text-sm font-bold text-white shadow-md transition-transform hover:scale-105 overflow-hidden"
+                className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-[#1E56E8] to-[#60A5FA] text-sm font-bold text-white shadow-md transition-transform hover:scale-105"
               >
                 {avatarUrl ? (
-                  <img src={avatarUrl} alt={identityName} className="h-full w-full object-cover" />
+                  <img
+                    src={avatarUrl}
+                    alt={identityName}
+                    className="h-full w-full object-cover"
+                  />
                 ) : (
-                  <span>{identityName.trim().charAt(0) || 'م'}</span>
+                  <span>
+                    {identityName.trim().charAt(0) || (isEn ? 'U' : 'م')}
+                  </span>
                 )}
                 <span className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-[#0A1630] bg-[#10B981]" />
               </Link>
               <button
                 type="button"
                 onClick={() => setLogoutConfirmOpen(true)}
-                title="تسجيل الخروج"
+                title={pick('تسجيل الخروج', 'Sign Out')}
                 className="flex h-9 w-9 items-center justify-center rounded-full text-red-400 transition-colors hover:bg-white/10 hover:text-red-300"
               >
                 <LogOut className="h-4 w-4 stroke-[1.5]" />
@@ -606,11 +714,17 @@ export function DashboardAppShell({
           ) : (
             <div className="rounded-[22px] border border-white/10 bg-white/[0.04] p-3 transition-colors hover:bg-white/[0.07]">
               <div className="flex items-center gap-3">
-                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-[#1E56E8] to-[#60A5FA] text-sm font-bold text-white shadow-md overflow-hidden">
+                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-tr from-[#1E56E8] to-[#60A5FA] text-sm font-bold text-white shadow-md">
                   {avatarUrl ? (
-                    <img src={avatarUrl} alt={identityName} className="h-full w-full object-cover" />
+                    <img
+                      src={avatarUrl}
+                      alt={identityName}
+                      className="h-full w-full object-cover"
+                    />
                   ) : (
-                    <span>{identityName.trim().charAt(0) || 'م'}</span>
+                    <span>
+                      {identityName.trim().charAt(0) || (isEn ? 'U' : 'م')}
+                    </span>
                   )}
                   <span className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-[#0A1630] bg-[#10B981]" />
                 </div>
@@ -620,15 +734,7 @@ export function DashboardAppShell({
                       {identityName}
                     </p>
                     <span className="shrink-0 rounded-full bg-[#2F6BFF]/20 px-2 py-0.5 text-[9px] font-semibold text-[#8BB2FF]">
-                      {isAdminSession
-                        ? 'أدمن'
-                        : mode === 'student'
-                        ? 'طالب'
-                        : mode === 'teacher'
-                        ? 'معلم'
-                        : mode === 'company'
-                        ? 'شركة'
-                        : 'أدمن'}
+                      {roleChipLabel}
                     </span>
                   </div>
                   <p className="mt-0.5 truncate text-[11px] text-[#94A3B8]">
@@ -655,7 +761,7 @@ export function DashboardAppShell({
                       ? '/company/profile'
                       : '/admin/settings'
                   }
-                  title="تعديل البروفايل"
+                  title={pick('تعديل البروفايل', 'Edit Profile')}
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#CBD5E1] transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <User className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -663,7 +769,7 @@ export function DashboardAppShell({
                 <button
                   type="button"
                   onClick={() => setLogoutConfirmOpen(true)}
-                  title="تسجيل الخروج"
+                  title={pick('تسجيل الخروج', 'Sign Out')}
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-red-400 transition-colors hover:bg-red-500/15 hover:text-red-300"
                 >
                   <LogOut className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -678,49 +784,59 @@ export function DashboardAppShell({
 
   const notificationsList = (onItemClick: () => void) => (
     <div className="space-y-3">
+      <NotificationPermissionControl variant="compact" />
       <div className="flex items-center justify-between border-b border-[#E3E8F0] pb-2.5 dark:border-[#1E325C]">
         <span className="text-xs font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
-          آخر الإشعارات ({unreadCount} غير مقروء)
+          {pick(
+            `آخر الإشعارات (${unreadCount} غير مقروء)`,
+            `Notifications (${unreadCount} unread)`
+          )}
         </span>
         <button
           type="button"
           onClick={onMarkAllNotificationsRead}
           className="min-h-[36px] text-xs font-medium text-[#2F6BFF] hover:underline"
         >
-          تحديد الكل كمقروء
+          {pick('تحديد الكل كمقروء', 'Mark all read')}
         </button>
       </div>
       <div className="divide-y divide-[#E3E8F0] dark:divide-[#1E325C]">
-        {notifications.slice(0, 6).map((notif) => (
-          <Link
-            key={notif.id}
-            href={notif.href}
-            onClick={() => {
-              onMarkNotificationRead(notif.id);
-              onItemClick();
-            }}
-            className="block py-3 transition-colors hover:bg-[#F1F4F9]/60 dark:hover:bg-[#070D1F]/50"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span
-                className={cn(
-                  'text-xs',
-                  notif.read
-                    ? 'font-medium text-[#526077] dark:text-[#94A3B8]'
-                    : 'font-semibold text-[#0A1630] dark:text-[#FAFBFC]'
-                )}
-              >
-                {notif.title}
-              </span>
-              <span className="font-tabular shrink-0 text-[11px] text-[#526077]">
-                {notif.timeAgo}
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-[#526077] dark:text-[#94A3B8]">
-              {notif.description}
-            </p>
-          </Link>
-        ))}
+        {notifications.length === 0 ? (
+          <p className="py-4 text-center text-xs text-[#526077] dark:text-[#94A3B8]">
+            {pick('لا توجد إشعارات جديدة حالياً.', 'No notifications yet.')}
+          </p>
+        ) : (
+          notifications.slice(0, 6).map((notif) => (
+            <Link
+              key={notif.id}
+              href={notif.href}
+              onClick={() => {
+                onMarkNotificationRead(notif.id);
+                onItemClick();
+              }}
+              className="block py-3 transition-colors hover:bg-[#F1F4F9]/60 dark:hover:bg-[#070D1F]/50"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={cn(
+                    'text-xs',
+                    notif.read
+                      ? 'font-medium text-[#526077] dark:text-[#94A3B8]'
+                      : 'font-semibold text-[#0A1630] dark:text-[#FAFBFC]'
+                  )}
+                >
+                  {notif.title}
+                </span>
+                <span className="font-tabular shrink-0 text-[11px] text-[#526077]">
+                  {notif.timeAgo}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-[#526077] dark:text-[#94A3B8]">
+                {notif.description}
+              </p>
+            </Link>
+          ))
+        )}
       </div>
     </div>
   );
@@ -736,6 +852,42 @@ export function DashboardAppShell({
         </p>
       </div>
 
+      {isAdminSession && mode !== 'admin' && (
+        <Link
+          href="/admin"
+          onClick={onClose}
+          className="flex min-h-[42px] items-center gap-2.5 rounded-[10px] bg-[#2F6BFF]/10 px-3 py-2 font-semibold text-[#2F6BFF] hover:bg-[#2F6BFF]/15"
+        >
+          <ShieldCheck className="h-4 w-4 shrink-0 stroke-[1.75]" />
+          <span>{pick('لوحة الإدارة', 'Admin Dashboard')}</span>
+        </Link>
+      )}
+
+      <Link
+        href="/"
+        onClick={onClose}
+        className="flex min-h-[42px] items-center justify-between rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
+      >
+        <span className="flex items-center gap-2.5">
+          <ExternalLink className="h-4 w-4 shrink-0 stroke-[1.5] text-[#2F6BFF]" />
+          <span>{pick('الموقع العام', 'Public Site')}</span>
+        </span>
+      </Link>
+
+      {mode === 'student' && (
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            triggerSiteGuidedTour();
+          }}
+          className="flex min-h-[42px] w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
+        >
+          <Compass className="h-4 w-4 shrink-0 stroke-[1.5] text-[#2F6BFF]" />
+          <span>{pick('شرح القوائم التفاعلي', 'Menu Guide Tour')}</span>
+        </button>
+      )}
+
       <Link
         href={
           mode === 'student'
@@ -747,17 +899,17 @@ export function DashboardAppShell({
             : '/admin/settings'
         }
         onClick={onClose}
-        className="flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
+        className="flex min-h-[42px] items-center gap-2.5 rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
       >
-        <User className="h-4 w-4 stroke-[1.5]" />
+        <User className="h-4 w-4 shrink-0 stroke-[1.5]" />
         <span>
           {mode === 'student'
-            ? 'بروفايلي المهني'
+            ? pick('بروفايلي المهني', 'My Profile')
             : mode === 'teacher'
-            ? 'إدارة الشعب'
+            ? pick('إدارة الشعب', 'Manage Classes')
             : mode === 'company'
-            ? 'ملف الشركة'
-            : 'إعدادات النظام'}
+            ? pick('ملف الشركة', 'Company Profile')
+            : pick('إعدادات النظام', 'System Settings')}
         </span>
       </Link>
 
@@ -772,27 +924,31 @@ export function DashboardAppShell({
             : '/admin/settings'
         }
         onClick={onClose}
-        className="flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
+        className="flex min-h-[42px] items-center gap-2.5 rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
       >
-        <Settings className="h-4 w-4 stroke-[1.5]" />
-        <span>الإعدادات</span>
+        <Settings className="h-4 w-4 shrink-0 stroke-[1.5]" />
+        <span>{pick('الإعدادات', 'Settings')}</span>
       </Link>
+
+      <div className="pt-1">
+        <LanguageToggleButton variant="menu" />
+      </div>
 
       <button
         type="button"
         onClick={toggleTheme}
-        className="flex min-h-[44px] w-full items-center justify-between rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
+        className="flex min-h-[42px] w-full items-center justify-between rounded-[10px] px-3 py-2 text-[#0A1630] hover:bg-[#F1F4F9] dark:text-[#FAFBFC] dark:hover:bg-[#070D1F]"
       >
         <span className="flex items-center gap-2.5">
           {theme === 'dark' ? (
-            <Sun className="h-4 w-4 stroke-[1.5]" />
+            <Sun className="h-4 w-4 shrink-0 stroke-[1.5]" />
           ) : (
-            <Moon className="h-4 w-4 stroke-[1.5]" />
+            <Moon className="h-4 w-4 shrink-0 stroke-[1.5]" />
           )}
-          <span>المظهر</span>
+          <span>{pick('المظهر', 'Theme')}</span>
         </span>
-        <span className="text-[11px] text-[#526077]">
-          {theme === 'dark' ? 'ليلي' : 'نهاري'}
+        <span className="text-[11px] text-[#526077] dark:text-[#94A3B8]">
+          {theme === 'dark' ? pick('ليلي', 'Dark') : pick('نهاري', 'Light')}
         </span>
       </button>
 
@@ -807,10 +963,10 @@ export function DashboardAppShell({
             onClose();
             setLogoutConfirmOpen(true);
           }}
-          className="flex min-h-[44px] w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
+          className="flex min-h-[42px] w-full items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
         >
-          <LogOut className="h-4 w-4 stroke-[1.5]" />
-          <span>تسجيل الخروج</span>
+          <LogOut className="h-4 w-4 shrink-0 stroke-[1.5]" />
+          <span>{pick('تسجيل الخروج', 'Sign Out')}</span>
         </button>
       </div>
     </div>
@@ -818,10 +974,14 @@ export function DashboardAppShell({
 
   return (
     <div className="flex min-h-dvh w-full bg-[#F4F7FB] text-[#0A1630] dark:bg-[#050B18] dark:text-[#FAFBFC]">
-      {/* Desktop Right Sidebar */}
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={setCurrentSearch} />
+      </Suspense>
+
+      {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'sticky top-0 hidden h-dvh shrink-0 transition-all duration-200 lg:block lg:py-3 lg:pr-3',
+          'sticky top-0 hidden h-dvh shrink-0 transition-all duration-200 lg:block lg:py-3 lg:ps-3',
           collapsed ? 'w-[88px]' : 'w-[280px]'
         )}
       >
@@ -830,20 +990,25 @@ export function DashboardAppShell({
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Compact Top App Bar (56px mobile, 64px desktop) */}
+        {/* Clean Non-Overlapping Top App Bar */}
         <header
           data-dashboard-header="true"
-          className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-[#E2E8F0]/90 bg-white/92 px-3 pt-[env(safe-area-inset-top)] shadow-[0_4px_20px_-10px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:top-3 sm:mx-6 sm:mt-3 sm:h-16 sm:rounded-[22px] sm:border sm:px-5 lg:mx-8 lg:gap-4 dark:border-[#1E325C] dark:bg-[#0A1630]/92"
+          className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-[#E2E8F0]/90 bg-white/92 px-3 pt-[env(safe-area-inset-top)] shadow-[0_4px_20px_-10px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:top-3 sm:mx-6 sm:mt-3 sm:h-16 sm:rounded-[22px] sm:border sm:px-4 lg:mx-8 lg:gap-4 dark:border-[#1E325C] dark:bg-[#0A1630]/92"
         >
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+          {/* Start Group: Back + Menu + Compact/Adaptive Search */}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
             {!isRootDashboard && (
               <button
                 type="button"
                 onClick={() => router.back()}
-                aria-label="رجوع"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E3E8F0] text-[#0A1630] active:scale-[0.97] lg:hidden dark:border-[#1E325C] dark:text-[#FAFBFC]"
+                aria-label={pick('رجوع', 'Back')}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E3E8F0] text-[#0A1630] active:scale-[0.97] lg:hidden dark:border-[#1E325C] dark:text-[#FAFBFC]"
               >
-                <ArrowRight className="h-4 w-4 stroke-[1.5]" />
+                {isEn ? (
+                  <ArrowLeft className="h-4 w-4 stroke-[1.5]" />
+                ) : (
+                  <ArrowRight className="h-4 w-4 stroke-[1.5]" />
+                )}
               </button>
             )}
 
@@ -851,8 +1016,8 @@ export function DashboardAppShell({
               type="button"
               data-tour-menu="mobile-trigger"
               onClick={() => setMobileSheetOpen(true)}
-              aria-label="فتح قائمة التنقل الكاملة"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E3E8F0] text-[#0A1630] active:scale-[0.97] lg:hidden dark:border-[#1E325C] dark:text-[#FAFBFC]"
+              aria-label={pick('فتح قائمة التنقل الكاملة', 'Open navigation menu')}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E3E8F0] text-[#0A1630] active:scale-[0.97] lg:hidden dark:border-[#1E325C] dark:text-[#FAFBFC]"
             >
               <Menu className="h-4 w-4 stroke-[1.5]" />
             </button>
@@ -860,100 +1025,88 @@ export function DashboardAppShell({
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              aria-label="البحث السريع"
-              className="flex h-10 min-w-0 flex-1 max-w-md items-center justify-between rounded-full border border-[#E3E8F0] bg-[#F8FAFC] px-3.5 text-xs text-[#526077] transition-colors hover:border-[#2F6BFF] sm:px-4 dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#94A3B8]"
+              aria-label={pick('البحث السريع', 'Quick search')}
+              className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E3E8F0] bg-[#F8FAFC] text-xs text-[#526077] transition-colors hover:border-[#2F6BFF] md:w-auto md:flex-1 md:max-w-[210px] md:justify-between md:px-3.5 lg:max-w-[260px] xl:max-w-sm dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#94A3B8]"
             >
               <span className="flex min-w-0 items-center gap-2 truncate">
                 <Search className="h-4 w-4 shrink-0 stroke-[1.5]" />
-                <span className="truncate">ابحث في الصفحات...</span>
+                <span className="hidden min-w-0 truncate md:inline">
+                  {pick('ابحث في الصفحات...', 'Search pages...')}
+                </span>
               </span>
-              <kbd className="font-tabular hidden rounded-full border border-[#E3E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#0A1630] sm:inline-block dark:border-[#1E325C] dark:bg-[#0A1630] dark:text-[#FAFBFC]">
+              <kbd className="font-tabular hidden shrink-0 rounded-full border border-[#E3E8F0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#0A1630] xl:inline-block dark:border-[#1E325C] dark:bg-[#0A1630] dark:text-[#FAFBFC]">
                 Ctrl K
               </kbd>
             </button>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
-            {mode === 'student' && (
-              <button
-                type="button"
-                onClick={triggerSiteGuidedTour}
-                aria-label="شرح القوائم"
-                title="شرح قوائم اللوحة"
-                className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2F6BFF]/30 bg-[#2F6BFF]/[0.06] px-2.5 text-xs font-bold text-[#2F6BFF] transition-colors hover:bg-[#2F6BFF]/12 sm:px-3.5 dark:bg-[#2F6BFF]/15 dark:text-[#93C5FD]"
-              >
-                <Compass className="h-3.5 w-3.5 stroke-[2]" />
-                <span className="hidden sm:inline">شرح القوائم</span>
-              </button>
-            )}
-
+          {/* End Group: Admin (xl+) + Language + Notifications + Account */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {isAdminSession && mode !== 'admin' && (
               <Link
                 href="/admin"
-                className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#2F6BFF] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1E56E8]"
+                className="hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#2F6BFF] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1E56E8] xl:inline-flex"
               >
-                <span>لوحة الإدارة</span>
+                <span>{pick('لوحة الإدارة', 'Admin Panel')}</span>
               </Link>
             )}
 
-            <Link
-              href="/"
-              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E3E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#0A1630] transition-colors hover:border-[#2F6BFF] sm:inline-flex dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
-            >
-              <span>الموقع العام</span>
-              <ExternalLink className="h-3.5 w-3.5 stroke-[1.5] text-[#526077]" />
-            </Link>
+            <LanguageToggleButton variant="pill" />
 
             {/* Notifications */}
-            <div className="relative">
+            <div ref={notifContainerRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
                   setNotifOpen((prev) => !prev);
                   setAccountOpen(false);
                 }}
-                aria-label="الإشعارات"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#E3E8F0] bg-[#F8FAFC] text-[#0A1630] transition-colors hover:border-[#2F6BFF] active:scale-[0.97] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
+                aria-label={pick('الإشعارات', 'Notifications')}
+                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[#E3E8F0] bg-[#F8FAFC] text-[#0A1630] transition-colors hover:border-[#2F6BFF] active:scale-[0.97] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
               >
                 <Bell className="h-4 w-4 stroke-[1.5]" />
                 {unreadCount > 0 && (
-                  <span className="font-tabular absolute -top-1 -left-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 text-[10px] font-semibold text-white">
+                  <span className="font-tabular absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 text-[10px] font-semibold text-white">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="hidden md:block absolute left-0 top-full z-50 mt-2 w-96 rounded-[24px] border border-[#E3E8F0] bg-white p-4 shadow-xl dark:border-[#1E325C] dark:bg-[#0A1630]">
+                <div className="hidden md:block absolute end-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-[24px] border border-[#E3E8F0] bg-white p-4 shadow-xl dark:border-[#1E325C] dark:bg-[#0A1630]">
                   {notificationsList(() => setNotifOpen(false))}
                 </div>
               )}
             </div>
 
             {/* Account */}
-            <div className="relative">
+            <div ref={accountContainerRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
                   setAccountOpen((prev) => !prev);
                   setNotifOpen(false);
                 }}
-                aria-label="قائمة الحساب"
-                className="flex h-10 items-center gap-2 rounded-full border border-[#E3E8F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#0A1630] transition-colors hover:border-[#2F6BFF] active:scale-[0.97] sm:px-3.5 dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
+                aria-label={pick('قائمة الحساب', 'Account menu')}
+                className="flex h-9 items-center gap-2 rounded-full border border-[#E3E8F0] bg-[#F8FAFC] px-2 text-xs font-medium text-[#0A1630] transition-colors hover:border-[#2F6BFF] active:scale-[0.97] xl:px-3 dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
               >
                 {avatarUrl ? (
-                  <img src={avatarUrl} alt={identityName} className="h-6 w-6 rounded-full object-cover" />
+                  <img
+                    src={avatarUrl}
+                    alt={identityName}
+                    className="h-6 w-6 rounded-full object-cover"
+                  />
                 ) : (
                   <User className="h-4 w-4 stroke-[1.5] text-[#2F6BFF]" />
                 )}
-                <span className="hidden max-w-[120px] truncate sm:inline">
+                <span className="hidden max-w-[110px] truncate xl:inline">
                   {identityName}
                 </span>
                 <ChevronDown className="h-3.5 w-3.5 stroke-[1.5] text-[#526077]" />
               </button>
 
               {accountOpen && (
-                <div className="hidden md:block absolute left-0 top-full z-50 mt-2 w-64 rounded-[24px] border border-[#E3E8F0] bg-white p-3.5 shadow-xl dark:border-[#1E325C] dark:bg-[#0A1630]">
+                <div className="hidden md:block absolute end-0 top-full z-50 mt-2 w-[min(17rem,calc(100vw-2rem))] rounded-[24px] border border-[#E3E8F0] bg-white p-3.5 shadow-xl dark:border-[#1E325C] dark:bg-[#0A1630]">
                   {accountMenuContent(() => setAccountOpen(false))}
                 </div>
               )}
@@ -962,7 +1115,7 @@ export function DashboardAppShell({
         </header>
 
         {/* Dismissible Announcement Banner */}
-        {!bannerDismissed && (
+        {!bannerDismissed && !pathname.startsWith('/lab/') && (
           <div
             data-dashboard-banner="true"
             className={cn(
@@ -983,7 +1136,7 @@ export function DashboardAppShell({
               <button
                 type="button"
                 onClick={onDismissBanner}
-                aria-label="إغلاق شريط الإعلان"
+                aria-label={pick('إغلاق شريط الإعلان', 'Dismiss banner')}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#94A3B8] hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5 stroke-[1.5]" />
@@ -995,20 +1148,28 @@ export function DashboardAppShell({
         {/* Main Content Viewport */}
         <div
           data-dashboard-main="true"
-          className="mx-auto w-full max-w-[1400px] min-w-0 flex-1 px-3 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5 lg:px-8 lg:py-6"
+          className={cn(
+            'mx-auto w-full min-w-0 flex-1',
+            pathname.startsWith('/lab/')
+              ? 'max-w-none px-1.5 py-1.5 pb-20 sm:px-3 lg:px-4 lg:py-3 lg:pb-3'
+              : 'max-w-[1400px] px-3 pt-3 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5 lg:px-8 lg:py-6'
+          )}
         >
           {children}
         </div>
       </div>
 
       {/* Floating Glass Capsule Bottom Tab Bar for Mobile & Tablet (< lg) */}
-      {!isKeyboardOpen && (
+      {!isKeyboardOpen && !pathname.startsWith('/lab/') && (
         <div
           data-mobile-bottom-nav="true"
           className="pointer-events-none fixed inset-x-0 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-[392px] px-2.5 lg:hidden"
         >
           <nav
-            aria-label="شريط التنقل السريع للوحة"
+            aria-label={pick(
+              'شريط التنقل السريع للوحة',
+              'Dashboard bottom navigation'
+            )}
             className="pointer-events-auto flex h-[62px] items-center justify-around gap-0.5 rounded-[28px] border border-[#E3E8F0]/90 bg-white/92 px-1.5 shadow-[0_12px_32px_rgba(10,22,48,0.12)] backdrop-blur-xl dark:border-[#1E325C] dark:bg-[#0A1630]/92 dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
           >
             {primaryBottomTabs.map((tab) => {
@@ -1030,11 +1191,12 @@ export function DashboardAppShell({
                 >
                   <div className="relative flex items-center justify-center">
                     <Icon className="h-[18px] w-[18px] stroke-[1.75]" />
-                    {typeof tab.badgeCount === 'number' && tab.badgeCount > 0 && (
-                      <span className="font-tabular absolute -top-1.5 -left-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 text-[9px] font-semibold text-white">
-                        {tab.badgeCount}
-                      </span>
-                    )}
+                    {typeof tab.badgeCount === 'number' &&
+                      tab.badgeCount > 0 && (
+                        <span className="font-tabular absolute -top-1.5 -end-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 text-[9px] font-semibold text-white">
+                          {tab.badgeCount}
+                        </span>
+                      )}
                   </div>
                   <span className="w-full truncate text-center text-[10px] font-semibold leading-none">
                     {tab.label}
@@ -1046,7 +1208,7 @@ export function DashboardAppShell({
             <button
               type="button"
               onClick={() => setMobileSheetOpen(true)}
-              aria-label="المزيد"
+              aria-label={pick('المزيد', 'More')}
               className={cn(
                 'flex min-h-[48px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[20px] px-1 py-1.5 transition-all duration-150 active:scale-[0.96]',
                 mobileSheetOpen
@@ -1056,7 +1218,7 @@ export function DashboardAppShell({
             >
               <LayoutGrid className="h-[18px] w-[18px] stroke-[1.75]" />
               <span className="w-full truncate text-center text-[10px] font-semibold leading-none">
-                المزيد
+                {pick('المزيد', 'More')}
               </span>
             </button>
           </nav>
@@ -1082,10 +1244,14 @@ export function DashboardAppShell({
             <Link
               href="/"
               onClick={() => setMobileSheetOpen(false)}
-              aria-label="SEFT Lab - الصفحة الرئيسية"
+              aria-label={pick('SEFT Lab - الصفحة الرئيسية', 'SEFT Lab - Home')}
               className="inline-flex items-center"
             >
-              <TadreebakLogo variant="horizontal" themeMode="auto" className="h-8 w-auto" />
+              <TadreebakLogo
+                variant="horizontal"
+                themeMode="auto"
+                className="h-8 w-auto"
+              />
             </Link>
           </div>
           <div className="flex items-center justify-between gap-2 rounded-[12px] border border-[#E3E8F0] bg-[#FAFBFC] p-3 dark:border-[#1E325C] dark:bg-[#070D1F]">
@@ -1102,14 +1268,47 @@ export function DashboardAppShell({
               onClick={() => setMobileSheetOpen(false)}
               className="inline-flex min-h-[36px] items-center gap-1 text-xs text-[#526077] dark:text-[#94A3B8]"
             >
-              <span>الموقع العام</span>
-              <ArrowUpLeft className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>{pick('الموقع العام', 'Public Site')}</span>
+              {isEn ? (
+                <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.5]" />
+              ) : (
+                <ArrowUpLeft className="h-3.5 w-3.5 stroke-[1.5]" />
+              )}
             </Link>
           </div>
+
+          {(isAdminSession && mode !== 'admin') || mode === 'student' ? (
+            <div className="flex flex-wrap gap-2">
+              {isAdminSession && (
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileSheetOpen(false)}
+                  className="flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#2F6BFF] px-3 text-xs font-semibold text-white"
+                >
+                  <ShieldCheck className="h-4 w-4 shrink-0 stroke-[1.5]" />
+                  <span>{pick('لوحة الإدارة', 'Admin Panel')}</span>
+                </Link>
+              )}
+              {mode === 'student' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSheetOpen(false);
+                    triggerSiteGuidedTour();
+                  }}
+                  className="flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-[#2F6BFF]/30 bg-[#2F6BFF]/10 px-3 text-xs font-semibold text-[#2F6BFF]"
+                >
+                  <Compass className="h-4 w-4 shrink-0 stroke-[1.5]" />
+                  <span>{pick('شرح القوائم', 'Menu Tour')}</span>
+                </button>
+              )}
+            </div>
+          ) : null}
 
           {renderNavLinks(false, true)}
 
           <div className="space-y-2.5 border-t border-[#E3E8F0] pt-4 dark:border-[#1E325C]">
+            <LanguageToggleButton variant="menu" />
             <PWAInstallButton variant="menu" />
 
             <div className="grid grid-cols-2 gap-2">
@@ -1123,7 +1322,11 @@ export function DashboardAppShell({
                 ) : (
                   <Moon className="h-4 w-4 stroke-[1.5]" />
                 )}
-                <span>{theme === 'dark' ? 'النهاري' : 'الليلي'}</span>
+                <span>
+                  {theme === 'dark'
+                    ? pick('النهاري', 'Light')
+                    : pick('الليلي', 'Dark')}
+                </span>
               </button>
               <button
                 type="button"
@@ -1134,7 +1337,7 @@ export function DashboardAppShell({
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-[#E3E8F0] bg-white text-xs font-medium text-red-600 dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-red-400"
               >
                 <LogOut className="h-4 w-4 stroke-[1.5]" />
-                <span>خروج</span>
+                <span>{pick('خروج', 'Sign Out')}</span>
               </button>
             </div>
           </div>
@@ -1145,7 +1348,7 @@ export function DashboardAppShell({
       <BottomSheet
         open={notifOpen && isMobile}
         onOpenChange={(open) => setNotifOpen(open)}
-        title="الإشعارات"
+        title={pick('الإشعارات', 'Notifications')}
       >
         {notificationsList(() => setNotifOpen(false))}
       </BottomSheet>
@@ -1154,7 +1357,7 @@ export function DashboardAppShell({
       <BottomSheet
         open={accountOpen && isMobile}
         onOpenChange={(open) => setAccountOpen(open)}
-        title="حسابي والإعدادات"
+        title={pick('حسابي والإعدادات', 'Account & Settings')}
       >
         {accountMenuContent(() => setAccountOpen(false))}
       </BottomSheet>
@@ -1163,9 +1366,13 @@ export function DashboardAppShell({
       <ConfirmSheet
         open={logoutConfirmOpen}
         onOpenChange={setLogoutConfirmOpen}
-        title="تسجيل الخروج"
-        description="هل تريد إنهاء جلستك الحالية والعودة إلى صفحة تسجيل الدخول؟"
-        confirmLabel="خروج"
+        title={pick('تسجيل الخروج', 'Sign Out')}
+        description={pick(
+          'هل تريد إنهاء جلستك الحالية والعودة إلى صفحة تسجيل الدخول؟',
+          'Do you want to end your current session and return to sign in?'
+        )}
+        confirmLabel={pick('خروج', 'Sign Out')}
+        cancelLabel={pick('إلغاء', 'Cancel')}
         destructive
         onConfirm={confirmAndLogout}
       />
@@ -1177,7 +1384,7 @@ export function DashboardAppShell({
         mode={mode}
       />
 
-      {/* Interactive First-Login Menu Spotlight Tour (Desktop Sidebar & Android Mobile Drawer) */}
+      {/* Interactive First-Login Menu Spotlight Tour */}
       {mode === 'student' && (
         <SiteGuidedTour
           onTourOpenChange={setMenuTourActive}

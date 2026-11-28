@@ -1,6 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  isAndroidDevice,
+  isIOSDevice,
+  isSafariBrowser,
+  isStandalonePWA,
+} from '@/lib/pwa-utils';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -8,33 +14,135 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
-const DISMISS_KEY = 'tadreebak_pwa_banner_dismissed_v1';
+const DISMISS_UNTIL_KEY = 'seftlab_pwa_banner_dismissed_until_v2';
+const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const noopSubscribe = () => () => {};
 
+type PwaStoreListener = () => void;
+
+const pwaStoreListeners = new Set<PwaStoreListener>();
+let sharedDeferredPrompt: BeforeInstallPromptEvent | null = null;
+let sharedInstalledDuringSession = false;
+let sharedDismissedSession = false;
+let windowListenersAttached = false;
+let subscriberCount = 0;
+
+function notifyPwaStoreListeners() {
+  for (const listener of pwaStoreListeners) {
+    listener();
+  }
+}
+
 function getStandaloneSnapshot(): boolean {
-  if (typeof window === 'undefined') return false;
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (window.navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
+  return isStandalonePWA();
 }
 
 function getIOSSnapshot(): boolean {
-  if (typeof window === 'undefined') return false;
-  const ua = window.navigator.userAgent;
-  return (
-    /iPad|iPhone|iPod/.test(ua) &&
-    !(window as Window & { MSStream?: unknown }).MSStream
-  );
+  return isIOSDevice();
+}
+
+function getAndroidSnapshot(): boolean {
+  return isAndroidDevice();
+}
+
+function getSafariSnapshot(): boolean {
+  return isSafariBrowser();
 }
 
 function getDismissedSnapshot(): boolean {
   if (typeof window === 'undefined') return true;
+  if (sharedDismissedSession) return true;
   try {
-    return window.localStorage.getItem(DISMISS_KEY) === '1';
+    const raw = window.localStorage.getItem(DISMISS_UNTIL_KEY);
+    if (!raw) return false;
+    const until = Number(raw);
+    if (!Number.isFinite(until)) {
+      window.localStorage.removeItem(DISMISS_UNTIL_KEY);
+      return false;
+    }
+    if (Date.now() < until) {
+      return true;
+    }
+    window.localStorage.removeItem(DISMISS_UNTIL_KEY);
+    return false;
   } catch {
     return false;
   }
+}
+
+function getDeferredPromptSnapshot(): BeforeInstallPromptEvent | null {
+  return sharedDeferredPrompt;
+}
+
+function getInstalledDuringSessionSnapshot(): boolean {
+  return sharedInstalledDuringSession;
+}
+
+function handleSharedBeforeInstallPrompt(e: Event) {
+  if (typeof window === 'undefined' || isStandalonePWA()) {
+    return;
+  }
+  e.preventDefault();
+  sharedDeferredPrompt = e as BeforeInstallPromptEvent;
+  notifyPwaStoreListeners();
+}
+
+function handleSharedAppInstalled() {
+  sharedInstalledDuringSession = true;
+  sharedDeferredPrompt = null;
+  notifyPwaStoreListeners();
+}
+
+function subscribeStandalone(callback: () => void) {
+  if (typeof window === 'undefined') {
+    return () => {};
+  }
+  const hasMatchMedia = typeof window.matchMedia === 'function';
+  const mq = hasMatchMedia
+    ? window.matchMedia('(display-mode: standalone)')
+    : null;
+  const onChange = () => callback();
+  if (mq && typeof mq.addEventListener === 'function') {
+    mq.addEventListener('change', onChange);
+  }
+  window.addEventListener('appinstalled', onChange);
+  return () => {
+    if (mq && typeof mq.removeEventListener === 'function') {
+      mq.removeEventListener('change', onChange);
+    }
+    window.removeEventListener('appinstalled', onChange);
+  };
+}
+
+function subscribePwaStore(listener: PwaStoreListener) {
+  pwaStoreListeners.add(listener);
+  subscriberCount += 1;
+
+  if (typeof window !== 'undefined' && !windowListenersAttached) {
+    window.addEventListener(
+      'beforeinstallprompt',
+      handleSharedBeforeInstallPrompt
+    );
+    window.addEventListener('appinstalled', handleSharedAppInstalled);
+    windowListenersAttached = true;
+  }
+
+  return () => {
+    pwaStoreListeners.delete(listener);
+    subscriberCount = Math.max(0, subscriberCount - 1);
+    if (
+      subscriberCount === 0 &&
+      typeof window !== 'undefined' &&
+      windowListenersAttached
+    ) {
+      window.removeEventListener(
+        'beforeinstallprompt',
+        handleSharedBeforeInstallPrompt
+      );
+      window.removeEventListener('appinstalled', handleSharedAppInstalled);
+      windowListenersAttached = false;
+    }
+  };
 }
 
 function subscribeOnline(callback: () => void) {
@@ -51,20 +159,36 @@ function getOnlineSnapshot(): boolean {
 }
 
 export function usePWAInstall() {
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [installedDuringSession, setInstalledDuringSession] = useState(false);
   const [hasEngaged, setHasEngaged] = useState(false);
-  const [dismissedSession, setDismissedSession] = useState(false);
 
+  const deferredPrompt = useSyncExternalStore(
+    subscribePwaStore,
+    getDeferredPromptSnapshot,
+    () => null
+  );
+  const installedDuringSession = useSyncExternalStore(
+    subscribePwaStore,
+    getInstalledDuringSessionSnapshot,
+    () => false
+  );
   const isStandalone = useSyncExternalStore(
-    noopSubscribe,
+    subscribeStandalone,
     getStandaloneSnapshot,
     () => false
   );
   const isIOS = useSyncExternalStore(noopSubscribe, getIOSSnapshot, () => false);
-  const dismissedStored = useSyncExternalStore(
+  const isAndroid = useSyncExternalStore(
     noopSubscribe,
+    getAndroidSnapshot,
+    () => false
+  );
+  const isSafari = useSyncExternalStore(
+    noopSubscribe,
+    getSafariSnapshot,
+    () => false
+  );
+  const isBannerDismissed = useSyncExternalStore(
+    subscribePwaStore,
     getDismissedSnapshot,
     () => true
   );
@@ -72,53 +196,52 @@ export function usePWAInstall() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-
-    const handleAppInstalled = () => {
-      setInstalledDuringSession(true);
-      setDeferredPrompt(null);
-    };
-
     const handleEngagement = () => {
       setHasEngaged(true);
     };
 
-    const timer = window.setTimeout(() => setHasEngaged(true), 12000);
+    const timer = window.setTimeout(() => setHasEngaged(true), 3000);
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    window.addEventListener('appinstalled', handleAppInstalled);
-    window.addEventListener('scroll', handleEngagement, { once: true, passive: true });
-    window.addEventListener('pointerdown', handleEngagement, { once: true, passive: true });
+    window.addEventListener('scroll', handleEngagement, {
+      once: true,
+      passive: true,
+    });
+    window.addEventListener('pointerdown', handleEngagement, {
+      once: true,
+      passive: true,
+    });
 
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      window.removeEventListener('appinstalled', handleAppInstalled);
       window.removeEventListener('scroll', handleEngagement);
       window.removeEventListener('pointerdown', handleEngagement);
     };
   }, []);
 
   const dismissBanner = useCallback(() => {
-    setDismissedSession(true);
+    sharedDismissedSession = true;
     try {
-      window.localStorage.setItem(DISMISS_KEY, '1');
+      window.localStorage.setItem(
+        DISMISS_UNTIL_KEY,
+        String(Date.now() + DISMISS_COOLDOWN_MS)
+      );
     } catch {
       // ignore storage errors
     }
+    notifyPwaStoreListeners();
   }, []);
 
-  const triggerInstall = async (): Promise<'prompted' | 'ios' | 'unavailable'> => {
-    if (deferredPrompt) {
-      await deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
+  const triggerInstall = async (): Promise<
+    'prompted' | 'ios' | 'unavailable'
+  > => {
+    const promptEvent = sharedDeferredPrompt ?? deferredPrompt;
+    if (promptEvent) {
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
       if (outcome === 'accepted') {
-        setInstalledDuringSession(true);
+        sharedInstalledDuringSession = true;
+        sharedDeferredPrompt = null;
       }
-      setDeferredPrompt(null);
       dismissBanner();
       return 'prompted';
     }
@@ -131,9 +254,12 @@ export function usePWAInstall() {
   return {
     canPromptInstall: Boolean(deferredPrompt),
     isInstalled: isStandalone || installedDuringSession,
+    isStandalone,
     isIOS,
+    isAndroid,
+    isSafari,
     hasEngaged,
-    isBannerDismissed: dismissedStored || dismissedSession,
+    isBannerDismissed,
     dismissBanner,
     triggerInstall,
   };

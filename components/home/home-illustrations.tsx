@@ -549,8 +549,13 @@ export function MarketingGrowthPreview() {
         <span className="font-medium text-[#475569] dark:text-[#CBD5E1]">
           نمو عائد الحملة
         </span>
-        <span className="font-tabular font-bold text-[#15803D] dark:text-[#4ADE80]">
-          +184%
+        <span className="flex items-center gap-1.5">
+          <span className="rounded-full bg-[#F59E0B]/15 px-2 py-0.5 text-[10px] font-bold text-[#B45309] dark:text-[#FBBF24]">
+            مثال توضيحي
+          </span>
+          <span className="font-tabular font-bold text-[#15803D] dark:text-[#4ADE80]">
+            +184%
+          </span>
         </span>
       </div>
 
@@ -586,8 +591,11 @@ export function ManagementBreakEvenPreview() {
         <span className="font-medium text-[#475569] dark:text-[#CBD5E1]">
           نقطة التعادل
         </span>
-        <span className="font-tabular font-bold text-[#2F6BFF]">
-          250 وحدة
+        <span className="flex items-center gap-1.5">
+          <span className="rounded-full bg-[#F59E0B]/15 px-2 py-0.5 text-[10px] font-bold text-[#B45309] dark:text-[#FBBF24]">
+            مثال توضيحي
+          </span>
+          <span className="font-tabular font-bold text-[#2F6BFF]">250 وحدة</span>
         </span>
       </div>
 

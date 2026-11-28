@@ -3,9 +3,9 @@ import React from 'react';
 import { TeacherShell } from '@/components/dashboard/teacher-shell';
 
 export const metadata: Metadata = {
-  title: 'لوحة المعلم والأكاديمي',
+  title: { default: 'لوحة المعلم', template: 'SEFT Lab - %s' },
   description:
-    'إدارة الشُعب الدراسية، تصميم الواجبات العملية داخل المختبرات، والتصحيح التلقائي الفوري.',
+    'أنشئ الشعب الجامعية، وأسند الواجبات والمشاريع التطبيقية للطلبة مجاناً، وتابع علامات التصحيح الآلي الفوري وتقارير الأداء بكل يسر.',
   robots: {
     index: false,
     follow: false,

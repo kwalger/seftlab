@@ -4,14 +4,20 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FOUNDER_NAME } from '@/components/legal/founder-portrait';
+import { useI18n } from '@/lib/i18n';
+import { LanguageToggleButton } from '@/components/providers/locale-sync';
 import { PWAInstallButton } from '@/components/pwa/pwa-install-button';
 import { TadreebakLogo } from '@/components/shared/tadreebak-logo';
 
 export function Footer() {
   const pathname = usePathname();
+  const { pick } = useI18n();
+
   if (
     pathname === '/student' ||
     pathname.startsWith('/student/') ||
+    pathname === '/lab' ||
+    pathname.startsWith('/lab/') ||
     pathname === '/teacher' ||
     pathname.startsWith('/teacher/') ||
     pathname === '/company' ||
@@ -30,22 +36,34 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-4">
             <Link
               href="/"
-              aria-label="SEFT Lab (seftlab.com) - الصفحة الرئيسية"
+              aria-label={pick(
+                'SEFT Lab - الصفحة الرئيسية',
+                'SEFT Lab - Home'
+              )}
               className="inline-flex items-center"
             >
               <TadreebakLogo variant="horizontal" themeMode="dark" className="h-12 w-auto" />
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-[1.8] text-[#CBD5E1]">
-              منصة SEFT Lab العالمية (Skills, Experience, Future, Training — مهارات، خبرة، مستقبل، تدريب): مختبرات وجداول محاكاة عملية تبني للطلبة والخريجين سجلاً مهنياً موثقاً للجامعات والشركات.
+              {pick(
+                'مبادرة SEFT Lab التطوعية الفردية المجانية (seftlab.com): تمكين عملي للطلبة والخريجين لسد فجوة التدريب العملي وتكافؤ الفرص بتمويل ذاتي تطوعي دون رسوم، عبر 4 مختبرات وتصحيح آلي وبروفايل أعمال عملي.',
+                'SEFT Lab is a free, self-funded individual volunteering initiative empowering students and graduates to close the practical skills gap through 4 auto-graded hands-on labs and a verified work portfolio.'
+              )}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <PWAInstallButton variant="footer" />
+              <LanguageToggleButton variant="pill" />
             </div>
 
             <div className="mt-5 flex flex-wrap gap-5 font-tabular text-xs text-[#94A3B8]">
-              <span>عمّان &mdash; المملكة الأردنية الهاشمية</span>
+              <span>
+                {pick(
+                  'عمّان — المملكة الأردنية الهاشمية',
+                  'Amman — Jordan'
+                )}
+              </span>
               <span>hello@seftlab.com</span>
             </div>
           </div>
@@ -53,7 +71,7 @@ export function Footer() {
           {/* Labs Column */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-              المختبرات التفاعلية
+              {pick('المختبرات التفاعلية', 'Interactive Labs')}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -61,7 +79,7 @@ export function Footer() {
                   href="/labs/accounting"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  مختبر المحاسبة المالية
+                  {pick('مختبر المحاسبة المالية', 'Financial Accounting Lab')}
                 </Link>
               </li>
               <li>
@@ -69,7 +87,7 @@ export function Footer() {
                   href="/labs/marketing"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  مختبر التسويق الرقمي
+                  {pick('مختبر التسويق الرقمي', 'Digital Marketing Lab')}
                 </Link>
               </li>
               <li>
@@ -77,7 +95,7 @@ export function Footer() {
                   href="/labs/management"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  مختبر إدارة الأعمال
+                  {pick('مختبر إدارة الأعمال', 'Business Management Lab')}
                 </Link>
               </li>
               <li>
@@ -85,7 +103,7 @@ export function Footer() {
                   href="/labs/python"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  مختبر البرمجة (بايثون)
+                  {pick('مختبر البرمجة (بايثون)', 'Python Programming Lab')}
                 </Link>
               </li>
             </ul>
@@ -94,15 +112,23 @@ export function Footer() {
           {/* Students Column */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-              للطلاب
+              {pick('للطلاب', 'For Students')}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/impact"
+                  className="inline-flex min-h-[36px] items-center font-medium text-[#34D399] transition-colors hover:text-[#2F6BFF]"
+                >
+                  {pick('الأثر التطوعي والمجتمعي', 'Voluntary Impact')}
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/labs"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  كتالوج المختبرات
+                  {pick('كتالوج المختبرات', 'Labs Catalog')}
                 </Link>
               </li>
               <li>
@@ -110,7 +136,7 @@ export function Footer() {
                   href="/leaderboard"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  جدول المتصدرين
+                  {pick('جدول المتصدرين', 'Leaderboard')}
                 </Link>
               </li>
               <li>
@@ -118,7 +144,7 @@ export function Footer() {
                   href="/students/yazan-nabulsi"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  البروفايل المهني العام
+                  {pick('البروفايل المهني العام', 'Public Work Portfolio')}
                 </Link>
               </li>
               <li>
@@ -126,16 +152,16 @@ export function Footer() {
                   href="/student"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  لوحة الطالب
+                  {pick('لوحة الطالب', 'Student Dashboard')}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Companies Column */}
+          {/* Employers & Universities Column */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-              للشركات
+              {pick('لأصحاب العمل (مجاناً)', 'For Employers (Free)')}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -143,7 +169,7 @@ export function Footer() {
                   href="/for-companies"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  بوابة الشركات
+                  {pick('بوابة أصحاب العمل', 'Employers Portal')}
                 </Link>
               </li>
               <li>
@@ -151,7 +177,7 @@ export function Footer() {
                   href="/company"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  لوحة تحكم الشركة
+                  {pick('لوحة استعراض الكفاءات', 'Talent Overview')}
                 </Link>
               </li>
               <li>
@@ -159,7 +185,7 @@ export function Footer() {
                   href="/company/talent"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  جدول البحث عن المواهب
+                  {pick('جدول البحث عن المواهب', 'Talent Search')}
                 </Link>
               </li>
             </ul>
@@ -168,7 +194,7 @@ export function Footer() {
           {/* Legal & SEO Column */}
           <div className="lg:col-span-2">
             <h3 className="text-xs font-semibold tracking-wider text-[#94A3B8] uppercase">
-              القانون والـ SEO
+              {pick('القانون والأرشفة', 'Legal & SEO')}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
@@ -176,7 +202,7 @@ export function Footer() {
                   href="/privacy"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  سياسة الخصوصية
+                  {pick('سياسة الخصوصية', 'Privacy Policy')}
                 </Link>
               </li>
               <li>
@@ -184,7 +210,7 @@ export function Footer() {
                   href="/terms"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  شروط الاستخدام
+                  {pick('شروط الاستخدام', 'Terms of Use')}
                 </Link>
               </li>
               <li>
@@ -192,7 +218,7 @@ export function Footer() {
                   href="/disclaimer"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  إخلاء المسؤولية
+                  {pick('إخلاء المسؤولية', 'Disclaimer')}
                 </Link>
               </li>
               <li>
@@ -200,7 +226,7 @@ export function Footer() {
                   href="/about"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
-                  عن المنصة والمؤسس
+                  {pick('عن المنصة والمؤسس', 'About & Founder')}
                 </Link>
               </li>
               <li>
@@ -208,7 +234,7 @@ export function Footer() {
                   href="/seo"
                   className="inline-flex min-h-[36px] items-center font-medium text-[#8BB2FF] transition-colors hover:text-[#2F6BFF]"
                 >
-                  صفحة تصدر البحث (SEO)
+                  {pick('صفحة تصدر البحث (SEO)', 'SEO Index')}
                 </Link>
               </li>
             </ul>
@@ -217,23 +243,29 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#1E325C] pt-7 text-xs text-[#94A3B8] lg:flex-row lg:items-center">
           <p className="leading-relaxed">
-            جميع الحقوق محفوظة &copy; 2026 منصة SEFT Lab (seftlab.com) &mdash; المؤسس والرئيس التنفيذي: {FOUNDER_NAME}
+            {pick(
+              `مبادرة تطوعية فردية مجانية غير ربحية © 2026 منصة SEFT Lab (seftlab.com) — مؤسس المبادرة: ${FOUNDER_NAME}`,
+              'Free non-profit individual volunteering initiative © 2026 SEFT Lab (seftlab.com) — Founded by Hasan Al-Arjan'
+            )}
           </p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <Link href="/impact" className="font-medium text-[#34D399] hover:text-[#FAFBFC]">
+              {pick('الأثر التطوعي والاستدامة', 'Voluntary Impact')}
+            </Link>
             <Link href="/about" className="hover:text-[#FAFBFC]">
-              عن المنصة
+              {pick('عن المبادرة', 'About')}
             </Link>
             <Link href="/privacy" className="hover:text-[#FAFBFC]">
-              سياسة الخصوصية
+              {pick('سياسة الخصوصية', 'Privacy')}
             </Link>
             <Link href="/terms" className="hover:text-[#FAFBFC]">
-              الشروط والأحكام
+              {pick('الشروط والأحكام', 'Terms')}
             </Link>
             <Link href="/disclaimer" className="hover:text-[#FAFBFC]">
-              إخلاء المسؤولية
+              {pick('إخلاء المسؤولية', 'Disclaimer')}
             </Link>
             <Link href="/seo" className="font-medium text-[#8BB2FF] hover:text-[#FAFBFC]">
-              مركز SEO
+              {pick('مركز SEO', 'SEO')}
             </Link>
             <Link href="/sitemap.xml" className="font-tabular hover:text-[#FAFBFC]">
               sitemap.xml

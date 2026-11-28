@@ -58,21 +58,20 @@ const DESKTOP_MENU_STEPS: MenuTourStep[] = [
   },
   {
     id: 'desktop-lab-accounting',
-    selector:
-      '[data-tour-menu="desktop"] [data-tour-item="/student/labs/accounting"]',
-    badge: 'التطبيق العملي والمختبر',
-    title: 'المختبر ← مختبر المحاسبة المالية',
+    selector: '[data-tour-menu="desktop"] [data-tour-item="/lab/accounting"]',
+    badge: 'المختبر التفاعلي',
+    title: 'المختبر ← مختبر المحاسبة',
     description:
-      'هذا قلب المنصة! جوا مختبر المحاسبة المالية بتلاقي 12 درس فيديو مشروح، ميزان معادلة الميزانية التفاعلي، قيود اليومية، دفتر الأستاذ، ومعهم مساعد ذكي بيجاوبك ع أي سؤال.',
+      'هنا تطبق عملياً بحرية! سجل قيود اليومية، شاهد الترحيل الفوري لحسابات الأستاذ وميزان المراجعة، وتابع تأثير كل قيد على القوائم المالية ومعادلة الميزانية.',
   },
   {
-    id: 'desktop-assignments',
+    id: 'desktop-courses',
     selector:
-      '[data-tour-menu="desktop"] [data-tour-item="/student/assignments"]',
-    badge: 'الواجبات التطبيقية',
-    title: 'التدريب العملي ← تدرب على المحاسبة',
+      '[data-tour-menu="desktop"] [data-tour-item="/student/labs/accounting"]',
+    badge: 'الدورات التعليمية',
+    title: 'الدورات ← دورة المحاسبة المالية',
     description:
-      'من هون بتحل الواجبات والمشاريع العملية على 3 مراحل سواء من دكتورك أو تدريبات المنصة، والمحرك بصحّحلك فوراً وبعطيك علامتك ونقاط XP.',
+      'هنا دورات شرح كتاب المحاسبة! بتلاقي وحدات ودروس فيديو مشروحة خطوة بخطوة مع اختبارات سريعة لكل وحدة وتمرينات تفاعلية.',
   },
   {
     id: 'desktop-exam-bank',
@@ -135,22 +134,21 @@ const MOBILE_MENU_STEPS: MenuTourStep[] = [
   },
   {
     id: 'mobile-lab-accounting',
-    selector:
-      '[data-tour-menu="mobile"] [data-tour-item="/student/labs/accounting"]',
-    badge: 'التطبيق العملي والمختبر',
-    title: 'المختبر ← مختبر المحاسبة المالية',
+    selector: '[data-tour-menu="mobile"] [data-tour-item="/lab/accounting"]',
+    badge: 'المختبر التفاعلي',
+    title: 'المختبر ← مختبر المحاسبة',
     description:
-      'هذا قلب المنصة العملي! جواه 12 درس فيديو، ميزان معادلة الميزانية، قيود اليومية، دفتر الأستاذ، ومعك مساعد ذكي بيجاوبك ع أي سؤال محاسبي.',
+      'من هنا تدخل المختبر التفاعلي الحر لتسجيل قيود اليومية، مشاهدة الترحيل لحسابات الأستاذ، ومتابعة تأثيرها على معادلة الميزانية والقوائم المالية.',
     requiresMobileDrawer: true,
   },
   {
-    id: 'mobile-assignments',
+    id: 'mobile-courses',
     selector:
-      '[data-tour-menu="mobile"] [data-tour-item="/student/assignments"]',
-    badge: 'الواجبات التطبيقية',
-    title: 'التدريب العملي ← تدرب على المحاسبة',
+      '[data-tour-menu="mobile"] [data-tour-item="/student/labs/accounting"]',
+    badge: 'الدورات التعليمية',
+    title: 'الدورات ← دورة المحاسبة المالية',
     description:
-      'من هون بتحل الواجبات والمشاريع العملية خطوة بخطوة، والنظام بصحّحلك تلقائياً وبضيف نقاط XP لحسابك.',
+      'هنا دورات شرح كتاب المحاسبة! بتلاقي الوحدات ودروس الفيديو المشروحة خطوة بخطوة مع اختبارات وتمرينات تفاعلية.',
     requiresMobileDrawer: true,
   },
   {

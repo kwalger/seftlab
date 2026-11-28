@@ -108,8 +108,8 @@ async function handleSync(request: NextRequest, isMutation: boolean) {
         error:
           'بيانات اعتماد Firebase Admin غير مُعدّة في متغيرات البيئة.',
         requiredEnvVars: [
-          'FIREBASE_SERVICE_ACCOUNT_KEY (JSON كامل من Firebase Console)',
-          'أو: FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY',
+          'NEXT_PUBLIC_FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY',
+          'أو: FIREBASE_SERVICE_ACCOUNT_KEY (JSON كامل من Firebase Console)',
         ],
         setupSteps: [
           'افتح Firebase Console -> Project Settings -> Service accounts.',

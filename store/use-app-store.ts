@@ -18,19 +18,27 @@ import {
 } from '@/data/mock-data';
 import { INITIAL_SWOT_ITEMS, SwotItem } from '@/lib/labs/management';
 import { isSuperAdminEmail } from '@/lib/auth-constants';
+import {
+  clearClientRoleCookies,
+  clearPendingAuthRedirect,
+  markExplicitLogout,
+  setClientRoleCookies,
+} from '@/lib/auth-client';
 
-function setRoleCookie(role: UserRole | null, email?: string | null) {
-  if (typeof document === 'undefined') return;
-  if (!role) {
-    document.cookie = 'seftlab_role=; path=/; max-age=0; SameSite=Lax';
-    document.cookie = 'tadreebak_role=; path=/; max-age=0; SameSite=Lax';
-    document.cookie = 'seftlab_email=; path=/; max-age=0; SameSite=Lax';
-    return;
+export type AppLocale = 'ar' | 'en';
+
+export function applyDocumentLocale(locale: AppLocale): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === 'en' ? 'ltr' : 'rtl';
+    document.cookie = `seftlab_lang=${locale}; path=/; max-age=31536000; SameSite=Lax`;
   }
-  document.cookie = `seftlab_role=${role}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
-  document.cookie = `tadreebak_role=${role}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
-  if (email) {
-    document.cookie = `seftlab_email=${encodeURIComponent(email.toLowerCase().trim())}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem('seftlab_lang', locale);
+    } catch {
+      // ignore storage errors
+    }
   }
 }
 
@@ -111,6 +119,7 @@ interface AppState {
   user: UserSession | null;
   theme: 'light' | 'dark';
   darkMode: boolean;
+  locale: AppLocale;
   hasHydrated: boolean;
 
   // Virtual Company & Lab XP Actions
@@ -142,6 +151,8 @@ interface AppState {
   logout: () => void;
   toggleTheme: () => void;
   toggleDarkMode: () => void;
+  setLocale: (locale: AppLocale) => void;
+  toggleLocale: () => void;
   setHasHydrated: (state: boolean) => void;
 }
 
@@ -157,6 +168,7 @@ export const useAppStore = create<AppState>()(
       user: null,
       theme: 'light',
       darkMode: false,
+      locale: 'ar',
       hasHydrated: false,
 
       awardLabXp: (labId, xpToAdd, achievementNote) => {
@@ -327,7 +339,7 @@ export const useAppStore = create<AppState>()(
           role: effectiveRole,
         };
 
-        setRoleCookie(effectiveRole, effectiveUser.email);
+        setClientRoleCookies(effectiveRole, effectiveUser.email);
         const photo = effectiveUser.avatarUrl || effectiveUser.photoURL || '';
         const initials = effectiveUser.name
           ? effectiveUser.name
@@ -373,7 +385,7 @@ export const useAppStore = create<AppState>()(
             organizationOrUniversity:
               currentUser.organizationOrUniversity || 'إدارة منصة SEFT Lab',
           };
-          setRoleCookie('admin', repairedAdmin.email);
+          setClientRoleCookies('admin', repairedAdmin.email);
           set({ user: repairedAdmin });
           return;
         }
@@ -385,13 +397,19 @@ export const useAppStore = create<AppState>()(
             : role === 'admin'
             ? DEMO_ADMIN_USER
             : DEMO_STUDENT_USER;
-        setRoleCookie(role, nextUser.email);
+        setClientRoleCookies(role, nextUser.email);
         set({ user: nextUser });
       },
 
       logoutUser: () => {
+        markExplicitLogout();
+        clearPendingAuthRedirect();
         if (typeof fetch !== 'undefined') {
-          fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+          fetch('/api/auth/logout', {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+          }).catch(() => {});
         }
         if (typeof window !== 'undefined') {
           try {
@@ -402,7 +420,7 @@ export const useAppStore = create<AppState>()(
             });
           } catch {}
         }
-        setRoleCookie(null);
+        clearClientRoleCookies();
         set({ user: null });
       },
 
@@ -420,6 +438,16 @@ export const useAppStore = create<AppState>()(
 
       toggleDarkMode: () => {
         get().toggleTheme();
+      },
+
+      setLocale: (locale) => {
+        applyDocumentLocale(locale);
+        set({ locale });
+      },
+
+      toggleLocale: () => {
+        const next: AppLocale = get().locale === 'ar' ? 'en' : 'ar';
+        get().setLocale(next);
       },
 
       setHasHydrated: (state) => {
@@ -440,7 +468,7 @@ export const useAppStore = create<AppState>()(
                   state.user.organizationOrUniversity || 'إدارة منصة SEFT Lab',
               });
             }
-            setRoleCookie('admin', state.user.email);
+            setClientRoleCookies('admin', state.user.email);
           }
           state.setHasHydrated(true);
           if (typeof document !== 'undefined') {
@@ -448,6 +476,7 @@ export const useAppStore = create<AppState>()(
               'dark',
               state.theme === 'dark'
             );
+            applyDocumentLocale(state.locale === 'en' ? 'en' : 'ar');
           }
         }
       },

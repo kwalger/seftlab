@@ -1,7 +1,8 @@
 'use client';
 
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
 import {
   Award,
   BookMarked,
@@ -79,7 +80,10 @@ const Unit3Intro = dynamic(
 
 type LabViewMode = 'map' | 'unit' | 'sandbox' | 'quiz' | 'errors';
 
-export function AccountingLabClient() {
+function AccountingLabClientInner() {
+  const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
+
   const { currentStudent, virtualCompany, updateVirtualCompany, awardLabXp } =
     useAppStore();
   const {
@@ -95,26 +99,77 @@ export function AccountingLabClient() {
     resolveErrorNotebookItem,
   } = useAccountingLabStore();
 
-  const [viewMode, setViewMode] = useState<LabViewMode>('map');
-  const [activeUnitNum, setActiveUnitNum] = useState<number>(lastActiveUnit || 1);
-  const [targetExerciseId, setTargetExerciseId] = useState<string | null>(null);
+  const urlState = useMemo(() => {
+    const unitParam = searchParams.get('unit');
+    const lessonParam = searchParams.get('lesson');
+    const tabParam = searchParams.get('tab');
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const unitParam = params.get('unit');
-    const lessonParam = params.get('lesson');
     if (unitParam) {
       const u = parseInt(unitParam, 10);
       if (u >= 1 && u <= 8) {
-        setActiveUnitNum(u);
-        setViewMode('unit');
-        if (lessonParam) {
-          setTargetExerciseId(`u${u}-lesson-${lessonParam}`);
-        }
+        return {
+          mode: 'unit' as LabViewMode,
+          unit: u,
+          exerciseId: lessonParam ? `u${u}-lesson-${lessonParam}` : null,
+        };
       }
     }
-  }, []);
+
+    if (
+      tabParam === 'sandbox' ||
+      tabParam === 'quiz' ||
+      tabParam === 'errors' ||
+      tabParam === 'map'
+    ) {
+      return {
+        mode: tabParam as LabViewMode,
+        unit: lastActiveUnit || 1,
+        exerciseId: null as string | null,
+      };
+    }
+
+    return {
+      mode: 'map' as LabViewMode,
+      unit: lastActiveUnit || 1,
+      exerciseId: null as string | null,
+    };
+  }, [searchParams, lastActiveUnit]);
+
+  const [overrideView, setOverrideView] = useState<{
+    key: string;
+    mode: LabViewMode;
+  } | null>(null);
+  const [overrideUnit, setOverrideUnit] = useState<{
+    key: string;
+    unit: number;
+  } | null>(null);
+  const [overrideExercise, setOverrideExercise] = useState<{
+    key: string;
+    exerciseId: string | null;
+  } | null>(null);
+
+  const viewMode =
+    overrideView && overrideView.key === searchKey
+      ? overrideView.mode
+      : urlState.mode;
+  const activeUnitNum =
+    overrideUnit && overrideUnit.key === searchKey
+      ? overrideUnit.unit
+      : urlState.unit;
+  const targetExerciseId =
+    overrideExercise && overrideExercise.key === searchKey
+      ? overrideExercise.exerciseId
+      : urlState.exerciseId;
+
+  const setViewMode = (mode: LabViewMode) => {
+    setOverrideView({ key: searchKey, mode });
+  };
+  const setActiveUnitNum = (unit: number) => {
+    setOverrideUnit({ key: searchKey, unit });
+  };
+  const setTargetExerciseId = (exerciseId: string | null) => {
+    setOverrideExercise({ key: searchKey, exerciseId });
+  };
 
   // حالة وضع اختبرني
   const combinedQuizBank = useMemo(
@@ -631,5 +686,13 @@ export function AccountingLabClient() {
         </div>
       )}
     </div>
+  );
+}
+
+export function AccountingLabClient() {
+  return (
+    <Suspense fallback={null}>
+      <AccountingLabClientInner />
+    </Suspense>
   );
 }

@@ -4,6 +4,7 @@ import React from 'react';
 import {
   LayoutDashboard,
   FlaskConical,
+  GraduationCap,
   ClipboardList,
   FileSpreadsheet,
   Award,
@@ -13,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { useStudentDashboardStore } from '@/store/use-student-dashboard-store';
-import { useTeacherStore } from '@/store/use-teacher-store';
+import { useI18n } from '@/lib/i18n';
 import {
   DashboardAppShell,
   SidebarNavItem,
@@ -21,6 +22,7 @@ import {
 
 export function StudentShell({ children }: { children: React.ReactNode }) {
   const { currentStudent, user } = useAppStore();
+  const { pick } = useI18n();
   const {
     notifications,
     markAllNotificationsRead,
@@ -28,106 +30,82 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
     bannerDismissed,
     dismissBanner,
   } = useStudentDashboardStore();
-  const { assignments, submissions } = useTeacherStore();
-
-  const currentUsername = user?.username || currentStudent.username;
-
-  const pendingAssignmentsCount = assignments.filter((asg) => {
-    if (asg.status !== 'منشور') return false;
-    const sub = submissions.find(
-      (s) =>
-        s.assignmentId === asg.id &&
-        s.studentUsername === currentUsername
-    );
-    return (
-      !sub ||
-      sub.status === 'لم يبدأ' ||
-      sub.status === 'قيد الحل' ||
-      sub.status === 'متأخر'
-    );
-  }).length;
 
   const navItems: SidebarNavItem[] = [
-    // 1. مسار التعلم (الأساس)
     {
-      label: 'الرئيسية (المنهاج)',
+      label: pick('الرئيسية (المنهاج)', 'Home (Curriculum)'),
       href: '/student',
       icon: LayoutDashboard,
-      section: 'مسار التعلم (الأساس)',
+      section: pick('مسار التعلم (الأساس)', 'Learning Track (Core)'),
     },
     {
-      label: 'القاعات',
+      label: pick('القاعات', 'Classrooms'),
       icon: School,
       children: [
         {
-          label: 'القاعة',
+          label: pick('القاعة', 'Classroom'),
           href: '/student/classrooms/classroom',
         },
         {
-          label: 'الدكاترة',
+          label: pick('الدكاترة', 'Instructors'),
           href: '/student/classrooms/professors',
         },
       ],
     },
     {
-      label: 'التدريب العملي والمختبر',
+      label: pick('المختبر', 'Lab'),
       icon: FlaskConical,
-      badgeCount: pendingAssignmentsCount,
       children: [
         {
-          label: 'المختبر',
-          children: [
-            {
-              label: 'مختبر المحاسبة المالية',
-              href: '/student/labs/accounting',
-            },
-          ],
-        },
-        {
-          label: 'التدريب العملي',
-          badgeCount: pendingAssignmentsCount,
-          children: [
-            {
-              label: 'تدرب على المحاسبة',
-              href: '/student/assignments',
-            },
-          ],
+          label: pick('مختبر المحاسبة', 'Accounting Lab'),
+          href: '/lab/accounting',
         },
       ],
     },
     {
-      label: 'بنك الامتحانات والمراجعة',
+      label: pick('الدورات', 'Courses'),
+      icon: GraduationCap,
+      children: [
+        {
+          label: pick('دورة المحاسبة المالية', 'Financial Accounting Course'),
+          href: '/student/labs/accounting',
+        },
+      ],
+    },
+    {
+      label: pick('بنك الامتحانات والمراجعة', 'Exam & Review Bank'),
       href: '/student/exam-bank',
       icon: ClipboardList,
     },
     {
-      label: 'الملخصات والقوانين',
+      label: pick('الملخصات والقوانين', 'Summaries & Formulas'),
       href: '/student/summaries',
       icon: FileSpreadsheet,
     },
-
-    // 2. التفاعل والمتابعة (المتعة)
     {
-      label: 'تقدمي والإنجازات',
+      label: pick('تقدمي والإنجازات', 'Progress & Achievements'),
       href: '/student/progress',
       icon: Award,
-      section: 'التفاعل والمتابعة (المتعة)',
+      section: pick('التفاعل والمتابعة (المتعة)', 'Engagement & Growth'),
     },
     {
-      label: 'المتصدرون (Leaderboard)',
+      label: pick('المتصدرون (Leaderboard)', 'Leaderboard'),
       href: '/leaderboard',
       icon: ListOrdered,
     },
     {
-      label: 'الإعدادات',
+      label: pick('الإعدادات', 'Settings'),
       href: '/student/settings',
       icon: Settings,
     },
   ];
 
   const displayName = user?.name || currentStudent.fullName;
-  const displaySubtitle = user?.organizationOrUniversity || `${currentStudent.major} · ${currentStudent.university}`;
-  const displayAvatar = user?.avatarUrl || user?.photoURL || currentStudent.avatarUrl;
+  const displaySubtitle =
+    user?.organizationOrUniversity ||
+    `${currentStudent.major} · ${currentStudent.university}`;
+  const displayAvatar =
+    user?.avatarUrl || user?.photoURL || currentStudent.avatarUrl;
 
   return (
     <DashboardAppShell
@@ -136,14 +114,17 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       identitySubtitle={displaySubtitle}
       avatarUrl={displayAvatar}
       publicProfileHref={`/students/${user?.username || currentStudent.username}`}
-      publicProfileLabel="عرض صفحتي العامة"
+      publicProfileLabel={pick('عرض صفحتي العامة', 'Public Portfolio')}
       navItems={navItems}
       notifications={notifications}
       onMarkAllNotificationsRead={markAllNotificationsRead}
       onMarkNotificationRead={markNotificationRead}
-      bannerText="جديد: لديك تدريبات وواجبات عملية نشطة في مختبر المحاسبة المالية التطبيقي."
-      bannerActionLabel="استعراض الواجبات العملية"
-      bannerActionHref="/student/assignments"
+      bannerText={pick(
+        'جديد: ابدأ الآن بدورة شرح كتاب المحاسبة المالية أو تدرّب مباشرة داخل مختبر المحاسبة التفاعلي.',
+        'New: Start the interactive Financial Accounting course or practice live inside the Accounting Lab.'
+      )}
+      bannerActionLabel={pick('دخول دورة المحاسبة', 'Open Course')}
+      bannerActionHref="/student/labs/accounting"
       bannerDismissed={bannerDismissed}
       onDismissBanner={dismissBanner}
     >

@@ -4,7 +4,10 @@ import { AccountingLabClient } from '@/components/labs/accounting/accounting-lab
 export const metadata: Metadata = {
   title: 'مختبر المحاسبة المالية',
   description:
-    'مختبر تفاعلي تطبيقي لمبادئ المحاسبة المالية بالدينار الأردني: منشئ القيود اليومية، حسابات الأستاذ، ومعادلة الميزانية.',
+    'تدرّب مجاناً في مختبر المحاسبة المالية على القيود اليومية، الأستاذ العام، ومعادلة الميزانية بتصحيح آلي فوري على الهاتف والكمبيوتر. ابدأ التطبيق الآن.',
+  alternates: {
+    canonical: '/labs/accounting',
+  },
 };
 
 export default function AccountingLabPage() {

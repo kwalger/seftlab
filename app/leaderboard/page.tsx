@@ -2,7 +2,13 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowUpLeft, SlidersHorizontal } from 'lucide-react';
+import {
+  Search,
+  ArrowUpLeft,
+  ArrowUpRight,
+  SlidersHorizontal,
+  Info,
+} from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { UNIVERSITIES, MAJORS, LABS_METADATA } from '@/data/mock-data';
 import { calculateSkillLevelFromXp } from '@/lib/labs/skill-calculator';
@@ -12,9 +18,26 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { LabId } from '@/types';
+import { useI18n } from '@/lib/i18n';
+
+const LAB_TITLES_EN: Record<LabId, string> = {
+  accounting: 'Financial Accounting Lab',
+  marketing: 'Digital Marketing Lab',
+  management: 'Business Management Lab',
+  python: 'Python Coding Lab',
+};
+
+const SKILL_LEVEL_EN: Record<string, string> = {
+  خبير: 'Expert',
+  متقدم: 'Advanced',
+  متوسط: 'Intermediate',
+  مبتدئ: 'Beginner',
+};
 
 export default function LeaderboardPage() {
   const { allStudents } = useAppStore();
+  const { isEn, pick } = useI18n();
+  const DirectionArrow = isEn ? ArrowUpRight : ArrowUpLeft;
 
   const [selectedLab, setSelectedLab] = useState<'all' | LabId>('all');
   const [selectedUniversity, setSelectedUniversity] = useState<string>('all');
@@ -60,8 +83,8 @@ export default function LeaderboardPage() {
 
   const topThree = rankedStudents.slice(0, 3);
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'الرئيسية', path: '/' },
-    { name: 'جدول المتصدرين', path: '/leaderboard' },
+    { name: pick('الرئيسية', 'Home'), path: '/' },
+    { name: pick('جدول المتصدرين', 'Leaderboard'), path: '/leaderboard' },
   ]);
 
   return (
@@ -72,42 +95,84 @@ export default function LeaderboardPage() {
       />
 
       {/* Editorial Header */}
-      <header className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E3E8F0] pb-6 sm:mb-10 sm:flex-row sm:items-end sm:pb-8 dark:border-[#1E325C]">
+      <header className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E3E8F0] pb-6 sm:mb-8 sm:flex-row sm:items-end sm:pb-8 dark:border-[#1E325C]">
         <div>
           <span className="font-tabular text-xs font-medium tracking-widest text-[#2F6BFF] uppercase">
-            VERIFIED PERFORMANCE INDEX
+            {pick(
+              'PERFORMANCE INDEX PREVIEW · نموذج عرض وتصنيف',
+              'PERFORMANCE INDEX PREVIEW · SKILL RANKING DEMO'
+            )}
           </span>
           <h1
             className="mt-2 font-medium tracking-tight text-[#0A1630] dark:text-[#FAFBFC]"
             style={{ fontSize: 'clamp(28px, 4vw, 52px)', lineHeight: 1.15 }}
           >
-            المتصدرون حسب الخبرة العملية.
+            {pick(
+              'نموذج ترتيب المهارات حسب الخبرة العملية.',
+              'Practical Skills Index by Verified Output XP.'
+            )}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#526077] sm:text-base dark:text-[#94A3B8]">
-            ترتيب مباشر بناءً على نقاط الخبرة الموثقة في المختبرات الأربعة.
+            {pick(
+              'واجهة توضيحية تبين كيفية احتساب نقاط الخبرة والأوسمة وتصنيف الإنجاز في المختبرات الأربعة.',
+              'An illustrative interface showing how practical experience points, badges, and mastery rank across the four interactive labs.'
+            )}
           </p>
         </div>
 
         <Link href="/labs" className="w-full sm:w-auto">
           <Button className="w-full sm:w-auto">
-            <span>انتقل إلى المختبرات</span>
-            <ArrowUpLeft className="h-4 w-4 stroke-[1.5]" />
+            <span>{pick('انتقل إلى المختبرات', 'Open Labs Catalog')}</span>
+            <DirectionArrow className="h-4 w-4 stroke-[1.5]" />
           </Button>
         </Link>
       </header>
 
+      {/* Transparency Notice Banner */}
+      <div
+        role="note"
+        aria-label={pick(
+          'إشعار الشفافية للنماذج التوضيحية',
+          'Transparency Notice for Sample Profiles'
+        )}
+        className="mb-8 flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/35 bg-[#FFFBEB]/80 p-4 sm:flex-row sm:items-center dark:border-[#F59E0B]/30 dark:bg-[#1E1607]"
+      >
+        <div className="flex items-start gap-3">
+          <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309] dark:text-[#FBBF24]" />
+          <div className="text-xs leading-relaxed text-[#475569] sm:text-sm dark:text-[#E2E8F0]">
+            <strong className="text-[#0A1630] dark:text-white">
+              {pick(
+                'نماذج محاكاة توضيحية — ليست بيانات تشغيلية أو مستفيدين فعليين:',
+                'Illustrative Simulation Models — Not Live Operational Beneficiary Data:'
+              )}
+            </strong>{' '}
+            {pick(
+              'الملفات والنقاط المعروضة في هذه الصفحة أمثلة توضيحية لشرح طريقة عرض المخرجات العملية والتصنيف الآلي، ولا تمثل إحصاءات تشغيلية أو أعداد مستفيدين فعليين.',
+              'Profiles and XP scores shown here are demo examples illustrating how verified lab outputs and rankings work, not live registered learner counts.'
+            )}
+          </div>
+        </div>
+        <Link
+          href="/impact#transparency"
+          className="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-[#0A1630] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2F6BFF] sm:self-center"
+        >
+          <span>{pick('عرض البيانات الفعلية للمنصة', 'View Verified Real Data')}</span>
+          <DirectionArrow className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+
       {/* Mobile Compact Filter Row (< md) + Full Vaul Filter Bottom Sheet */}
       <div className="mb-6 flex items-center gap-2 md:hidden">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077] dark:text-[#94A3B8]" />
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077] dark:text-[#94A3B8]" />
           <Input
             type="search"
             inputMode="search"
             enterKeyHint="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="ابحث بالاسم أو الجامعة..."
-            className="pr-10"
+            placeholder={pick('ابحث بالاسم أو الجامعة...', 'Search name or university...')}
+            className="ps-10 text-start"
           />
         </div>
         <Button
@@ -117,7 +182,7 @@ export default function LeaderboardPage() {
           className="min-h-[46px] shrink-0 gap-2 px-3.5"
         >
           <SlidersHorizontal className="h-4 w-4 stroke-[1.5] text-[#2F6BFF]" />
-          <span>تصفية</span>
+          <span>{pick('تصفية', 'Filter')}</span>
           {activeFiltersCount > 0 && (
             <span className="font-tabular flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2F6BFF] px-1 text-[11px] font-semibold text-white">
               {activeFiltersCount}
@@ -138,7 +203,7 @@ export default function LeaderboardPage() {
                 : 'text-[#526077] hover:bg-[#F1F4F9] dark:text-[#94A3B8] dark:hover:bg-[#070D1F]'
             }`}
           >
-            الترتيب العام (الكل)
+            {pick('الترتيب العام (الكل)', 'Overall Ranking (All)')}
           </button>
           {LABS_METADATA.map((lab) => (
             <button
@@ -151,32 +216,34 @@ export default function LeaderboardPage() {
                   : 'text-[#526077] hover:bg-[#F1F4F9] dark:text-[#94A3B8] dark:hover:bg-[#070D1F]'
               }`}
             >
-              {lab.title}
+              {isEn ? LAB_TITLES_EN[lab.id] : lab.title}
             </button>
           ))}
         </div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077] dark:text-[#94A3B8]" />
+            <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077] dark:text-[#94A3B8]" />
             <Input
               type="search"
               inputMode="search"
               enterKeyHint="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحث بالاسم أو الجامعة..."
-              className="pr-10"
+              placeholder={pick('ابحث بالاسم أو الجامعة...', 'Search name or university...')}
+              className="ps-10 text-start"
             />
           </div>
 
           <select
             value={selectedUniversity}
             onChange={(e) => setSelectedUniversity(e.target.value)}
-            aria-label="تصفية حسب الجامعة"
+            aria-label={pick('تصفية حسب الجامعة', 'Filter by University')}
             className="min-h-[46px] rounded-[10px] border border-[#E3E8F0] bg-[#FAFBFC] px-3.5 text-xs font-medium text-[#0A1630] focus:border-[#2F6BFF] focus:outline-none dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
           >
-            <option value="all">جميع الجامعات ({UNIVERSITIES.length})</option>
+            <option value="all">
+              {pick(`جميع الجامعات (${UNIVERSITIES.length})`, `All Universities (${UNIVERSITIES.length})`)}
+            </option>
             {UNIVERSITIES.map((uni) => (
               <option key={uni} value={uni}>
                 {uni}
@@ -187,10 +254,12 @@ export default function LeaderboardPage() {
           <select
             value={selectedMajor}
             onChange={(e) => setSelectedMajor(e.target.value)}
-            aria-label="تصفية حسب التخصص"
+            aria-label={pick('تصفية حسب التخصص', 'Filter by Major')}
             className="min-h-[46px] rounded-[10px] border border-[#E3E8F0] bg-[#FAFBFC] px-3.5 text-xs font-medium text-[#0A1630] focus:border-[#2F6BFF] focus:outline-none dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
           >
-            <option value="all">جميع التخصصات ({MAJORS.length})</option>
+            <option value="all">
+              {pick(`جميع التخصصات (${MAJORS.length})`, `All Majors (${MAJORS.length})`)}
+            </option>
             {MAJORS.map((m) => (
               <option key={m} value={m}>
                 {m}
@@ -204,12 +273,12 @@ export default function LeaderboardPage() {
       <BottomSheet
         open={filterSheetOpen}
         onOpenChange={setFilterSheetOpen}
-        title="تصفية المتصدرين"
+        title={pick('تصفية المتصدرين', 'Filter Leaderboard')}
       >
         <div className="space-y-4">
           <div>
             <label className="mb-2 block text-xs font-medium text-[#0A1630] dark:text-[#FAFBFC]">
-              المختبر
+              {pick('المختبر', 'Lab')}
             </label>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -221,7 +290,7 @@ export default function LeaderboardPage() {
                     : 'border-[#E3E8F0] bg-[#FAFBFC] text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]'
                 }`}
               >
-                الكل
+                {pick('الكل', 'All')}
               </button>
               {LABS_METADATA.map((lab) => (
                 <button
@@ -234,7 +303,7 @@ export default function LeaderboardPage() {
                       : 'border-[#E3E8F0] bg-[#FAFBFC] text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]'
                   }`}
                 >
-                  {lab.title}
+                  {isEn ? LAB_TITLES_EN[lab.id] : lab.title}
                 </button>
               ))}
             </div>
@@ -242,14 +311,14 @@ export default function LeaderboardPage() {
 
           <div>
             <label className="mb-1.5 block text-xs font-medium text-[#0A1630] dark:text-[#FAFBFC]">
-              الجامعة
+              {pick('الجامعة', 'University')}
             </label>
             <select
               value={selectedUniversity}
               onChange={(e) => setSelectedUniversity(e.target.value)}
               className="min-h-[46px] w-full rounded-[10px] border border-[#E3E8F0] bg-[#FAFBFC] px-3.5 text-base font-medium text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
             >
-              <option value="all">جميع الجامعات</option>
+              <option value="all">{pick('جميع الجامعات', 'All Universities')}</option>
               {UNIVERSITIES.map((uni) => (
                 <option key={uni} value={uni}>
                   {uni}
@@ -260,14 +329,14 @@ export default function LeaderboardPage() {
 
           <div>
             <label className="mb-1.5 block text-xs font-medium text-[#0A1630] dark:text-[#FAFBFC]">
-              التخصص
+              {pick('التخصص', 'Major')}
             </label>
             <select
               value={selectedMajor}
               onChange={(e) => setSelectedMajor(e.target.value)}
               className="min-h-[46px] w-full rounded-[10px] border border-[#E3E8F0] bg-[#FAFBFC] px-3.5 text-base font-medium text-[#0A1630] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
             >
-              <option value="all">جميع التخصصات</option>
+              <option value="all">{pick('جميع التخصصات', 'All Majors')}</option>
               {MAJORS.map((m) => (
                 <option key={m} value={m}>
                   {m}
@@ -287,10 +356,10 @@ export default function LeaderboardPage() {
                 setSearchQuery('');
               }}
             >
-              إعادة ضبط
+              {pick('إعادة ضبط', 'Reset')}
             </Button>
             <Button type="button" onClick={() => setFilterSheetOpen(false)}>
-              عرض ({rankedStudents.length})
+              {pick(`عرض (${rankedStudents.length})`, `Show (${rankedStudents.length})`)}
             </Button>
           </div>
         </div>
@@ -317,7 +386,7 @@ export default function LeaderboardPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-tabular text-xs text-[#526077] dark:text-[#94A3B8]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                    {student.streakDays} يوم متواصل
+                    {student.streakDays} {pick('يوم متواصل', 'day streak')}
                   </span>
                 </div>
 
@@ -339,7 +408,9 @@ export default function LeaderboardPage() {
               <div className="mt-5 flex items-center justify-between border-t border-[#E3E8F0] pt-4 dark:border-[#1E325C]">
                 <div>
                   <span className="block text-[11px] text-[#526077] dark:text-[#94A3B8]">
-                    {selectedLab === 'all' ? 'إجمالي الخبرة' : 'نقاط المختبر'}
+                    {selectedLab === 'all'
+                      ? pick('إجمالي الخبرة', 'Total XP')
+                      : pick('نقاط المختبر', 'Lab XP')}
                   </span>
                   <span className="font-tabular text-lg font-semibold text-[#0A1630] sm:text-xl dark:text-[#FAFBFC]">
                     {student.displayXp.toLocaleString('en-US')} XP
@@ -347,8 +418,8 @@ export default function LeaderboardPage() {
                 </div>
                 <Link href={`/students/${student.username}`}>
                   <Button variant="outline" size="sm">
-                    <span>البروفايل</span>
-                    <ArrowUpLeft className="h-3.5 w-3.5 stroke-[1.5]" />
+                    <span>{pick('البروفايل', 'Portfolio')}</span>
+                    <DirectionArrow className="h-3.5 w-3.5 stroke-[1.5]" />
                   </Button>
                 </Link>
               </div>
@@ -396,10 +467,14 @@ export default function LeaderboardPage() {
                     : 'secondary'
                 }
               >
-                {student.skillInfo.level} · {student.skillInfo.score}%
+                {isEn
+                  ? SKILL_LEVEL_EN[student.skillInfo.level] || student.skillInfo.level
+                  : student.skillInfo.level}{' '}
+                · {student.skillInfo.score}%
               </Badge>
               <span className="font-tabular text-[#526077] dark:text-[#94A3B8]">
-                {student.earnedBadges.length}/5 أوسمة · {student.streakDays} يوم
+                {student.earnedBadges.length}/5 {pick('أوسمة', 'badges')} · {student.streakDays}{' '}
+                {pick('يوم', 'd')}
               </span>
             </div>
           </Link>
@@ -409,17 +484,17 @@ export default function LeaderboardPage() {
       {/* Tablet & Desktop Leaderboard Table (>= md) */}
       <div className="hidden overflow-hidden rounded-[16px] border border-[#E3E8F0] bg-white md:block dark:border-[#1E325C] dark:bg-[#0A1630]">
         <div className="overflow-x-auto">
-          <table className="w-full text-right text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="border-b border-[#E3E8F0] bg-[#FAFBFC] text-xs font-medium text-[#526077] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#94A3B8]">
               <tr>
-                <th className="px-5 py-3.5">الترتيب</th>
-                <th className="px-5 py-3.5">الطالب</th>
-                <th className="px-5 py-3.5">الجامعة والتخصص</th>
-                <th className="px-5 py-3.5">المستوى</th>
-                <th className="px-5 py-3.5">الأوسمة</th>
-                <th className="px-5 py-3.5">الاستمرارية</th>
-                <th className="px-5 py-3.5">الخبرة (XP)</th>
-                <th className="px-5 py-3.5 text-left">الملف المهني</th>
+                <th className="px-5 py-3.5">{pick('الترتيب', 'Rank')}</th>
+                <th className="px-5 py-3.5">{pick('الطالب', 'Student')}</th>
+                <th className="px-5 py-3.5">{pick('الجامعة والتخصص', 'University & Major')}</th>
+                <th className="px-5 py-3.5">{pick('المستوى', 'Level')}</th>
+                <th className="px-5 py-3.5">{pick('الأوسمة', 'Badges')}</th>
+                <th className="px-5 py-3.5">{pick('الاستمرارية', 'Streak')}</th>
+                <th className="px-5 py-3.5">{pick('الخبرة (XP)', 'Experience (XP)')}</th>
+                <th className="px-5 py-3.5 text-end">{pick('الملف المهني', 'Portfolio')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E3E8F0] dark:divide-[#1E325C]">
@@ -469,7 +544,10 @@ export default function LeaderboardPage() {
                           : 'secondary'
                       }
                     >
-                      {student.skillInfo.level} · {student.skillInfo.score}%
+                      {isEn
+                        ? SKILL_LEVEL_EN[student.skillInfo.level] || student.skillInfo.level
+                        : student.skillInfo.level}{' '}
+                      · {student.skillInfo.score}%
                     </Badge>
                   </td>
 
@@ -480,7 +558,7 @@ export default function LeaderboardPage() {
                   <td className="px-5 py-4">
                     <span className="inline-flex items-center gap-1.5 font-tabular text-xs text-[#0A1630]/80 dark:text-[#94A3B8]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                      {student.streakDays} يوم
+                      {student.streakDays} {pick('يوم', 'days')}
                     </span>
                   </td>
 
@@ -488,11 +566,11 @@ export default function LeaderboardPage() {
                     {student.displayXp.toLocaleString('en-US')} XP
                   </td>
 
-                  <td className="px-5 py-4 text-left">
+                  <td className="px-5 py-4 text-end">
                     <Link href={`/students/${student.username}`}>
                       <Button variant="ghost" size="sm" className="text-[#2F6BFF]">
-                        <span>استعراض</span>
-                        <ArrowUpLeft className="h-3.5 w-3.5 stroke-[1.5]" />
+                        <span>{pick('استعراض', 'Inspect')}</span>
+                        <DirectionArrow className="h-3.5 w-3.5 stroke-[1.5]" />
                       </Button>
                     </Link>
                   </td>

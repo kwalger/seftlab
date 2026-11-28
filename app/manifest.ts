@@ -3,15 +3,16 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'SEFT Lab | المختبرات العملية التطبيقية',
+    name: 'SEFT Lab - المختبرات العملية التطوعية',
     short_name: 'SEFT Lab',
     description:
-      'منصة مختبرات تفاعلية تحاكي شركة افتراضية في المحاسبة والتسويق وإدارة الأعمال وبرمجة Python لبناء بروفايل مهني موثق.',
+      'مبادرة تطوعية مجانية للتطبيق العملي في المحاسبة والتسويق والإدارة وبايثون وبناء بروفايل أعمال حقيقي للطلبة والخريجين.',
     lang: 'ar',
     dir: 'rtl',
     start_url: '/',
     scope: '/',
     display: 'standalone',
+    display_override: ['standalone', 'window-controls-overlay', 'minimal-ui'],
     orientation: 'any',
     theme_color: '#0A1630',
     background_color: '#FAFBFC',
@@ -22,6 +23,12 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
+      },
+      {
+        src: '/pwa-maskable-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'maskable',
       },
       {
         src: '/pwa-512x512.png',
@@ -47,16 +54,25 @@ export default function manifest(): MetadataRoute.Manifest {
         name: 'المختبرات التفاعلية',
         short_name: 'المختبرات',
         url: '/labs',
+        icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
+      },
+      {
+        name: 'مختبر المحاسبة الذكي',
+        short_name: 'المحاسبة',
+        url: '/lab/accounting',
+        icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
       },
       {
         name: 'لوحة الطالب',
         short_name: 'لوحتي',
         url: '/student',
+        icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
       },
       {
-        name: 'جدول المتصدرين',
-        short_name: 'المتصدرون',
-        url: '/leaderboard',
+        name: 'الأثر التطوعي',
+        short_name: 'الأثر',
+        url: '/impact',
+        icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
       },
     ],
   };

@@ -31,6 +31,20 @@ function base64UrlDecode(str: string): Uint8Array {
 
 const MIN_SESSION_SECRET_LENGTH = 16;
 
+function getEphemeralDevSecret(): string {
+  const globalStore = globalThis as typeof globalThis & {
+    __seftlabEphemeralSessionSecret?: string;
+  };
+  if (!globalStore.__seftlabEphemeralSessionSecret) {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    globalStore.__seftlabEphemeralSessionSecret = Array.from(bytes, (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('');
+  }
+  return globalStore.__seftlabEphemeralSessionSecret;
+}
+
 function getSessionSecret(): string {
   const configured = (
     process.env.SESSION_SECRET ||
@@ -42,18 +56,13 @@ function getSessionSecret(): string {
     return configured;
   }
 
-  // Deterministic Edge-compatible fallback so Worker isolates share the same HMAC secret
-  const appIdSeed = (
-    process.env.NEXT_PUBLIC_FIREBASE_APP_ID ||
-    '1:974517930241:web:c5fa65ead74bf8eb567300'
-  ).trim();
-  const projectId = (
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-    process.env.FIREBASE_PROJECT_ID ||
-    'seftlab'
-  ).trim();
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error(
+      'SESSION_SECRET is required in production (minimum 16 characters).'
+    );
+  }
 
-  return `seftlab-edge-session:${projectId}:${appIdSeed}:hmac-v1`;
+  return getEphemeralDevSecret();
 }
 
 async function getHmacKey(secret: string): Promise<CryptoKey> {
@@ -208,6 +217,22 @@ function isAllowedRequestOrigin(
 
 export function verifySameOriginRequest(request: Request): boolean {
   const origin = request.headers.get('origin');
+  if (origin === 'null') {
+    const secFetchSite = request.headers.get('sec-fetch-site');
+    if (secFetchSite === 'same-origin') {
+      return true;
+    }
+    const referer = request.headers.get('referer');
+    if (referer) {
+      try {
+        return isAllowedRequestOrigin(request, new URL(referer).origin);
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
   if (origin) {
     return isAllowedRequestOrigin(request, origin);
   }
@@ -287,8 +312,9 @@ export async function verifyFirebaseIdToken(
   const projectId = (
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
     process.env.FIREBASE_PROJECT_ID ||
-    'seftlab'
+    ''
   ).trim();
+  if (!projectId) return null;
 
   try {
     const { payload } = await jwtVerify(idToken, getFirebaseJwks(), {

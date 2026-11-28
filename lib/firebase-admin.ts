@@ -6,6 +6,10 @@ import {
   mapFirestoreDocToStudentTalent,
   normalizeStudentIdentifier,
 } from '@/lib/student-profile';
+import {
+  DEFAULT_PUBLIC_IMPACT_METRICS,
+  PublicImpactMetrics,
+} from '@/lib/voluntary-impact-data';
 import { StudentTalent, UserRole } from '@/types';
 
 interface ServiceAccountCredentials {
@@ -108,8 +112,21 @@ function decodeBase64ToUtf8(b64: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-function normalizePrivateKey(raw: string): string {
-  return stripWrappingQuotes(raw).replace(/\\n/g, '\n').trim();
+function normalizePrivateKey(raw?: string): string {
+  if (!raw) return '';
+  return stripWrappingQuotes(raw)
+    .replace(/\\r\\n/g, '\n')
+    .replace(/\\n/g, '\n')
+    .replace(/\r\n/g, '\n')
+    .trim();
+}
+
+function getConfiguredProjectId(): string {
+  return (
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+    process.env.FIREBASE_PROJECT_ID ||
+    ''
+  ).trim();
 }
 
 export function getFirebaseProjectId(): string {
@@ -117,11 +134,7 @@ export function getFirebaseProjectId(): string {
   if (creds?.projectId) {
     return creds.projectId;
   }
-  return (
-    process.env.FIREBASE_PROJECT_ID ||
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-    'seftlab'
-  ).trim();
+  return getConfiguredProjectId();
 }
 
 function getServiceAccountCredentials(): ServiceAccountCredentials | null {
@@ -149,13 +162,9 @@ function getServiceAccountCredentials(): ServiceAccountCredentials | null {
       const projectId =
         typeof parsed.project_id === 'string' && parsed.project_id.trim()
           ? parsed.project_id.trim()
-          : (
-              process.env.FIREBASE_PROJECT_ID ||
-              process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-              'seftlab'
-            ).trim();
+          : getConfiguredProjectId();
 
-      if (clientEmail && privateKey) {
+      if (projectId && clientEmail && privateKey) {
         return { projectId, clientEmail, privateKey };
       }
     } catch {
@@ -168,22 +177,18 @@ function getServiceAccountCredentials(): ServiceAccountCredentials | null {
     process.env.FIREBASE_ADMIN_CLIENT_EMAIL ||
     ''
   ).trim();
-  const privateKeyRaw = (
+  const privateKey = normalizePrivateKey(
     process.env.FIREBASE_PRIVATE_KEY ||
-    process.env.FIREBASE_ADMIN_PRIVATE_KEY ||
-    ''
-  ).trim();
+      process.env.FIREBASE_ADMIN_PRIVATE_KEY ||
+      ''
+  );
+  const projectId = getConfiguredProjectId();
 
-  if (clientEmail && privateKeyRaw) {
-    const projectId = (
-      process.env.FIREBASE_PROJECT_ID ||
-      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-      'seftlab'
-    ).trim();
+  if (projectId && clientEmail && privateKey) {
     return {
       projectId,
       clientEmail,
-      privateKey: normalizePrivateKey(privateKeyRaw),
+      privateKey,
     };
   }
 
@@ -460,6 +465,66 @@ async function listFirestoreCollectionRest(
   return docs;
 }
 
+async function getFirestoreCollectionCountRest(
+  projectId: string,
+  collectionName: string,
+  bearerToken: string
+): Promise<number | null> {
+  const url = `${getFirestoreDocumentsBaseUrl(projectId)}:runAggregationQuery`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${bearerToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      structuredAggregationQuery: {
+        structuredQuery: {
+          from: [{ collectionId: collectionName }],
+        },
+        aggregations: [{ alias: 'total_count', count: {} }],
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    return null;
+  }
+
+  const rows = (await res.json()) as Array<{
+    result?: {
+      aggregateFields?: Record<
+        string,
+        { integerValue?: string | number; doubleValue?: number }
+      >;
+    };
+  }>;
+
+  if (!Array.isArray(rows)) return null;
+
+  for (const row of rows) {
+    const countVal = row.result?.aggregateFields?.total_count;
+    if (countVal) {
+      if (
+        typeof countVal.integerValue === 'string' ||
+        typeof countVal.integerValue === 'number'
+      ) {
+        const n = Number(countVal.integerValue);
+        if (Number.isFinite(n) && n >= 0) return n;
+      }
+      if (
+        typeof countVal.doubleValue === 'number' &&
+        Number.isFinite(countVal.doubleValue) &&
+        countVal.doubleValue >= 0
+      ) {
+        return Math.floor(countVal.doubleValue);
+      }
+    }
+  }
+
+  return null;
+}
+
 async function patchFirestoreDocRest(
   projectId: string,
   collectionName: string,
@@ -694,7 +759,7 @@ export async function syncSingleUserToFirestoreServer(params: {
     }
   }
 
-  if (!bearerToken) {
+  if (!bearerToken || !projectId) {
     const fallback = buildUserSyncPatch({
       uid: params.uid,
       email,
@@ -1060,6 +1125,10 @@ export async function findStudentProfileServer(
     auth = { type: 'apiKey', key: apiKey };
   }
 
+  if (!projectId) {
+    return null;
+  }
+
   const collections = ['users', 'students'];
 
   for (const col of collections) {
@@ -1231,25 +1300,35 @@ function mapRestDocToServerAdminUser(
 
 /**
  * Fetches all user documents from Firestore (`users` and legacy `students`)
- * without any limit for Admin Dashboard views when client rules are restricted.
+ * plus Firebase Auth accounts (`listUsers` / `accounts:batchGet`) and Firestore
+ * server aggregation count (`COUNT`) without fixed limits for Admin views.
  */
 export async function listAllFirestoreUsersServer(): Promise<{
   projectId: string;
   totalCount: number;
+  firestoreCount: number;
+  authUsersCount: number;
   users: ServerAdminUserRecord[];
 }> {
   const { accessToken, projectId } = await getGoogleAdminAccessToken();
 
-  const usersDocs = await listFirestoreCollectionRest(
-    projectId,
-    'users',
-    accessToken
-  );
-  const studentsDocs = await listFirestoreCollectionRest(
-    projectId,
-    'students',
-    accessToken
-  ).catch(() => [] as Array<{ id: string; data: Record<string, unknown> }>);
+  const [usersDocs, studentsDocs, firestoreCount, authResult] =
+    await Promise.all([
+      listFirestoreCollectionRest(projectId, 'users', accessToken),
+      listFirestoreCollectionRest(projectId, 'students', accessToken).catch(
+        () => [] as Array<{ id: string; data: Record<string, unknown> }>
+      ),
+      getFirestoreCollectionCountRest(
+        projectId,
+        'users',
+        accessToken
+      ).catch(() => null),
+      listAllFirebaseAuthUsers().catch(() => ({
+        projectId,
+        accessToken,
+        users: [] as FirebaseAuthAdminUser[],
+      })),
+    ]);
 
   const seenIds = new Set<string>();
   const seenEmails = new Set<string>();
@@ -1275,6 +1354,24 @@ export async function listAllFirestoreUsersServer(): Promise<{
       mapRestDocToServerAdminUser(stuItem.id, stuItem.data, 'students')
     );
   }
+  for (const authUser of authResult.users) {
+    const isSuper = isSuperAdminEmail(authUser.email);
+    pushUnique(
+      mapRestDocToServerAdminUser(
+        authUser.uid,
+        {
+          uid: authUser.uid,
+          email: authUser.email,
+          displayName: authUser.displayName,
+          photoURL: authUser.photoURL,
+          createdAt: authUser.createdAt,
+          role: isSuper ? 'admin' : 'student',
+          status: authUser.disabled ? 'suspended' : 'active',
+        },
+        'users'
+      )
+    );
+  }
 
   merged.sort((a, b) => {
     if (b.createdAtMs !== a.createdAtMs) {
@@ -1283,9 +1380,117 @@ export async function listAllFirestoreUsersServer(): Promise<{
     return a.name.localeCompare(b.name, 'ar');
   });
 
+  const authUsersCount = authResult.users.length;
+  const resolvedFirestoreCount =
+    firestoreCount !== null ? firestoreCount : usersDocs.length;
+
   return {
     projectId,
-    totalCount: merged.length,
+    totalCount: Math.max(
+      merged.length,
+      resolvedFirestoreCount,
+      authUsersCount
+    ),
+    firestoreCount: resolvedFirestoreCount,
+    authUsersCount,
     users: merged,
   };
+}
+
+let publicImpactCache: {
+  data: PublicImpactMetrics;
+  expiresAt: number;
+} | null = null;
+
+/**
+ * Fetches ONLY anonymous, non-PII aggregate platform counts for public
+ * launch-stage transparency (registered accounts & accounting lab submissions).
+ */
+export async function getPublicImpactMetricsServer(): Promise<PublicImpactMetrics> {
+  const now = Date.now();
+  if (publicImpactCache && now < publicImpactCache.expiresAt) {
+    return publicImpactCache.data;
+  }
+
+  const fallbackResult = (): PublicImpactMetrics => ({
+    ...DEFAULT_PUBLIC_IMPACT_METRICS,
+    snapshotIso: new Date().toISOString(),
+  });
+
+  if (!isFirebaseAdminConfigured()) {
+    return fallbackResult();
+  }
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const fetchCountsPromise = (async (): Promise<PublicImpactMetrics> => {
+      const { accessToken, projectId } = await getGoogleAdminAccessToken();
+
+      const [firestoreUsersCount, submissionsCount, authCounts] =
+        await Promise.all([
+          getFirestoreCollectionCountRest(projectId, 'users', accessToken).catch(
+            () => null
+          ),
+          getFirestoreCollectionCountRest(
+            projectId,
+            'accounting_lab_submissions',
+            accessToken
+          ).catch(() => null),
+          listAllFirebaseAuthUsers()
+            .then((res) => ({
+              total: res.users.length,
+              active: res.users.filter((u) => !u.disabled).length,
+            }))
+            .catch(() => null),
+        ]);
+
+      const authUsersCount = authCounts?.total ?? null;
+
+      if (
+        firestoreUsersCount === null &&
+        submissionsCount === null &&
+        authUsersCount === null
+      ) {
+        return fallbackResult();
+      }
+
+      const registeredUsersCount =
+        firestoreUsersCount !== null || authUsersCount !== null
+          ? Math.max(firestoreUsersCount ?? 0, authUsersCount ?? 0)
+          : null;
+
+      const activeUsersCount =
+        authCounts !== null
+          ? Math.max(authCounts.active, firestoreUsersCount ?? 0)
+          : registeredUsersCount;
+
+      return {
+        ...DEFAULT_PUBLIC_IMPACT_METRICS,
+        sourceStatus: 'live',
+        snapshotIso: new Date().toISOString(),
+        registeredUsersCount,
+        activeUsersCount,
+        labSubmissionsCount: submissionsCount,
+      };
+    })();
+
+    const timeoutPromise = new Promise<PublicImpactMetrics>((resolve) => {
+      timer = setTimeout(() => resolve(fallbackResult()), 4500);
+    });
+
+    const result = await Promise.race([fetchCountsPromise, timeoutPromise]);
+    if (result.sourceStatus === 'live') {
+      publicImpactCache = {
+        data: result,
+        expiresAt: Date.now() + 60_000,
+      };
+    }
+    return result;
+  } catch {
+    return fallbackResult();
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
+  }
 }

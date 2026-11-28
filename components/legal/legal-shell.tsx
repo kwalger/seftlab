@@ -1,9 +1,13 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowRight,
   Building2,
   ChevronLeft,
+  ChevronRight,
   FileText,
   Scale,
   ShieldCheck,
@@ -16,22 +20,17 @@ import {
   FOUNDER_TITLE,
   FounderPortrait,
 } from '@/components/legal/founder-portrait';
+import { useI18n } from '@/lib/i18n';
 
 export interface LegalNavItem {
-  href: '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
+  href: '/impact' | '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
   label: string;
 }
 
-const LEGAL_NAV_ITEMS: LegalNavItem[] = [
-  { href: '/about', label: 'عن المنصة والمؤسس' },
-  { href: '/privacy', label: 'سياسة الخصوصية' },
-  { href: '/terms', label: 'الشروط والأحكام' },
-  { href: '/disclaimer', label: 'إخلاء المسؤولية' },
-  { href: '/seo', label: 'مركز SEO والأرشفة' },
-];
+const DEFAULT_JURISDICTION_AR = 'المملكة الأردنية الهاشمية — اختصاص محاكم عمّان';
 
 interface LegalShellProps {
-  activePath: '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
+  activePath: '/impact' | '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
   title: string;
   subtitle: string;
   documentCode: string;
@@ -46,11 +45,29 @@ export function LegalShell({
   subtitle,
   documentCode,
   effectiveDate,
-  jurisdiction = 'المملكة الأردنية الهاشمية — اختصاص محاكم عمّان',
+  jurisdiction = DEFAULT_JURISDICTION_AR,
   children,
 }: LegalShellProps) {
+  const { isEn, pick } = useI18n();
+  const BreadcrumbChevron = isEn ? ChevronRight : ChevronLeft;
+  const NavArrow = isEn ? ArrowRight : ArrowLeft;
+
+  const navItems: LegalNavItem[] = [
+    { href: '/impact', label: pick('الأثر المجتمعي', 'Community Impact') },
+    { href: '/about', label: pick('عن المنصة والمؤسس', 'About & Founder') },
+    { href: '/privacy', label: pick('سياسة الخصوصية', 'Privacy Policy') },
+    { href: '/terms', label: pick('الشروط والأحكام', 'Terms & Conditions') },
+    { href: '/disclaimer', label: pick('إخلاء المسؤولية', 'Disclaimer') },
+    { href: '/seo', label: pick('مركز SEO والأرشفة', 'SEO Center') },
+  ];
+
+  const resolvedJurisdiction =
+    jurisdiction === DEFAULT_JURISDICTION_AR && isEn
+      ? 'Hashemite Kingdom of Jordan — Amman Courts Jurisdiction'
+      : jurisdiction;
+
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: 'الرئيسية', path: '/' },
+    { name: pick('الرئيسية', 'Home'), path: '/' },
     { name: title, path: activePath },
   ]);
 
@@ -63,18 +80,15 @@ export function LegalShell({
 
       {/* Breadcrumbs */}
       <nav
-        aria-label="مسار التنقل"
+        aria-label={pick('مسار التنقل', 'Breadcrumb Navigation')}
         className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]"
       >
-        <Link
-          href="/"
-          className="transition-colors hover:text-[#2F6BFF]"
-        >
-          الرئيسية
+        <Link href="/" className="transition-colors hover:text-[#2F6BFF]">
+          {pick('الرئيسية', 'Home')}
         </Link>
-        <ChevronLeft className="h-3.5 w-3.5 stroke-[1.75]" />
-        <span>الحوكمة والوثائق القانونية</span>
-        <ChevronLeft className="h-3.5 w-3.5 stroke-[1.75]" />
+        <BreadcrumbChevron className="h-3.5 w-3.5 stroke-[1.75]" />
+        <span>{pick('الحوكمة والوثائق القانونية', 'Governance & Legal Documents')}</span>
+        <BreadcrumbChevron className="h-3.5 w-3.5 stroke-[1.75]" />
         <span className="font-medium text-[#0A1630] dark:text-[#FAFBFC]">
           {title}
         </span>
@@ -83,10 +97,10 @@ export function LegalShell({
       {/* Quick Switcher across Initiative & Legal Pages */}
       <div
         role="navigation"
-        aria-label="تنقل الوثائق القانونية والمبادرة"
+        aria-label={pick('تنقل الوثائق القانونية والمبادرة', 'Governance & Legal Navigation')}
         className="mb-6 flex flex-wrap gap-2 rounded-[24px] border border-[#E3E8F0] bg-white p-2 dark:border-[#1E325C] dark:bg-[#0A1630]"
       >
-        {LEGAL_NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const isActive = item.href === activePath;
           return (
             <Link
@@ -110,7 +124,12 @@ export function LegalShell({
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2F6BFF]/40 bg-[#2F6BFF]/15 px-3 py-1 text-xs font-medium text-[#8BB2FF]">
             <Scale className="h-3.5 w-3.5 stroke-[1.75]" />
-            <span>منصة SEFT Lab (seftlab.com) — وثيقة رسمية ملزمة</span>
+            <span>
+              {pick(
+                'منصة SEFT Lab (seftlab.com) — وثيقة رسمية ملزمة',
+                'SEFT Lab (seftlab.com) — Official Binding Governance Record'
+              )}
+            </span>
           </span>
           <span className="font-tabular rounded-full border border-[#1E325C] bg-[#070D1F] px-3 py-1 text-xs text-[#CBD5E1]">
             {documentCode}
@@ -130,15 +149,19 @@ export function LegalShell({
         <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1E325C] pt-5 text-xs text-[#94A3B8] sm:grid-cols-3">
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 shrink-0 text-[#2F6BFF]" />
-            <span>تاريخ النفاذ والاعتماد: {effectiveDate}</span>
+            <span>
+              {pick('تاريخ النفاذ والاعتماد:', 'Effective Date:')} {effectiveDate}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <Building2 className="h-4 w-4 shrink-0 text-[#2F6BFF]" />
-            <span>الجهة: منصة SEFT Lab (seftlab.com)</span>
+            <span>
+              {pick('الجهة: منصة SEFT Lab (seftlab.com)', 'Entity: SEFT Lab (seftlab.com)')}
+            </span>
           </div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#2F6BFF]" />
-            <span>{jurisdiction}</span>
+            <span>{resolvedJurisdiction}</span>
           </div>
         </div>
       </header>
@@ -148,7 +171,7 @@ export function LegalShell({
 
       {/* Executive Legal Sign-off Card */}
       <section
-        aria-label="الاعتماد التنفيذي والمؤسسي للمبادرة"
+        aria-label={pick('الاعتماد التنفيذي والمؤسسي للمبادرة', 'Executive & Voluntary Initiative Sign-Off')}
         className="mt-8 rounded-[28px] border border-[#E3E8F0] bg-white p-5 sm:mt-10 sm:p-7 dark:border-[#1E325C] dark:bg-[#0A1630]"
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -159,13 +182,13 @@ export function LegalShell({
             />
             <div className="min-w-0">
               <span className="text-[11px] font-semibold tracking-wider text-[#2F6BFF] uppercase">
-                الاعتماد والإشراف العام للمبادرة
+                {pick('الاعتماد والإشراف العام للمبادرة', 'Initiative Governance & Oversight')}
               </span>
               <h2 className="mt-0.5 text-base font-semibold text-[#0A1630] sm:text-lg dark:text-[#FAFBFC]">
-                {FOUNDER_NAME}
+                {pick(FOUNDER_NAME, 'Hassan Abdulrahman Al-Arjan')}
               </h2>
               <p className="text-xs font-medium text-[#64748B] sm:text-sm dark:text-[#94A3B8]">
-                {FOUNDER_TITLE}
+                {pick(FOUNDER_TITLE, 'Founder & Initiative Lead — SEFT Lab')}
               </p>
               <p className="font-tabular mt-0.5 text-[11px] text-[#94A3B8]">
                 {FOUNDER_ENGLISH_TITLE}
@@ -178,14 +201,14 @@ export function LegalShell({
               href="/about"
               className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#E3E8F0] bg-[#FAFBFC] px-4 py-2 text-xs font-medium text-[#0A1630] transition-colors hover:border-[#2F6BFF] hover:text-[#2F6BFF] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-[#FAFBFC]"
             >
-              <span>ملف المبادرة والمؤسس</span>
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>{pick('ملف المبادرة والمؤسس', 'About & Founder')}</span>
+              <NavArrow className="h-3.5 w-3.5" />
             </Link>
             <a
               href="mailto:hello@seftlab.com"
               className="inline-flex min-h-[42px] items-center rounded-full bg-[#2F6BFF] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1E56E8]"
             >
-              التواصل القانوني: hello@seftlab.com
+              {pick('التواصل القانوني: hello@seftlab.com', 'Legal Contact: hello@seftlab.com')}
             </a>
           </div>
         </div>

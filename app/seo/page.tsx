@@ -22,9 +22,9 @@ const getValidBaseUrl = () => {
 const baseUrl = getValidBaseUrl();
 
 export const metadata: Metadata = {
-  title: 'مركز تصدر محركات البحث والأرشفة الذكية (SEO)',
+  title: 'مركز الأرشفة والبحث',
   description:
-    'الخريطة الدلالية وبنية الأرشفة الذكية (SEO) لمنصة SEFT Lab ومؤسسها ورئيسها التنفيذي حسن عبدالرحمن العرجان لتصدر نتائج البحث في Google و Bing.',
+    'استعرض بنية الأرشفة الدلالية وخريطة الموقع والبيانات المنظمة في مبادرة SEFT Lab التطوعية لتسهيل وصول الطلبة إلى التدريب العملي المجاني. تصفح الدليل.',
   keywords: [
     'SEFT Lab',
     'منصة SEFT Lab',
@@ -85,7 +85,7 @@ export default function SeoHubPage() {
           { '@type': 'ListItem', position: 3, name: 'سياسة الخصوصية وحماية البيانات', url: `${baseUrl}/privacy` },
           { '@type': 'ListItem', position: 4, name: 'الشروط والأحكام القانونية', url: `${baseUrl}/terms` },
           { '@type': 'ListItem', position: 5, name: 'إخلاء المسؤولية وميثاق النزاهة', url: `${baseUrl}/disclaimer` },
-          { '@type': 'ListItem', position: 6, name: 'بوابة الشركات واستقطاب الخريجين', url: `${baseUrl}/for-companies` },
+          { '@type': 'ListItem', position: 6, name: 'بوابة أصحاب العمل لاستعراض المخرجات العملية', url: `${baseUrl}/for-companies` },
         ],
       },
     ],
@@ -95,7 +95,7 @@ export default function SeoHubPage() {
     <LegalShell
       activePath="/seo"
       title="مركز الأرشفة الذكية وتصدر محركات البحث (SEO)"
-      subtitle="بنية فهرسة دلالية وتقنية متكاملة مصممة لرفع ظهور منصة SEFT Lab ومختبراتها التطبيقية واسم مؤسسها ورئيسها التنفيذي إلى صدارة نتائج محركات البحث العالمية."
+      subtitle="بنية فهرسة دلالية وتقنية مصممة لتسهيل وصول طلبة الجامعات والخريجين ولجان التحكيم إلى مختبرات مبادرة SEFT Lab التطوعية ومؤسسها."
       documentCode="SEFT-SEO-CORE-2026/01"
       effectiveDate="2026/01/01"
     >
@@ -106,10 +106,10 @@ export default function SeoHubPage() {
 
       <SeoHubClient baseUrl={baseUrl} />
 
-      <LegalArticle number="منهجية التصدر" title="مرتكزات تصدر منصة SEFT Lab في Google و Bing">
+      <LegalArticle number="منهجية التصدر" title="مرتكزات تصدر مبادرة SEFT Lab في محركات البحث">
         <ol className="list-decimal space-y-2 pr-5">
           <li>
-            <strong>الهوية الموثقة (E-E-A-T):</strong> ربط جميع صفحات المنصة والمختبرات بالملف التعريفي الرسمي للمنصة وبمؤسسها ورئيسها التنفيذي <strong>{FOUNDER_NAME}</strong> مع وثائق قانونية كاملة تعزز موثوقية النطاق في خوارزميات Google.
+            <strong>الهوية الموثقة (E-E-A-T):</strong> ربط جميع صفحات المبادرة والمختبرات بالملف التعريفي الرسمي لمبادرة SEFT Lab التطوعية وبمؤسسها <strong>{FOUNDER_NAME}</strong> مع وثائق شفافية وحوكمة واضحة.
           </li>
           <li>
             <strong>الأرشفة الهيكلية (XML + JSON-LD + Semantic Silo):</strong> توفير خريطة موقع XML محدثة تلقائياً عبر <code>/sitemap.xml</code>، وملف <code>/robots.txt</code> مضبوط، وبيانات منظمة بصيغة <code>Schema.org</code> لكل مختبر وملف طالب وصفحة قانونية.

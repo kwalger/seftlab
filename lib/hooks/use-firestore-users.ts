@@ -190,8 +190,7 @@ function mapDocToLiveUser(
 }
 
 function mergeAndSortUsers(
-  primaryUsers: LiveFirestoreUser[],
-  secondaryStudents: LiveFirestoreUser[]
+  ...lists: LiveFirestoreUser[][]
 ): LiveFirestoreUser[] {
   const seenIds = new Set<string>();
   const seenEmails = new Set<string>();
@@ -214,11 +213,10 @@ function mergeAndSortUsers(
     merged.push(item);
   };
 
-  for (const user of primaryUsers) {
-    pushUnique(user);
-  }
-  for (const student of secondaryStudents) {
-    pushUnique(student);
+  for (const list of lists) {
+    for (const user of list) {
+      pushUnique(user);
+    }
   }
 
   return merged.sort((a, b) => {
@@ -255,54 +253,99 @@ export function useFirestoreUsers() {
     let isMounted = true;
     let currentUsersList: LiveFirestoreUser[] = [];
     let currentStudentsList: LiveFirestoreUser[] = [];
-    let fallbackAttempted = false;
+    let currentServerUsersList: LiveFirestoreUser[] = [];
+    let serverState: 'pending' | 'succeeded' | 'failed' = 'pending';
+    let clientUsersLoaded = false;
+    let latestClientError: Error | null = null;
 
     const applyMergedUsers = () => {
       if (!isMounted) return;
-      const merged = mergeAndSortUsers(currentUsersList, currentStudentsList);
+      const merged = mergeAndSortUsers(
+        currentUsersList,
+        currentStudentsList,
+        currentServerUsersList
+      );
       setUsers(merged);
       setHasLoadedOnce(true);
       setCompletedTick(refreshTick);
       setError(null);
     };
 
-    const tryServerFallback = (originalErr: Error) => {
-      if (fallbackAttempted) {
-        if (!isMounted) return;
-        setError(originalErr);
+    const handleClientError = (err: unknown) => {
+      if (!isMounted) return;
+      latestClientError =
+        err instanceof Error ? err : new Error('Firestore request failed');
+      if (serverState === 'failed' && !clientUsersLoaded) {
+        setError(latestClientError);
         setHasLoadedOnce(true);
         setCompletedTick(refreshTick);
-        return;
       }
-      fallbackAttempted = true;
+    };
 
-      fetch('/api/admin/users', { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!isMounted) return;
-          if (data?.ok && Array.isArray(data.users)) {
-            setUsers(data.users as LiveFirestoreUser[]);
-            setServerUsersCount(
-              typeof data.totalCount === 'number'
-                ? data.totalCount
-                : data.users.length
-            );
-            setError(null);
-            setHasLoadedOnce(true);
-            setCompletedTick(refreshTick);
-          } else {
-            setError(originalErr);
-            setHasLoadedOnce(true);
-            setCompletedTick(refreshTick);
+    const fetchServerUsers = async () => {
+      try {
+        const headers: Record<string, string> = {};
+        if (auth.currentUser) {
+          try {
+            const idToken = await auth.currentUser.getIdToken();
+            if (idToken) {
+              headers.Authorization = `Bearer ${idToken}`;
+            }
+          } catch {
+            // Fall back to signed HttpOnly session cookie
           }
-        })
-        .catch(() => {
-          if (!isMounted) return;
-          setError(originalErr);
+        }
+
+        const res = await fetch('/api/admin/users', {
+          cache: 'no-store',
+          headers,
+        });
+        const data = res.ok
+          ? ((await res.json()) as {
+              ok?: boolean;
+              users?: LiveFirestoreUser[];
+              totalCount?: number;
+              authUsersCount?: number;
+              firestoreCount?: number;
+            })
+          : null;
+
+        if (!isMounted) return;
+
+        if (data?.ok && Array.isArray(data.users)) {
+          serverState = 'succeeded';
+          currentServerUsersList = data.users;
+          const resolvedServerCount = Math.max(
+            typeof data.totalCount === 'number' ? data.totalCount : 0,
+            typeof data.authUsersCount === 'number' ? data.authUsersCount : 0,
+            typeof data.firestoreCount === 'number' ? data.firestoreCount : 0,
+            data.users.length
+          );
+          setServerUsersCount((prev) =>
+            Math.max(prev ?? 0, resolvedServerCount)
+          );
+          applyMergedUsers();
+          return;
+        }
+
+        serverState = 'failed';
+        if (!clientUsersLoaded && latestClientError) {
+          setError(latestClientError);
           setHasLoadedOnce(true);
           setCompletedTick(refreshTick);
-        });
+        }
+      } catch {
+        if (!isMounted) return;
+        serverState = 'failed';
+        if (!clientUsersLoaded && latestClientError) {
+          setError(latestClientError);
+          setHasLoadedOnce(true);
+          setCompletedTick(refreshTick);
+        }
+      }
     };
+
+    void fetchServerUsers();
 
     const usersCol = collection(db, 'users');
     const studentsCol = collection(db, 'students');
@@ -310,16 +353,19 @@ export function useFirestoreUsers() {
     getCountFromServer(usersCol)
       .then((countSnap) => {
         if (isMounted) {
-          setServerUsersCount(countSnap.data().count);
+          setServerUsersCount((prev) =>
+            Math.max(prev ?? 0, countSnap.data().count)
+          );
         }
       })
       .catch(() => {
-        // Fallback to snapshot length if aggregate count is unavailable
+        // Fallback to snapshot / server count if aggregate count is unavailable
       });
 
     getDocs(usersCol)
       .then((snapshot) => {
         if (!isMounted) return;
+        clientUsersLoaded = true;
         currentUsersList = snapshot.docs.map((docSnap) =>
           mapDocToLiveUser(docSnap, 'users')
         );
@@ -329,9 +375,7 @@ export function useFirestoreUsers() {
       .catch((err) => {
         if (!isMounted) return;
         console.warn('Firestore initial getDocs(users) warning:', err);
-        tryServerFallback(
-          err instanceof Error ? err : new Error('Firestore getDocs failed')
-        );
+        handleClientError(err);
       });
 
     getDocs(studentsCol)
@@ -352,6 +396,7 @@ export function useFirestoreUsers() {
       usersCol,
       (snapshot) => {
         if (!isMounted) return;
+        clientUsersLoaded = true;
         currentUsersList = snapshot.docs.map((docSnap) =>
           mapDocToLiveUser(docSnap, 'users')
         );
@@ -361,7 +406,7 @@ export function useFirestoreUsers() {
       (err) => {
         if (!isMounted) return;
         console.warn('Firestore onSnapshot warning:', err);
-        tryServerFallback(err);
+        handleClientError(err);
       }
     );
 

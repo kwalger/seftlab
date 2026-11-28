@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { useCompanyDashboardStore } from '@/store/use-company-dashboard-store';
+import { useI18n } from '@/lib/i18n';
 import {
   DashboardAppShell,
   SidebarNavItem,
@@ -21,6 +22,7 @@ import {
 
 export function CompanyShell({ children }: { children: React.ReactNode }) {
   const { companyMessages } = useAppStore();
+  const { pick } = useI18n();
   const {
     companyProfile,
     shortlistCandidates,
@@ -37,49 +39,49 @@ export function CompanyShell({ children }: { children: React.ReactNode }) {
 
   const navItems: SidebarNavItem[] = [
     {
-      label: 'الرئيسية',
+      label: pick('الرئيسية', 'Overview'),
       href: '/company',
       icon: LayoutDashboard,
     },
     {
-      label: 'البحث عن المواهب',
+      label: pick('البحث عن المواهب', 'Talent Search'),
       href: '/company/talent',
       icon: Search,
     },
     {
-      label: 'القائمة المختصرة (Shortlist)',
+      label: pick('القائمة المختصرة (Shortlist)', 'Shortlist'),
       href: '/company/shortlist',
       icon: BookmarkCheck,
       badgeCount: shortlistCandidates.length,
     },
     {
-      label: 'الرسائل',
+      label: pick('الرسائل', 'Messages'),
       href: '/company/messages',
       icon: MessageSquare,
       badgeCount: repliedMessagesCount,
     },
     {
-      label: 'التقارير',
+      label: pick('التقارير', 'Reports'),
       href: '/company/reports',
       icon: BarChart3,
     },
     {
-      label: 'ملف الشركة',
+      label: pick('ملف الشركة', 'Company Profile'),
       href: '/company/profile',
       icon: Building2,
     },
     {
-      label: 'الفريق',
+      label: pick('الفريق', 'Team'),
       href: '/company/team',
       icon: Users,
     },
     {
-      label: 'الاشتراك والفواتير',
+      label: pick('الاشتراك والفواتير', 'Access & Billing'),
       href: '/company/billing',
       icon: CreditCard,
     },
     {
-      label: 'الإعدادات',
+      label: pick('الإعدادات', 'Settings'),
       href: '/company/settings',
       icon: Settings,
     },
@@ -91,13 +93,16 @@ export function CompanyShell({ children }: { children: React.ReactNode }) {
       identityName={companyProfile.companyName}
       identitySubtitle={`${companyProfile.industry} · ${companyProfile.city}`}
       publicProfileHref="/for-companies"
-      publicProfileLabel="عرض صفحتي العامة"
+      publicProfileLabel={pick('عرض صفحتي العامة', 'View Public Portal')}
       navItems={navItems}
       notifications={notifications}
       onMarkAllNotificationsRead={markAllNotificationsRead}
       onMarkNotificationRead={markNotificationRead}
-      bannerText="تحديث بوابة التوظيف: انضم 12 خريجاً جديداً لمستوى الخبير في مختبري المحاسبة المالية وبرمجة Python هذا الأسبوع."
-      bannerActionLabel="استعراض جدول المواهب"
+      bannerText={pick(
+        'تحديث بوابة التوظيف: انضم 12 خريجاً جديداً لمستوى الخبير في مختبري المحاسبة المالية وبرمجة Python هذا الأسبوع.',
+        'Employers Portal: Browse verified practical portfolios in Financial Accounting and Python free of charge.'
+      )}
+      bannerActionLabel={pick('استعراض جدول المواهب', 'Browse Talent')}
       bannerActionHref="/company/talent"
       bannerDismissed={bannerDismissed}
       onDismissBanner={dismissBanner}

@@ -7,6 +7,7 @@ import {
   Search,
   LayoutDashboard,
   FlaskConical,
+  GraduationCap,
   Award,
   UserCircle,
   MessageSquare,
@@ -101,9 +102,9 @@ export function DashboardCommandPalette({
                   className="px-2 py-1.5 font-semibold text-[#526077] dark:text-[#94A3B8]"
                 >
                   {[
-                    { label: 'مختبر المحاسبة المالية التطبيقي', href: '/student/labs/accounting', icon: FlaskConical },
+                    { label: 'مختبر المحاسبة التفاعلي لمادة محاسبة (1)', href: '/lab/accounting', icon: FlaskConical },
+                    { label: 'دورة المحاسبة المالية — شرح الكتاب والوحدات', href: '/student/labs/accounting', icon: GraduationCap },
                     { label: 'الرئيسية — ملخص الأداء الشهري', href: '/student', icon: LayoutDashboard },
-                    { label: 'الواجبات العملية والانضمام لشعبة', href: '/student/assignments', icon: ClipboardCheck },
                     { label: 'تقدمي في المختبرات وسجل XP', href: '/student/progress', icon: FlaskConical },
                     { label: 'الإنجازات والشهادات الموثقة', href: '/student/achievements', icon: Award },
                     { label: 'محرر البروفايل المهني وإعدادات الخصوصية', href: '/student/profile', icon: UserCircle },

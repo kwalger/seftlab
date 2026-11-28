@@ -1,12 +1,10 @@
 import type { NextConfig } from 'next';
-import withSerwistInit from '@serwist/next';
 
-const withSerwist = withSerwistInit({
-  swSrc: 'app/sw.ts',
-  swDest: 'public/sw.js',
-  disable: process.env.NODE_ENV === 'development',
-  reloadOnOnline: true,
-});
+const firebaseProjectId = (
+  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+  process.env.FIREBASE_PROJECT_ID ||
+  ''
+).trim();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -29,6 +27,10 @@ const nextConfig: NextConfig = {
             value: 'SAMEORIGIN',
           },
           {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin-allow-popups',
+          },
+          {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
           },
@@ -45,6 +47,56 @@ const nextConfig: NextConfig = {
             value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
           },
         ],
+      },
+      {
+        source: '/sw.js',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/javascript; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+          {
+            key: 'Service-Worker-Allowed',
+            value: '/',
+          },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/api/auth/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-store, max-age=0',
+          },
+        ],
+      },
+    ];
+  },
+  async rewrites() {
+    if (!firebaseProjectId) {
+      return [];
+    }
+    return [
+      {
+        source: '/__/auth/:path*',
+        destination: `https://${firebaseProjectId}.firebaseapp.com/__/auth/:path*`,
+      },
+      {
+        source: '/__/firebase/:path*',
+        destination: `https://${firebaseProjectId}.firebaseapp.com/__/firebase/:path*`,
       },
     ];
   },
@@ -98,4 +150,4 @@ const nextConfig: NextConfig = {
   transpilePackages: ['motion'],
 };
 
-export default withSerwist(nextConfig);
+export default nextConfig;

@@ -3,8 +3,9 @@ import React from 'react';
 import { StudentShell } from '@/components/dashboard/student-shell';
 
 export const metadata: Metadata = {
-  title: 'لوحة تحكم الطالب',
-  description: 'إدارة تقدمك في المختبرات العملية، البروفايل المهني، ورسائل الشركات.',
+  title: { default: 'لوحة الطالب', template: 'SEFT Lab - %s' },
+  description:
+    'تابع تقدمك العملي في المختبرات الأربعة، وأنجز واجبات الشعبة الدراسية، وحدّث بروفايل أعمالك الموثق مجاناً في مبادرة SEFT Lab التطوعية.',
   robots: {
     index: false,
     follow: false,

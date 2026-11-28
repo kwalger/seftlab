@@ -19,13 +19,15 @@ interface PageProps {
 }
 
 const resolveStudentServer = cache(
-  async (usernameParam: string): Promise<StudentTalent | null> => {
+  async (
+    usernameParam: string
+  ): Promise<{ student: StudentTalent | null; isSimulated: boolean }> => {
     const { raw, normalized } = normalizeStudentIdentifier(usernameParam);
-    if (!raw) return null;
+    if (!raw) return { student: null, isSimulated: false };
 
     const firestoreMatch = await findStudentProfileServer(raw);
     if (firestoreMatch) {
-      return firestoreMatch;
+      return { student: firestoreMatch, isSimulated: false };
     }
 
     const staticMatch =
@@ -33,20 +35,20 @@ const resolveStudentServer = cache(
         (s) => s.username.toLowerCase() === normalized || s.id === raw
       ) || null;
 
-    return staticMatch;
+    return { student: staticMatch, isSimulated: Boolean(staticMatch) };
   }
 );
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { username } = await params;
   const { raw } = normalizeStudentIdentifier(username);
-  const student = await resolveStudentServer(username);
+  const { student } = await resolveStudentServer(username);
 
   if (!student) {
     return {
-      title: `ملف الطالب (${raw || 'غير معروف'}) — SEFT Lab`,
+      title: 'بروفايل الطالب',
       description:
-        'استعرض الملف المهني الموثق لطلبة وخريجي منصة SEFT Lab التطبيقية.',
+        'استعرض بروفايل الأعمال العملي لطلبة وخريجي مبادرة SEFT Lab التطوعية وما يوثقه من مخرجات حقيقية في المحاسبة والتسويق والإدارة وبايثون. تصفح البروفايل.',
       alternates: {
         canonical: `/students/${encodeURIComponent(raw)}`,
       },
@@ -54,14 +56,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${student.fullName} — البروفايل المهني الموثق`,
-    description: `${student.bio} — خريج ${student.university} تخصص ${student.major} بإجمالي ${student.totalXp} نقطة خبرة عملية في مختبرات SEFT Lab.`,
+    title: student.fullName,
+    description: `بروفايل الأعمال العملي لـ ${student.fullName} (${student.major} - ${student.university}) في SEFT Lab: مخرجات عملية ومهارات موثقة في المختبرات الأربعة.`,
     alternates: {
       canonical: `/students/${student.username}`,
     },
     openGraph: {
-      title: `${student.fullName} — البروفايل المهني في منصة SEFT Lab`,
-      description: student.bio,
+      title: `SEFT Lab - ${student.fullName}`,
+      description: `بروفايل الأعمال العملي لـ ${student.fullName} (${student.major} - ${student.university}) في SEFT Lab: مخرجات عملية ومهارات موثقة في المختبرات الأربعة.`,
       type: 'profile',
     },
   };
@@ -70,7 +72,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function StudentPublicProfilePage({ params }: PageProps) {
   const { username } = await params;
   const { raw } = normalizeStudentIdentifier(username);
-  const student = await resolveStudentServer(username);
+  const { student, isSimulated } = await resolveStudentServer(username);
 
   const personJsonLd = student ? getPersonJsonLd(student) : null;
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
@@ -95,6 +97,7 @@ export default async function StudentPublicProfilePage({ params }: PageProps) {
       <StudentProfileClient
         initialUsername={raw}
         initialStudent={student}
+        isSimulatedProfile={isSimulated}
       />
     </>
   );

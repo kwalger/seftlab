@@ -19,6 +19,7 @@ import {
 import { useAdminStore } from '@/store/use-admin-store';
 import { useAppStore } from '@/store/use-app-store';
 import { useFirestoreUsers } from '@/lib/hooks/use-firestore-users';
+import { useI18n } from '@/lib/i18n';
 import {
   DashboardAppShell,
   SidebarNavItem,
@@ -26,6 +27,7 @@ import {
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const { user } = useAppStore();
+  const { pick } = useI18n();
   const { pendingUsersCount } = useFirestoreUsers();
   const {
     approvalRequests,
@@ -44,77 +46,80 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const navItems: SidebarNavItem[] = [
     {
-      label: 'نظرة عامة',
+      label: pick('نظرة عامة', 'Overview'),
       href: '/admin',
       icon: LayoutDashboard,
     },
     {
-      label: 'المستخدمون',
+      label: pick('المستخدمون', 'Users'),
       href: '/admin/users',
       icon: Users,
     },
     {
-      label: 'طلبات الموافقة',
+      label: pick('طلبات الموافقة', 'Approvals'),
       href: '/admin/approvals',
       icon: ShieldCheck,
       badgeCount: pendingApprovals,
     },
     {
-      label: 'الجامعات والشعب',
+      label: pick('الجامعات والشعب', 'Universities & Classes'),
       href: '/admin/universities',
       icon: GraduationCap,
     },
     {
-      label: 'مكتبة المختبرات والسيناريوهات',
+      label: pick('مكتبة المختبرات والسيناريوهات', 'Labs & Scenarios'),
       href: '/admin/labs',
       icon: FlaskConical,
     },
     {
-      label: 'الواجبات والمحتوى',
+      label: pick('الواجبات والمحتوى', 'Assignments & Content'),
       href: '/admin/assignments',
       icon: ClipboardCheck,
     },
     {
-      label: 'الشركات',
+      label: pick('الشركات', 'Employers'),
       href: '/admin/companies',
       icon: Building2,
     },
     {
-      label: 'التقارير والتحليلات',
+      label: pick('التقارير والتحليلات', 'Reports & Analytics'),
       href: '/admin/reports',
       icon: BarChart3,
     },
     {
-      label: 'الإعلانات',
+      label: pick('الإعلانات', 'Announcements'),
       href: '/admin/announcements',
       icon: Megaphone,
     },
     {
-      label: 'الإشعارات',
+      label: pick('الإشعارات', 'Notifications'),
       href: '/admin/notifications',
       icon: Bell,
     },
     {
-      label: 'سجل التدقيق (Audit Log)',
+      label: pick('سجل التدقيق (Audit Log)', 'Audit Log'),
       href: '/admin/audit-log',
       icon: FileClock,
     },
     {
-      label: 'الاشتراكات والفواتير',
+      label: pick('الاشتراكات والفواتير', 'Governance & Plans'),
       href: '/admin/billing',
       icon: CreditCard,
     },
     {
-      label: 'الإعدادات',
+      label: pick('الإعدادات', 'Settings'),
       href: '/admin/settings',
       icon: Settings,
     },
   ];
 
-  const identityName = user?.name || 'مدير النظام العام';
+  const identityName = user?.name || pick('مدير النظام العام', 'System Admin');
   const identitySubtitle = user?.email
-    ? `${user.email} · صلاحيات كاملة`
-    : 'إدارة منصة SEFT Lab · صلاحيات كاملة';
+    ? `${user.email} · ${pick('صلاحيات كاملة', 'Full Access')}`
+    : pick(
+        'إدارة منصة SEFT Lab · صلاحيات كاملة',
+        'SEFT Lab Administration · Full Access'
+      );
   const avatarUrl = user?.avatarUrl || user?.photoURL;
 
   return (
@@ -124,13 +129,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       identitySubtitle={identitySubtitle}
       avatarUrl={avatarUrl}
       publicProfileHref="/"
-      publicProfileLabel="عرض الموقع العام"
+      publicProfileLabel={pick('عرض الموقع العام', 'View Public Site')}
       navItems={navItems}
       notifications={notifications}
       onMarkAllNotificationsRead={markAllNotificationsRead}
       onMarkNotificationRead={markNotificationRead}
-      bannerText="تنبيه أمني وإداري: جميع عمليات الموافقة وتغيير الأدوار وحذف المستخدمين تُسجل تلقائياً في سجل التدقيق."
-      bannerActionLabel="مراجعة سجل التدقيق"
+      bannerText={pick(
+        'تنبيه أمني وإداري: جميع عمليات الموافقة وتغيير الأدوار وحذف المستخدمين تُسجل تلقائياً في سجل التدقيق.',
+        'Security Notice: All approvals, role updates, and user deletions are automatically recorded in the audit log.'
+      )}
+      bannerActionLabel={pick('مراجعة سجل التدقيق', 'Review Audit Log')}
       bannerActionHref="/admin/audit-log"
       bannerDismissed={announcementDismissed}
       onDismissBanner={dismissAnnouncement}

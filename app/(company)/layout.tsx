@@ -3,8 +3,9 @@ import React from 'react';
 import { CompanyShell } from '@/components/dashboard/company-shell';
 
 export const metadata: Metadata = {
-  title: 'لوحة تحكم الشركة',
-  description: 'إدارة استقطاب المواهب، القوائم المختصرة، الرسائل، والتقارير.',
+  title: { default: 'لوحة أصحاب العمل', template: 'SEFT Lab - %s' },
+  description:
+    'استعرض مجاناً مخرجات الطلبة العملية في المحاسبة والبرمجة والإدارة والتسويق، وتواصل مباشرة مع الكفاءات الجاهزة لفرص التدريب والتوظيف.',
   robots: {
     index: false,
     follow: false,

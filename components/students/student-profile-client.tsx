@@ -11,10 +11,13 @@ import {
   Send,
   ArrowRight,
   Bookmark,
+  Info,
+  Layers,
   UserSearch,
 } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
-import { ACHIEVEMENT_BADGES, LABS_METADATA } from '@/data/mock-data';
+import { ACHIEVEMENT_BADGES, LABS_METADATA, STUDENTS_DATA } from '@/data/mock-data';
+import { PORTFOLIO_OUTPUT_SHOWCASE } from '@/lib/voluntary-impact-data';
 import { findStudentProfileClient } from '@/lib/client-user-sync';
 import { normalizeStudentIdentifier } from '@/lib/student-profile';
 import {
@@ -41,11 +44,13 @@ import { StudentTalent } from '@/types';
 interface StudentProfileClientProps {
   initialUsername: string;
   initialStudent?: StudentTalent | null;
+  isSimulatedProfile?: boolean;
 }
 
 export function StudentProfileClient({
   initialUsername,
   initialStudent,
+  isSimulatedProfile = false,
 }: StudentProfileClientProps) {
   const {
     allStudents,
@@ -109,6 +114,14 @@ export function StudentProfileClient({
   const student = initialStudent ?? firestoreStudent ?? localMatch ?? null;
   const isLoading = !student && lookupResult?.key !== initialUsername;
 
+  const isDemoProfile =
+    Boolean(student) &&
+    !firestoreStudent &&
+    (isSimulatedProfile ||
+      STUDENTS_DATA.some(
+        (s) => s.id === student?.id || s.username === student?.username
+      ));
+
   const {
     register,
     handleSubmit,
@@ -117,9 +130,9 @@ export function StudentProfileClient({
   } = useForm<ContactStudentFormValues>({
     resolver: zodResolver(contactStudentSchema),
     defaultValues: {
-      companyName: 'شركة تقنية المستقبل',
-      senderRole: 'سارة الخطيب - مسؤولة استقطاب المواهب',
-      offeredRoleType: 'مرشح لوظيفة / تدريب عملي مدفوع',
+      companyName: 'مؤسسة / جهة عمل مهتمة',
+      senderRole: 'مسؤول التقييم والتوظيف',
+      offeredRoleType: 'فرصة عمل أو تدريب ميداني',
       subject: student ? `دعوة لمقابلة عمل — ${student.fullName}` : '',
       message: student
         ? `مرحباً ${student.fullName}، اطلعنا على نتائجك الموثقة في مختبرات SEFT Lab ونود دعوتك لمقابلة تعارف قصيرة.`
@@ -130,9 +143,9 @@ export function StudentProfileClient({
   useEffect(() => {
     if (!student) return;
     reset({
-      companyName: 'شركة تقنية المستقبل',
-      senderRole: 'سارة الخطيب - مسؤولة استقطاب المواهب',
-      offeredRoleType: 'مرشح لوظيفة / تدريب عملي مدفوع',
+      companyName: 'مؤسسة / جهة عمل مهتمة',
+      senderRole: 'مسؤول التقييم والتوظيف',
+      offeredRoleType: 'فرصة عمل أو تدريب ميداني',
       subject: `دعوة لمقابلة عمل — ${student.fullName}`,
       message: `مرحباً ${student.fullName}، اطلعنا على نتائجك الموثقة في مختبرات SEFT Lab ونود دعوتك لمقابلة تعارف قصيرة.`,
     });
@@ -237,9 +250,35 @@ export function StudentProfileClient({
           <span>العودة إلى جدول المتصدرين</span>
         </Link>
         <span className="font-tabular text-xs font-medium text-[#2F6BFF]">
-          VERIFIED TALENT DOSSIER · #{student.username.toUpperCase()}
+          {isDemoProfile
+            ? `PORTFOLIO SIMULATION PREVIEW · نموذج محاكاة توضيحي`
+            : `STUDENT PRACTICAL PORTFOLIO · #${student.username.toUpperCase()}`}
         </span>
       </div>
+
+      {isDemoProfile && (
+        <div
+          role="note"
+          aria-label="إشعار نموذج محاكاة توضيحي لبروفايل الأعمال"
+          className="mb-6 flex flex-col justify-between gap-3 rounded-[16px] border border-[#F59E0B]/35 bg-[#FFFBEB]/80 p-4 sm:flex-row sm:items-center dark:border-[#F59E0B]/30 dark:bg-[#1E1607]"
+        >
+          <div className="flex items-start gap-3">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309] dark:text-[#FBBF24]" />
+            <p className="text-xs leading-relaxed text-[#475569] sm:text-sm dark:text-[#E2E8F0]">
+              <strong className="text-[#0A1630] dark:text-white">
+                نموذج محاكاة توضيحي — ليس مستفيداً فعلياً:
+              </strong>{' '}
+              يُعرض هذا البروفايل لشرح كيفية توثيق مخرجات الطالب العملية (عمليات وقوائم مالية، أكواد ومشاريع، تحليلات وقرارات) أمام أصحاب العمل.
+            </p>
+          </div>
+          <Link
+            href="/impact#transparency"
+            className="inline-flex shrink-0 items-center rounded-full bg-[#0A1630] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2F6BFF]"
+          >
+            المؤشرات الحقيقية للمبادرة
+          </Link>
+        </div>
+      )}
 
       {/* Professional Profile Card */}
       <section aria-label="ملف الطالب التعريفي" className="mb-6 md:mb-10 rounded-[16px] border border-[#E3E8F0] bg-white p-5 sm:p-9 dark:border-[#1E325C] dark:bg-[#0A1630]">
@@ -414,9 +453,48 @@ export function StudentProfileClient({
 
           {/* Timeline of Practical Achievements & Education */}
           <section className="rounded-[20px] border border-[#E3E8F0] bg-white p-4 sm:p-7 dark:border-[#1E325C] dark:bg-[#0F1E3E]">
-            <h2 className="mb-5 sm:mb-6 border-b border-[#E3E8F0] pb-4 text-lg sm:text-xl font-medium text-[#0A1630] dark:border-[#1E325C] dark:text-[#FAFBFC]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E3E8F0] pb-4 dark:border-[#1E325C]">
+              <div>
+                <h2 className="text-lg font-medium text-[#0A1630] sm:text-xl dark:text-[#FAFBFC]">
+                  المخرجات العملية في المختبرات الأربعة (بروفايل الأعمال)
+                </h2>
+                <p className="mt-1 text-xs text-[#526077] dark:text-[#94A3B8]">
+                  الأعمال والسيناريوهات المنجزة التي تعرض كفاءة الطالب الفعلية أمام أصحاب العمل.
+                </p>
+              </div>
+              <Layers className="h-5 w-5 text-[#2F6BFF]" />
+            </div>
+
+            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {PORTFOLIO_OUTPUT_SHOWCASE.map((output) => {
+                const labXp = student.labXp[output.id] || 0;
+                return (
+                  <div
+                    key={output.id}
+                    className="rounded-[14px] border border-[#E3E8F0] bg-[#FAFBFC] p-4 dark:border-[#1E325C] dark:bg-[#0A1630]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-[#2F6BFF]">
+                        {output.labTitle}
+                      </span>
+                      <span className="font-tabular text-xs font-semibold text-[#047857] dark:text-[#34D399]">
+                        {labXp} XP
+                      </span>
+                    </div>
+                    <h3 className="mt-2 text-sm font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
+                      {output.outputTitle}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#526077] dark:text-[#94A3B8]">
+                      {output.evidenceExample}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <h3 className="mb-5 border-t border-[#E3E8F0] pt-5 text-base font-medium text-[#0A1630] sm:text-lg dark:border-[#1E325C] dark:text-[#FAFBFC]">
               السجل الزمني للإنجازات العملية والتعليم
-            </h2>
+            </h3>
 
             <div className="relative mr-3 border-r border-[#E3E8F0] pr-6 space-y-6 dark:border-[#1E325C]">
               {/* Education node */}

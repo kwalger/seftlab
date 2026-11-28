@@ -1,19 +1,30 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { LogIn, User, Lock } from 'lucide-react';
+import { LogIn, User, Lock, ExternalLink } from 'lucide-react';
 import {
   User as FirebaseUser,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
 } from 'firebase/auth';
-import { auth, googleProvider } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { isSuperAdminEmail } from '@/lib/auth-constants';
+import { usePWAInstall } from '@/hooks/use-pwa-install';
+import {
+  clearExplicitLogoutMark,
+  consumePendingAuthRedirect,
+  formatFirebaseGoogleAuthError,
+  getSafePostLoginPath,
+  getSharedRedirectResult,
+  isRecentExplicitLogout,
+  peekPendingAuthRedirect,
+  setClientRoleCookies,
+  startGoogleAuth,
+  syncServerSessionWithFirebaseUser,
+} from '@/lib/auth-client';
 import { ensureFirestoreUserDocument } from '@/lib/client-user-sync';
 import { extractSlugFromEmail } from '@/lib/student-profile';
 import { useAppStore } from '@/store/use-app-store';
@@ -23,6 +34,7 @@ import { triggerHaptic } from '@/lib/haptics';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TadreebakLogo } from '@/components/shared/tadreebak-logo';
+import { useI18n } from '@/lib/i18n';
 import { UserRole, UserSession } from '@/types';
 
 function GoogleIcon({ className }: { className?: string }) {
@@ -48,8 +60,18 @@ function GoogleIcon({ className }: { className?: string }) {
   );
 }
 
+function readFromSearchParam(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return new URLSearchParams(window.location.search).get('from');
+  } catch {
+    return null;
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
+  const { isEn, pick } = useI18n();
   const { loginUser } = useAppStore();
   const { recordAuditAction } = useAdminStore();
   const { keyboardHeight } = useKeyboardOffset(true);
@@ -59,151 +81,143 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { isStandalone } = usePWAInstall();
+  const [showRedirectFallback, setShowRedirectFallback] = useState(false);
   const redirectCheckedRef = useRef(false);
+  const sessionCompletedRef = useRef(false);
 
-  // إكمال الجلسة والتوجيه بناءً على الرتبة
-  const completeSession = async (
-    uid: string,
-    email: string | null,
-    name: string,
-    role: UserRole,
-    photoURL?: string | null,
-    idToken?: string,
-    usernameOverride?: string,
-    organizationOrUniversityOverride?: string
-  ) => {
-    const isSuper = isSuperAdminEmail(email);
-    const effectiveRole: UserRole = isSuper ? 'admin' : role;
-    const resolvedOrg =
-      organizationOrUniversityOverride ||
-      (isSuper ? 'إدارة منصة SEFT Lab' : 'جامعة الزرقاء');
+  const finalizeSessionAndRedirect = useCallback(
+    (
+      uid: string,
+      email: string | null,
+      name: string,
+      role: UserRole,
+      photoURL?: string | null,
+      usernameOverride?: string,
+      organizationOrUniversityOverride?: string,
+      returnToOverride?: string | null
+    ) => {
+      if (sessionCompletedRef.current) return;
+      sessionCompletedRef.current = true;
 
-    // تعيين الكوكيز للـ Middleware
-    document.cookie = `seftlab_role=${effectiveRole}; path=/; max-age=604800; SameSite=Lax`;
-    document.cookie = `tadreebak_role=${effectiveRole}; path=/; max-age=604800; SameSite=Lax`;
-    if (email) {
-      document.cookie = `seftlab_email=${encodeURIComponent(email.toLowerCase().trim())}; path=/; max-age=604800; SameSite=Lax`;
-    }
+      const isSuper = isSuperAdminEmail(email);
+      const effectiveRole: UserRole = isSuper ? 'admin' : role;
+      const resolvedOrg =
+        organizationOrUniversityOverride ||
+        (isSuper
+          ? pick('إدارة منصة SEFT Lab', 'SEFT Lab Administration')
+          : pick('جامعة الزرقاء', 'Zarqa University'));
 
-    // إرسال طلب لمسار المزامنة في الـ Edge لإنشاء كوكي الجلسة الموقّع باستخدام Firebase ID Token
-    if (idToken && typeof fetch !== 'undefined') {
-      await fetch('/api/auth/sync-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          idToken,
-          name,
-          role: effectiveRole,
-          photoURL: photoURL || undefined,
-          organizationOrUniversity: resolvedOrg,
-        }),
-      }).catch(() => {});
-    }
+      setClientRoleCookies(effectiveRole, email);
 
-    const session: UserSession = {
-      id: uid,
-      name: name,
-      username: usernameOverride || extractSlugFromEmail(email, uid),
-      email: email || '',
-      role: effectiveRole,
-      organizationOrUniversity: resolvedOrg,
-      approvalStatus: 'approved',
-      avatarUrl: photoURL || undefined,
-      photoURL: photoURL || undefined,
-    };
-    loginUser(session);
+      const session: UserSession = {
+        id: uid,
+        name,
+        username: usernameOverride || extractSlugFromEmail(email, uid),
+        email: email || '',
+        role: effectiveRole,
+        organizationOrUniversity: resolvedOrg,
+        approvalStatus: 'approved',
+        avatarUrl: photoURL || undefined,
+        photoURL: photoURL || undefined,
+      };
+      loginUser(session);
 
-    recordAuditAction(
-      'تسجيل دخول',
-      `تسجيل دخول ناجح (${effectiveRole}): ${name}`,
-      name,
-      effectiveRole
-    );
+      recordAuditAction(
+        'تسجيل دخول',
+        `تسجيل دخول ناجح (${effectiveRole}): ${name}`,
+        name,
+        effectiveRole
+      );
 
-    triggerHaptic('success');
-    toast.success(`مرحباً بك، ${name}`);
+      triggerHaptic('success');
+      toast.success(pick(`مرحباً بك، ${name}`, `Welcome back, ${name}`));
 
-    // التوجيه المباشر والفوري إلى اللوحة المطلوبة
-    if (effectiveRole === 'admin') {
-      router.push('/admin');
-    } else if (effectiveRole === 'teacher') {
-      router.push('/teacher');
-    } else if (effectiveRole === 'company') {
-      router.push('/company');
-    } else {
-      router.push('/student');
-    }
-  };
+      const fromParam = returnToOverride ?? readFromSearchParam();
+      router.replace(getSafePostLoginPath(effectiveRole, fromParam));
+    },
+    [loginUser, pick, recordAuditAction, router]
+  );
 
-  const completeFirebaseUserSession = async (user: FirebaseUser) => {
-    const idToken = await user.getIdToken();
-    const resolved = await ensureFirestoreUserDocument({
-      uid: user.uid,
-      email: user.email,
-      displayName: user.displayName,
-      photoURL: user.photoURL,
-      createdAt: user.metadata?.creationTime || undefined,
-    });
+  const completeFirebaseUserSession = useCallback(
+    async (user: FirebaseUser, returnToOverride?: string | null) => {
+      const resolved = await ensureFirestoreUserDocument({
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName,
+        photoURL: user.photoURL,
+        createdAt: user.metadata?.creationTime || undefined,
+      });
 
-    await completeSession(
-      user.uid,
-      resolved.email || user.email,
-      resolved.displayName,
-      resolved.role,
-      resolved.photoURL || user.photoURL,
-      idToken,
-      resolved.slug,
-      resolved.organizationOrUniversity
-    );
-  };
+      const isSuper = isSuperAdminEmail(resolved.email || user.email);
+      const initialRole: UserRole = isSuper ? 'admin' : resolved.role;
+
+      const syncRes = await syncServerSessionWithFirebaseUser(user, {
+        name: resolved.displayName,
+        role: initialRole,
+        photoURL: resolved.photoURL || user.photoURL || undefined,
+        organizationOrUniversity: resolved.organizationOrUniversity,
+      });
+
+      if (!syncRes.ok) {
+        const msg =
+          syncRes.error ||
+          pick(
+            'تعذر تثبيت جلسة المصادقة مع الخادم. يرجى المحاولة مرة أخرى.',
+            'Unable to verify your authentication session with the server. Please try again.'
+          );
+        setErrorMessage(msg);
+        toast.error(msg);
+        triggerHaptic('error');
+        return;
+      }
+
+      const authoritativeRole: UserRole = isSuper
+        ? 'admin'
+        : syncRes.role || initialRole;
+
+      finalizeSessionAndRedirect(
+        user.uid,
+        resolved.email || user.email,
+        resolved.displayName,
+        authoritativeRole,
+        resolved.photoURL || user.photoURL,
+        syncRes.username || resolved.slug,
+        resolved.organizationOrUniversity,
+        returnToOverride
+      );
+    },
+    [finalizeSessionAndRedirect, pick]
+  );
 
   const completeFirebaseUserSessionRef = useRef(completeFirebaseUserSession);
   useEffect(() => {
     completeFirebaseUserSessionRef.current = completeFirebaseUserSession;
   });
 
-  const showGoogleAuthError = (err: unknown) => {
+  const showGoogleAuthError = useCallback((err: unknown) => {
     triggerHaptic('error');
-    const authError = err as { code?: string; message?: string };
-    const code = authError?.code || '';
+    const msg = formatFirebaseGoogleAuthError(err);
+    setErrorMessage(msg);
+    toast.error(msg);
+    setShowRedirectFallback(true);
+  }, []);
 
-    if (code === 'auth/popup-closed-by-user') {
-      const msg = 'تم إغلاق نافذة تسجيل الدخول بواسطة Google قبل إتمامها.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    } else if (code === 'auth/cancelled-popup-request') {
-      const msg = 'تم إلغاء طلب تسجيل الدخول عبر Google.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    } else if (code === 'auth/popup-blocked') {
-      const msg = 'تم حظر النافذة المنبثقة من قبل المتصفح. يرجى السماح بالنوافذ المنبثقة لموقع SEFT Lab.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    } else if (code === 'auth/operation-not-allowed') {
-      const msg = 'خدمة الدخول بواسطة Google غير متاحة حالياً. يرجى استخدام البريد وكلمة المرور.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    } else if (code === 'auth/unauthorized-domain') {
-      const msg = 'تعذر تسجيل الدخول من هذا النطاق. يرجى التحقق من النطاق المصرح به في Firebase.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    } else {
-      const msg = 'تعذر إتمام الدخول بواسطة Google. يرجى المحاولة مجدداً.';
-      setErrorMessage(msg);
-      toast.error(msg);
-    }
-  };
-
+  // 1. Check OAuth redirect result on mount (critical for PWA standalone mode)
   useEffect(() => {
     if (redirectCheckedRef.current) return;
     redirectCheckedRef.current = true;
 
-    getRedirectResult(auth)
+    getSharedRedirectResult()
       .then(async (result) => {
         if (!result?.user) return;
+        const pending = consumePendingAuthRedirect();
         setGoogleLoading(true);
         try {
-          await completeFirebaseUserSessionRef.current(result.user);
+          await completeFirebaseUserSessionRef.current(
+            result.user,
+            pending?.returnTo
+          );
         } catch (err) {
           showGoogleAuthError(err);
         } finally {
@@ -213,7 +227,36 @@ export default function LoginPage() {
       .catch((err) => {
         showGoogleAuthError(err);
       });
-  }, []);
+  }, [showGoogleAuthError]);
+
+  // 2. Recover valid IndexedDB Firebase session when returning from OAuth redirect or middleware `?from=`
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser || sessionCompletedRef.current || isRecentExplicitLogout()) {
+        return;
+      }
+      const pending = peekPendingAuthRedirect();
+      const fromParam = readFromSearchParam();
+      if (!pending && !fromParam) {
+        return;
+      }
+
+      setGoogleLoading(true);
+      try {
+        const consumed = pending ? consumePendingAuthRedirect() : null;
+        await completeFirebaseUserSessionRef.current(
+          fbUser,
+          consumed?.returnTo || fromParam
+        );
+      } catch (err) {
+        showGoogleAuthError(err);
+      } finally {
+        setGoogleLoading(false);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [showGoogleAuthError]);
 
   const tryServerLogin = async (
     identifierVal: string,
@@ -222,18 +265,19 @@ export default function LoginPage() {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: identifierVal, password: passwordVal }),
       });
       const data = await res.json();
       if (data.ok && data.session) {
-        await completeSession(
+        finalizeSessionAndRedirect(
           data.session.id,
           data.session.email,
           data.session.name,
           data.session.role,
           data.session.avatarUrl,
-          undefined,
           data.session.username,
           data.session.organizationOrUniversity
         );
@@ -243,21 +287,26 @@ export default function LoginPage() {
     return false;
   };
 
-  // 1. تسجيل الدخول بالبريد وكلمة المرور
+  // تسجيل الدخول بالبريد وكلمة المرور
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    clearExplicitLogoutMark();
 
     const email = identifier.trim();
     if (!email || !password) {
-      toast.error('يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+      toast.error(
+        pick(
+          'يرجى إدخال البريد الإلكتروني وكلمة المرور.',
+          'Please enter your email address and password.'
+        )
+      );
       return;
     }
 
     setLoading(true);
 
     try {
-      // 0. التحقق من صلاحيات الأدمن والدكاترة وحسابات النظام مباشرة
       const cleanId = email.toLowerCase();
       const isDoctorAccount = /^dr\d*@seftlab\.com$/i.test(cleanId);
       if (
@@ -271,7 +320,6 @@ export default function LoginPage() {
         }
       }
 
-      // التحقق الفعلي من الحساب عبر Firebase
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       await completeFirebaseUserSession(userCredential.user);
     } catch (err: unknown) {
@@ -291,24 +339,38 @@ export default function LoginPage() {
         code === 'auth/invalid-credential' ||
         code === 'auth/user-not-found'
       ) {
-        const msg =
-          'البريد الإلكتروني غير مسجل أو كلمة المرور غير صحيحة. يمكنك إنشاء حساب جديد أو استخدام زر الدخول بواسطة Google.';
+        const msg = pick(
+          'البريد الإلكتروني غير مسجل أو كلمة المرور غير صحيحة. يمكنك إنشاء حساب جديد أو استخدام زر الدخول بواسطة Google.',
+          'Incorrect email or password. You can create a new account or sign in with Google.'
+        );
         setErrorMessage(msg);
         toast.error(msg);
       } else if (code === 'auth/invalid-email') {
-        const msg = 'صيغة البريد الإلكتروني غير صحيحة.';
+        const msg = pick(
+          'صيغة البريد الإلكتروني غير صحيحة.',
+          'Please enter a valid email address.'
+        );
         setErrorMessage(msg);
         toast.error(msg);
       } else if (code === 'auth/too-many-requests') {
-        const msg = 'تم حظر المحاولات مؤقتاً بسبب تكرار المحاولات الخاطئة. يرجى الانتظار والمحاولة لاحقاً.';
+        const msg = pick(
+          'تم حظر المحاولات مؤقتاً بسبب تكرار المحاولات الخاطئة. يرجى الانتظار والمحاولة لاحقاً.',
+          'Too many failed attempts. Please wait a moment and try again.'
+        );
         setErrorMessage(msg);
         toast.error(msg);
       } else if (code === 'auth/network-request-failed') {
-        const msg = 'تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.';
+        const msg = pick(
+          'تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.',
+          'Network error. Please check your internet connection.'
+        );
         setErrorMessage(msg);
         toast.error(msg);
       } else {
-        const msg = 'حدث خطأ أثناء تسجيل الدخول. يرجى التأكد من البيانات والمحاولة مجدداً.';
+        const msg = pick(
+          'حدث خطأ أثناء تسجيل الدخول. يرجى التأكد من البيانات والمحاولة مجدداً.',
+          'Sign-in failed. Please verify your details and try again.'
+        );
         setErrorMessage(msg);
         toast.error(msg);
       }
@@ -317,26 +379,22 @@ export default function LoginPage() {
     }
   };
 
-  // 2. تسجيل الدخول بواسطة Google
-  const handleGoogleSignIn = async () => {
+  // تسجيل الدخول بواسطة Google (ذكي ومتوافق مع المتصفح ووضع PWA المستقل)
+  const handleGoogleSignIn = async (forceRedirect = false) => {
     setErrorMessage(null);
     setGoogleLoading(true);
+    const fromParam = readFromSearchParam() || undefined;
 
     try {
-      // فتح نافذة Google الرسمية وتسجيل الدخول
-      const result = await signInWithPopup(auth, googleProvider);
-      await completeFirebaseUserSession(result.user);
-    } catch (err: unknown) {
-      const authError = err as { code?: string; message?: string };
-      if (authError?.code === 'auth/popup-blocked') {
-        try {
-          await signInWithRedirect(auth, googleProvider);
-          return;
-        } catch (redirectErr) {
-          showGoogleAuthError(redirectErr);
-          return;
-        }
+      const authResult = await startGoogleAuth({
+        mode: 'login',
+        returnTo: fromParam,
+        forceRedirect,
+      });
+      if (authResult.kind === 'popup') {
+        await completeFirebaseUserSession(authResult.user, fromParam);
       }
+    } catch (err: unknown) {
       showGoogleAuthError(err);
     } finally {
       setGoogleLoading(false);
@@ -352,7 +410,7 @@ export default function LoginPage() {
         <div className="mb-6 text-center">
           <Link
             href="/"
-            aria-label="SEFT Lab - الصفحة الرئيسية"
+            aria-label={pick('SEFT Lab - الصفحة الرئيسية', 'SEFT Lab - Homepage')}
             className="mb-4 inline-flex justify-center"
           >
             <TadreebakLogo variant="horizontal" themeMode="auto" className="h-11 w-auto" />
@@ -361,10 +419,13 @@ export default function LoginPage() {
             UNIFIED AUTHENTICATION
           </p>
           <h1 className="text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-[#FAFBFC]">
-            تسجيل الدخول
+            {pick('تسجيل الدخول', 'Sign In')}
           </h1>
           <p className="mt-1.5 text-sm text-[#526077] dark:text-[#94A3B8]">
-            أدخل بريدك أو سجّل بواسطة Google للانتقال تلقائياً إلى لوحتك المخصصة.
+            {pick(
+              'أدخل بريدك أو سجّل بواسطة Google للانتقال تلقائياً إلى لوحتك المخصصة.',
+              'Enter your email or continue with Google to jump directly into your workspace.'
+            )}
           </p>
         </div>
 
@@ -377,10 +438,10 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[#0A1630] dark:text-[#FAFBFC]">
-              البريد الإلكتروني
+              {pick('البريد الإلكتروني', 'Email Address')}
             </label>
             <div className="relative">
-              <User className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077]" />
+              <User className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077]" />
               <Input
                 type="text"
                 inputMode="email"
@@ -391,17 +452,17 @@ export default function LoginPage() {
                 dir="ltr"
                 required
                 placeholder="name@domain.com"
-                className="pr-10 text-right"
+                className={isEn ? 'pl-10 text-left' : 'pr-10 text-right'}
               />
             </div>
           </div>
 
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[#0A1630] dark:text-[#FAFBFC]">
-              كلمة المرور
+              {pick('كلمة المرور', 'Password')}
             </label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077]" />
+              <Lock className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 stroke-[1.5] text-[#526077]" />
               <Input
                 type="password"
                 autoComplete="current-password"
@@ -411,12 +472,11 @@ export default function LoginPage() {
                 dir="ltr"
                 required
                 placeholder="••••••••"
-                className="pr-10 text-right"
+                className={isEn ? 'pl-10 text-left' : 'pr-10 text-right'}
               />
             </div>
           </div>
 
-          {/* زر تسجيل الدخول الأساسي */}
           <Button
             type="submit"
             size="lg"
@@ -424,53 +484,79 @@ export default function LoginPage() {
             className="w-full gap-2 font-bold shadow-xs min-h-[48px] text-base"
           >
             <LogIn className="h-4 w-4 stroke-[1.5]" />
-            <span>{loading ? 'جارٍ تسجيل الدخول...' : 'دخول إلى اللوحة'}</span>
+            <span>
+              {loading
+                ? pick('جارٍ تسجيل الدخول...', 'Signing in...')
+                : pick('دخول إلى اللوحة', 'Sign In to Workspace')}
+            </span>
           </Button>
 
-          {/* فاصل أو */}
           <div className="relative my-4 flex items-center justify-center">
             <span className="w-full border-t border-[#E2E8F0] dark:border-[#1E325C]" />
             <span className="absolute bg-white px-3 text-xs font-semibold text-[#64748B] dark:bg-[#0A1630] dark:text-[#94A3B8]">
-              أو
+              {pick('أو', 'OR')}
             </span>
           </div>
 
-          {/* زر تسجيل الدخول بواسطة Google أسفل زر الدخول مباشرة */}
           <Button
             type="button"
             variant="outline"
             size="lg"
-            onClick={handleGoogleSignIn}
+            onClick={() => handleGoogleSignIn(false)}
             disabled={loading || googleLoading}
             className="w-full gap-3 border-2 border-[#CBD5E1] bg-white min-h-[48px] text-sm font-bold text-[#0A1630] shadow-sm hover:bg-[#F8FAFC] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-white dark:hover:bg-[#0F1E3E]"
           >
             <GoogleIcon />
-            <span>{googleLoading ? 'جارٍ الاتصال بـ Google...' : 'الدخول بواسطة Google'}</span>
+            <span>
+              {googleLoading
+                ? pick('جارٍ الاتصال بـ Google...', 'Connecting to Google...')
+                : pick('الدخول بواسطة Google', 'Continue with Google')}
+            </span>
           </Button>
+
+          {(isStandalone || showRedirectFallback) && (
+            <button
+              type="button"
+              onClick={() => handleGoogleSignIn(true)}
+              disabled={loading || googleLoading}
+              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[#E3E8F0] bg-[#F8FAFC] px-3 text-xs font-medium text-[#2F6BFF] transition-colors hover:border-[#2F6BFF] dark:border-[#1E325C] dark:bg-[#070D1F]"
+            >
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+              <span>
+                {pick(
+                  'الدخول عبر إعادة التوجيه المباشر (مناسب للتطبيق المثبّت)',
+                  'Sign in via Direct Redirect (Recommended for Installed App)'
+                )}
+              </span>
+            </button>
+          )}
         </form>
 
         <p className="mt-6 text-center text-xs text-[#526077] dark:text-[#94A3B8]">
-          ليس لديك حساب بعد؟{' '}
+          {pick('ليس لديك حساب بعد؟', "Don't have an account yet?")}{' '}
           <Link
             href="/register"
             className="font-bold text-[#2F6BFF] hover:underline"
           >
-            أنشئ حساباً جديداً
+            {pick('أنشئ حساباً جديداً', 'Create a free account')}
           </Link>
         </p>
 
         <p className="mt-4 border-t border-[#E3E8F0] pt-4 text-center text-[11px] leading-relaxed text-[#64748B] dark:border-[#1E325C] dark:text-[#94A3B8]">
-          بتسجيل الدخول إلى منصة SEFT Lab، فإنك تقر بالالتزام بـ{' '}
+          {pick(
+            'بتسجيل الدخول إلى منصة SEFT Lab، فإنك تقر بالالتزام بـ',
+            'By signing in to SEFT Lab, you agree to the'
+          )}{' '}
           <Link href="/terms" className="font-medium text-[#2F6BFF] hover:underline">
-            الشروط والأحكام
+            {pick('الشروط والأحكام', 'Terms & Conditions')}
           </Link>{' '}
-          و{' '}
+          {pick('و', '&')}{' '}
           <Link href="/privacy" className="font-medium text-[#2F6BFF] hover:underline">
-            سياسة الخصوصية
+            {pick('سياسة الخصوصية', 'Privacy Policy')}
           </Link>{' '}
-          و{' '}
+          {pick('و', '&')}{' '}
           <Link href="/disclaimer" className="font-medium text-[#2F6BFF] hover:underline">
-            إخلاء المسؤولية
+            {pick('إخلاء المسؤولية', 'Disclaimer')}
           </Link>
           .
         </p>

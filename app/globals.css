@@ -15,7 +15,12 @@
   --border-hairline: #E3E8F0;
 }
 
+:root {
+  color-scheme: light;
+}
+
 .dark {
+  color-scheme: dark;
   --bg-primary: #070D1F;
   --bg-secondary: #0A1630;
   --bg-dashboard: #070D1F;
@@ -42,6 +47,10 @@
     scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
   }
 
+  html[dir="ltr"] {
+    direction: ltr;
+  }
+
   body {
     font-family: var(--font-tajawal);
     background-color: var(--bg-primary);
@@ -53,10 +62,34 @@
     min-height: 100dvh;
   }
 
+  html[dir="ltr"] body {
+    font-family: var(--font-inter);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.015em;
     line-height: 1.25;
     font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(47, 107, 255, 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid #2F6BFF;
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
   }
 
   button,
@@ -145,6 +178,16 @@ input[type="range"]::-moz-range-thumb {
 .dark .surface-panel {
   background-color: #070D1F;
   border: 1px solid #1E325C;
+}
+
+/* شريط تمرير هادئ يتماشى مع الهوية */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
 }
 
 .no-scrollbar {
@@ -321,5 +364,13 @@ html[data-immersive-lesson="true"] [data-dashboard-banner="true"] {
   html[data-immersive-lesson="true"] [data-dashboard-main="true"] {
     padding-top: max(12px, env(safe-area-inset-top)) !important;
     padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* PWA Standalone Mode: prevent accidental pull-to-refresh while preserving internal scrolling */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
   }
 }

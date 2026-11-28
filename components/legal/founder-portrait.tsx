@@ -5,8 +5,8 @@ import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 export const FOUNDER_NAME = 'حسن عبدالرحمن العرجان';
-export const FOUNDER_TITLE = 'المؤسس والرئيس التنفيذي لمنصة SEFT Lab (seftlab.com)';
-export const FOUNDER_ENGLISH_TITLE = 'Founder & CEO — SEFT Lab (seftlab.com)';
+export const FOUNDER_TITLE = 'مؤسس مبادرة SEFT Lab التطوعية للتعليم والتدريب العملي';
+export const FOUNDER_ENGLISH_TITLE = 'Founder — SEFT Lab Voluntary Initiative (seftlab.com)';
 export const FOUNDER_LOCAL_IMAGE = '/founder-hasan-alarjan.jpg';
 export const FOUNDER_REMOTE_IMAGE =
   'https://i.ibb.co/N2pBntzv/722975271-122170246562717412-6612209852802560187-n-4.jpg';
