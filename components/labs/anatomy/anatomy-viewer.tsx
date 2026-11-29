@@ -1,32 +1,21 @@
 'use client';
 
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { OrbitControls, useGLTF, useProgress } from '@react-three/drei';
+import { Html, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import { buildSystemGeometryAsync, type BuiltMesh } from '@/lib/labs/anatomy/procedural';
+import type { AnatomySystemId } from '@/lib/labs/anatomy/types';
+import { cn } from '@/lib/utils';
 
 // drei's OrbitControls ref type; kept loose to avoid importing three-stdlib types directly.
 type Controls = { target: THREE.Vector3; update: () => void; enabled: boolean };
 
-export type ClipAxis = 'x' | 'y' | 'z';
-
-export interface ViewerSystem {
-  id: string;
-  url: string;
-  color: string;
-  /** Drawn right now (toggle on and not peeled away). Mounted systems stay loaded when hidden. */
-  visible: boolean;
-}
-
-export interface ClipState {
-  axis: ClipAxis;
-  /** 0..1 across the body along the axis. */
-  position: number;
-  flip: boolean;
-}
+// Shared types live in viewer-types.ts so the page can use them without loading three.js.
+import { LABEL_DRAG_TYPE, type ClipAxis, type ClipState, type PinSpec, type ViewerSystem } from './viewer-types';
 
 export interface ViewerProps {
-  /** Systems to keep loaded. A system is downloaded the first time it appears here. */
+  /** Systems to keep in the scene. A system's geometry is generated the first time it appears here. */
   systems: ViewerSystem[];
   /** Mesh names to hide. */
   hidden: ReadonlySet<string>;
@@ -45,6 +34,9 @@ export interface ViewerProps {
   onSelect: (meshName: string | null) => void;
   onHover: (meshName: string | null) => void;
   onSystemLoaded?: (systemId: string) => void;
+  pins?: PinSpec[] | null;
+  /** A pin was clicked (droppedId null) or a label chip was dropped on it. */
+  onPinActivate?: (n: number, droppedId: string | null) => void;
 }
 
 const HOME_TARGET = new THREE.Vector3(0, 0.9, 0);
@@ -66,39 +58,18 @@ export function clipPlaneFor(clip: ClipState): THREE.Plane {
   return new THREE.Plane(n, clip.flip ? -at : at);
 }
 
-/** DOM overlay outside the Canvas (drei <Html> inside a Suspense fallback breaks on React 19 unmount). */
-function LoadingProgress() {
-  const { progress, active } = useProgress();
-  if (!active) return null;
-  const pct = Math.round(progress);
-  return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div
-        role="progressbar"
-        aria-label="Loading 3D model"
-        aria-valuenow={pct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        className="w-48 rounded-[14px] border border-[#E3E8F0] bg-white/95 p-3 text-center text-xs text-[#0A1630] shadow-sm dark:border-[#1E325C] dark:bg-[#0A1630]/95 dark:text-[#FAFBFC]"
-      >
-        <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-[#E3E8F0] dark:bg-[#1E325C]">
-          <div className="h-full bg-[#2F6BFF] transition-[width]" style={{ width: `${pct}%` }} />
-        </div>
-        <bdi dir="ltr">{pct}%</bdi>
-      </div>
-    </div>
-  );
-}
-
 interface SystemMaterials {
-  base: THREE.MeshStandardMaterial;
+  /** One base material per colour used in the system (bone, artery, vein, organ…). */
+  bases: Map<string, THREE.MeshStandardMaterial>;
   hover: THREE.MeshStandardMaterial;
   selected: THREE.MeshStandardMaterial;
 }
 
-function makeMaterials(color: string): SystemMaterials {
+function makeMaterials(colors: Iterable<string>): SystemMaterials {
+  const bases = new Map<string, THREE.MeshStandardMaterial>();
+  for (const c of colors) if (!bases.has(c)) bases.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.68, metalness: 0 }));
   return {
-    base: new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0 }),
+    bases,
     hover: new THREE.MeshStandardMaterial({ color: '#9DB8FF', roughness: 0.6, emissive: '#2F6BFF', emissiveIntensity: 0.25 }),
     selected: new THREE.MeshStandardMaterial({ color: '#2F6BFF', roughness: 0.5, emissive: '#2F6BFF', emissiveIntensity: 0.35 }),
   };
@@ -111,11 +82,13 @@ function applyMeshState(
   s: Pick<ViewerProps, 'hidden' | 'isolated' | 'selected' | 'hovered' | 'opacity'> & { plane: THREE.Plane | null }
 ) {
   const ghost = s.opacity < 1;
-  materials.base.transparent = ghost;
-  materials.base.opacity = s.opacity;
-  materials.base.depthWrite = !ghost;
+  for (const base of materials.bases.values()) {
+    base.transparent = ghost;
+    base.opacity = s.opacity;
+    base.depthWrite = !ghost;
+  }
   const planes = s.plane ? [s.plane] : [];
-  for (const m of Object.values(materials)) {
+  for (const m of [...materials.bases.values(), materials.hover, materials.selected]) {
     m.clippingPlanes = planes;
     m.clipShadows = true;
     m.side = s.plane ? THREE.DoubleSide : THREE.FrontSide; // show the inside of cut meshes
@@ -124,7 +97,11 @@ function applyMeshState(
   for (const m of meshes) {
     const name = m.name;
     m.visible = !s.hidden.has(name) && (!s.isolated || s.isolated.has(name));
-    m.material = s.selected.has(name) ? materials.selected : name === s.hovered ? materials.hover : materials.base;
+    m.material = s.selected.has(name)
+      ? materials.selected
+      : name === s.hovered
+        ? materials.hover
+        : (materials.bases.get(m.userData.color as string) ?? materials.hover);
     m.renderOrder = s.selected.has(name) ? 1 : 0;
   }
 }
@@ -144,30 +121,48 @@ function firstVisibleHit(e: ThreeEvent<PointerEvent | MouseEvent>, plane: THREE.
   return null;
 }
 
-function SystemModel({
-  system,
-  plane,
-  onLoaded,
-  ...state
-}: Pick<ViewerProps, 'hidden' | 'isolated' | 'selected' | 'hovered' | 'opacity'> & {
+type SystemModelProps = Pick<ViewerProps, 'hidden' | 'isolated' | 'selected' | 'hovered' | 'opacity'> & {
   system: ViewerSystem;
   plane: THREE.Plane | null;
   onLoaded?: (id: string) => void;
-}) {
-  const gltf = useGLTF(system.url, false, true);
-  const invalidate = useThree((s) => s.invalidate);
-  const materials = useMemo(() => makeMaterials(system.color), [system.color]);
-  const meshes = useMemo(() => {
-    const list: THREE.Mesh[] = [];
-    gltf.scene.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh) list.push(o as THREE.Mesh);
+};
+
+/**
+ * Generates a system on the device from the recipes in lib/labs/anatomy/procedural (no downloads),
+ * in small time slices so the page stays responsive, then shows it.
+ */
+function SystemModel(props: SystemModelProps) {
+  const id = props.system.id;
+  const [built, setBuilt] = useState<{ id: AnatomySystemId; meshes: BuiltMesh[] } | null>(null);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    buildSystemGeometryAsync(id, { signal: ctrl.signal }).then((meshes) => {
+      if (meshes) setBuilt({ id, meshes });
     });
-    return list;
-  }, [gltf.scene]);
+    return () => ctrl.abort();
+  }, [id]);
+  if (!built || built.id !== id) return null;
+  return <BuiltSystem {...props} built={built.meshes} />;
+}
+
+function BuiltSystem({ system, plane, onLoaded, built, ...state }: SystemModelProps & { built: BuiltMesh[] }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const materials = useMemo(() => makeMaterials(built.map((b) => b.color)), [built]);
+  const group = useMemo(() => {
+    const g = new THREE.Group();
+    for (const b of built) {
+      const mesh = new THREE.Mesh(b.geometry, materials.bases.get(b.color));
+      mesh.name = b.name;
+      mesh.userData.color = b.color;
+      g.add(mesh);
+    }
+    return g;
+  }, [built, materials]);
+  const meshes = useMemo(() => group.children as THREE.Mesh[], [group]);
 
   useEffect(() => {
     onLoaded?.(system.id);
-    // Report once per loaded model.
+    // Report once per built system.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [meshes]);
 
@@ -180,14 +175,96 @@ function SystemModel({
   // Free GPU memory when the lab is closed.
   useEffect(
     () => () => {
-      for (const m of Object.values(materials)) m.dispose();
-      for (const mesh of meshes) mesh.geometry.dispose();
-      useGLTF.clear(system.url);
+      for (const m of [...materials.bases.values(), materials.hover, materials.selected]) m.dispose();
+      for (const b of built) b.geometry.dispose();
     },
-    [materials, meshes, system.url]
+    [materials, built]
   );
 
-  return <primitive object={gltf.scene} visible={system.visible} />;
+  return <primitive object={group} visible={system.visible} />;
+}
+
+/** Surface point of a mesh closest to its bounding-box centre, so a pin sits on the structure itself. */
+function anchorOf(mesh: THREE.Mesh): THREE.Vector3 {
+  const g = mesh.geometry;
+  if (!g.boundingBox) g.computeBoundingBox();
+  const c = g.boundingBox!.getCenter(new THREE.Vector3());
+  const pos = g.getAttribute('position');
+  const p = new THREE.Vector3();
+  const best = new THREE.Vector3();
+  let bestD = Infinity;
+  for (let i = 0; i < pos.count; i += 3) {
+    p.fromBufferAttribute(pos, i);
+    const d = p.distanceToSquared(c);
+    if (d < bestD) {
+      bestD = d;
+      best.copy(p);
+    }
+  }
+  return best.applyMatrix4(mesh.matrixWorld);
+}
+
+const PIN_TONE: Record<PinSpec['tone'], string> = {
+  idle: 'border-[#2F6BFF] bg-white text-[#0A1630] dark:bg-[#0A1630] dark:text-white',
+  correct: 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
+  wrong: 'border-red-500 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-200',
+};
+
+function Pins({ pins, onActivate }: { pins: PinSpec[]; onActivate?: ViewerProps['onPinActivate'] }) {
+  const [anchors, setAnchors] = useState<ReadonlyMap<string, THREE.Vector3>>(() => new Map());
+  // A board can open in the same render that switches its system on, so the meshes may appear a
+  // frame later. Look them up on each frame until every pin has its anchor.
+  useFrame(({ scene }) => {
+    const missing = pins.filter((p) => !anchors.has(p.mesh));
+    if (missing.length === 0) return;
+    const next = new Map(anchors);
+    for (const p of missing) {
+      const mesh = scene.getObjectByName(p.mesh) as THREE.Mesh | undefined;
+      if (mesh?.isMesh) {
+        mesh.updateWorldMatrix(true, false);
+        next.set(p.mesh, anchorOf(mesh));
+      }
+    }
+    if (next.size !== anchors.size) setAnchors(next);
+  });
+
+  return (
+    <>
+      {pins.map((p) => {
+        const at = anchors.get(p.mesh);
+        if (!at) return null;
+        return (
+          <Html key={p.n} position={at} center zIndexRange={[30, 10]}>
+            <button
+              type="button"
+              aria-label={p.label}
+              onClick={(e) => {
+                e.stopPropagation();
+                onActivate?.(p.n, null);
+              }}
+              onDragOver={(e) => {
+                if (e.dataTransfer.types.includes(LABEL_DRAG_TYPE)) e.preventDefault();
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                onActivate?.(p.n, e.dataTransfer.getData(LABEL_DRAG_TYPE) || null);
+              }}
+              className={cn(
+                'flex max-w-[11rem] items-center gap-1 whitespace-nowrap rounded-full border-2 py-0.5 ps-0.5 pe-2 text-[11px] font-semibold shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]/50',
+                !p.text && 'pe-0.5',
+                PIN_TONE[p.tone]
+              )}
+            >
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2F6BFF] font-tabular text-[11px] text-white">
+                {p.n}
+              </span>
+              {p.text && <span dir="auto" className="truncate">{p.text}</span>}
+            </button>
+          </Html>
+        );
+      })}
+    </>
+  );
 }
 
 /** Animates camera + orbit target; also handles reset. */
@@ -232,7 +309,8 @@ function CameraRig({
     const controls = controlsRef.current;
     const dir = camera.position.clone().sub(controls?.target ?? HOME_TARGET).normalize();
     const fov = ((camera as THREE.PerspectiveCamera).fov * Math.PI) / 180;
-    const distance = Math.min(Math.max((radius / Math.sin(fov / 2)) * 1.25, 0.3), 4.5);
+    // Keep some context around small structures so the student can see where they sit.
+    const distance = Math.min(Math.max((radius / Math.sin(fov / 2)) * 1.6, 0.5), 4.5);
     flyTo(center, center.clone().add(dir.multiplyScalar(distance)));
     // flyTo is recreated each render; the nonce is what triggers a new flight.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -323,7 +401,7 @@ export default function AnatomyViewer(
   }
 ) {
   const controlsRef = useRef<Controls | null>(null);
-  const { focus, resetNonce, reducedMotion, lowPower, registerKeyHandler, systems, clip, onSelect, onHover, onSystemLoaded, ...state } =
+  const { focus, resetNonce, reducedMotion, lowPower, registerKeyHandler, systems, clip, onSelect, onHover, onSystemLoaded, pins, onPinActivate, ...state } =
     props;
   const plane = useMemo(() => (clip ? clipPlaneFor(clip) : null), [clip]);
 
@@ -359,12 +437,10 @@ export default function AnatomyViewer(
           }}
         >
           {systems.map((sys) => (
-            // One Suspense per system so a slow download never blanks the others.
-            <Suspense key={sys.id} fallback={null}>
-              <SystemModel system={sys} plane={plane} onLoaded={onSystemLoaded} {...state} />
-            </Suspense>
+            <SystemModel key={sys.id} system={sys} plane={plane} onLoaded={onSystemLoaded} {...state} />
           ))}
         </group>
+        {pins && pins.length > 0 && <Pins pins={pins} onActivate={onPinActivate} />}
         <OrbitControls
           ref={controlsRef as never}
           makeDefault
@@ -378,7 +454,6 @@ export default function AnatomyViewer(
         <CameraRig focus={focus} resetNonce={resetNonce} reducedMotion={reducedMotion} controlsRef={controlsRef} />
         <KeyboardBridge controlsRef={controlsRef} register={registerKeyHandler} />
       </Canvas>
-      <LoadingProgress />
     </>
   );
 }

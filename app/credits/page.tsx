@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'المصادر والتراخيص',
   description:
-    'المصادر المفتوحة والتراخيص التي يعتمد عليها المختبر التشريحي في SEFT Lab: مجسّمات BodyParts3D بترخيص CC BY 4.0 ومصطلحات ويكي بيانات CC0 ومكتبات three.js.',
+    'المصادر المفتوحة والتراخيص التي يعتمد عليها المختبر التشريحي في SEFT Lab: أسماء ومعرّفات BodyParts3D بترخيص CC BY 4.0، ومصطلحات ويكي بيانات CC0، ومكتبات three.js. المجسّم نفسه مبني بالكود.',
   alternates: { canonical: '/credits' },
 };
 
@@ -22,18 +22,18 @@ interface Credit {
 const CREDITS: Credit[] = [
   {
     name: 'BodyParts3D 4.0',
-    what: 'المجسّمات ثلاثية الأبعاد (الهيكل العظمي، والقلب والأوعية الدموية، والعضلات)، والأسماء الإنجليزية، ومعرّفات FMA، وشجرتا التصنيف (IS-A وPART-OF) في المختبر التشريحي.',
+    what: 'الأسماء الإنجليزية ومعرّفات FMA لمعظم التراكيب في المختبر التشريحي، من جداول أسماء الأجزاء (parts lists). لا نستخدم أي مجسّم من مجسّماتها.',
     by: 'The Database Center for Life Science (DBCLS)',
     license: 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     url: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html',
     notice: 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International',
     changes:
-      'عدّلنا الملفات: دمجنا ملفات كل عظمة في مجسّم واحد، وغيّرنا الاتجاه والوحدات (من المليمتر إلى المتر)، وبسّطنا عدد المضلعات وأعدنا حساب اتجاهات الأسطح، وضغطنا الملفات بصيغة glTF/Meshopt. الأسماء والمعرّفات منقولة كما هي من المصدر.',
+      'نقلنا الأسماء والمعرّفات كما هي. للتراكيب التي ليس لها مفهوم مستقل للجهة اليمنى أو اليسرى، أضفنا الجهة إلى الاسم العام (مثل right deltoid) وعلّمناها بأنها مشتقة.',
   },
   {
     name: 'Wikidata',
-    what: 'الأسماء العربية واللاتينية والأوصاف القصيرة، بمطابقة معرّف FMA (الخاصية P1402). كل اسم عربي معروض بانتظار مراجعة مختص.',
+    what: 'الأسماء العربية واللاتينية والأوصاف القصيرة، بمطابقة معرّف FMA (الخاصية P1402)، ومعرّفات FMA لبعض العضلات والأعضاء غير الموجودة في جداول BodyParts3D. كل اسم عربي معروض بانتظار مراجعة مختص.',
     by: 'Wikidata contributors',
     license: 'CC0 1.0 (Public Domain Dedication)',
     licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -49,19 +49,11 @@ const CREDITS: Credit[] = [
   },
   {
     name: 'React Three Fiber و drei',
-    what: 'ربط three.js مع React، وأدوات التحكم بالكاميرا وتحميل الملفات.',
+    what: 'ربط three.js مع React، وأدوات التحكم بالكاميرا.',
     by: 'Poimandres',
     license: 'MIT',
     licenseUrl: 'https://github.com/pmndrs/react-three-fiber/blob/master/LICENSE',
     url: 'https://github.com/pmndrs/react-three-fiber',
-  },
-  {
-    name: 'meshoptimizer و glTF Transform',
-    what: 'أدوات تبسيط المجسّمات وضغطها (تُستخدم وقت التحضير فقط، وفك الضغط يتم في المتصفح).',
-    by: 'Arseny Kapoulkine; Don McCurdy',
-    license: 'MIT',
-    licenseUrl: 'https://github.com/zeux/meshoptimizer/blob/master/LICENSE.md',
-    url: 'https://gltf-transform.dev/',
   },
 ];
 
@@ -73,7 +65,7 @@ export default function CreditsPage() {
       </Link>
       <h1 className="mt-4 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">المصادر والتراخيص</h1>
       <p className="mt-3 text-sm leading-[1.9] text-[#475569] dark:text-[#CBD5E1]">
-        SEFT Lab مبادرة تطوعية مجانية، والمختبر التشريحي مبني كاملاً على بيانات وأدوات مفتوحة المصدر. هذه الصفحة تذكر كل مصدر
+        SEFT Lab مبادرة تطوعية مجانية، والمختبر التشريحي مبني كاملاً على بيانات وأدوات مفتوحة المصدر، والمجسّم نفسه من عملنا. هذه الصفحة تذكر كل مصدر
         وترخيصه وما عدّلناه عليه، كما تشترط التراخيص.
       </p>
 
@@ -81,8 +73,8 @@ export default function CreditsPage() {
         role="note"
         className="mt-5 rounded-[14px] bg-amber-50 p-4 text-sm leading-[1.9] text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
       >
-        المحتوى التشريحي للتعليم فقط، ولا يُعدّ استشارة طبية أو أداة تشخيص. المجسّمات مأخوذة من نموذج لجسم ذكر بالغ واحد، وقد تختلف
-        التفاصيل من شخص لآخر.
+        المحتوى التشريحي للتعليم فقط، ولا يُعدّ استشارة طبية أو أداة تشخيص. الجسم ثلاثي الأبعاد نموذج توضيحي مبسّط بنيناه بالكود
+        (أشكال هندسية تتولّد على جهازك)، فالأشكال والمقاسات والمواضع تقريبية وليست قياسات من جسم حقيقي.
       </p>
 
       <ul className="mt-8 space-y-4">
@@ -120,11 +112,8 @@ export default function CreditsPage() {
       </ul>
 
       <p className="mt-8 text-xs leading-[1.9] text-[#64748B] dark:text-[#94A3B8]">
-        المختبر لا يستخدم أي أصول أو أسماء أو واجهات من منتجات تشريح تجارية. ملف التراخيص الكامل للمجسّمات موجود بجانبها في{' '}
-        <a href="/anatomy/LICENSES.md" className="text-[#2F6BFF] hover:underline">
-          <bdi dir="ltr">/anatomy/LICENSES.md</bdi>
-        </a>
-        . لاحظت خطأً في مصطلح؟ راسلنا من صفحة{' '}
+        المختبر لا يستخدم أي أصول أو أسماء أو واجهات من منتجات تشريح تجارية، ولا يحمّل أي ملف مجسّمات: كل الأشكال مكتوبة في كود
+        المختبر نفسه. لاحظت خطأً في مصطلح؟ راسلنا من صفحة{' '}
         <Link href="/about" className="text-[#2F6BFF] hover:underline">
           عن المنصة
         </Link>

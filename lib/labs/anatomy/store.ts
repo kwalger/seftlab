@@ -1,12 +1,13 @@
 'use client';
 
 // Local, per-browser progress for the anatomy lab (localStorage via ssrSafeLocalStorage).
-// Holds real attempts only. Phase 3's spaced-repetition review reads `stats`.
+// Holds real attempts only. The spaced-repetition review (review.ts) reads `stats`.
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { ssrSafeLocalStorage } from '@/lib/ssr-safe-storage';
 import type { QuizAnswer, QuizMode } from './quiz';
+import { scheduleAfter } from './review';
 
 export interface StructureStats {
   seen: number;
@@ -14,6 +15,9 @@ export interface StructureStats {
   /** ISO time of the last attempt and of the last miss. */
   lastAt: string;
   lastMissAt: string | null;
+  /** Leitner box and next review time (see review.ts). Missing in progress saved before review existed. */
+  box?: number;
+  dueAt?: string | null;
 }
 
 interface AnatomyProgressState {
@@ -29,14 +33,15 @@ interface AnatomyProgressState {
 export const useAnatomyProgress = create<AnatomyProgressState>()(
   persist(
     (set, get) => ({
-      mastered: { 'identify-mcq': {}, 'identify-typed': {}, locate: {} },
+      mastered: { 'identify-mcq': {}, 'identify-typed': {}, locate: {}, label: {} },
       stats: {},
       roundsCompleted: 0,
 
       recordAnswer: (a) =>
         set((s) => {
-          const prev = s.stats[a.targetId] ?? { seen: 0, correct: 0, lastAt: '', lastMissAt: null };
-          const now = new Date().toISOString();
+          const prev: StructureStats = s.stats[a.targetId] ?? { seen: 0, correct: 0, lastAt: '', lastMissAt: null };
+          const date = new Date();
+          const now = date.toISOString();
           return {
             stats: {
               ...s.stats,
@@ -45,6 +50,7 @@ export const useAnatomyProgress = create<AnatomyProgressState>()(
                 correct: prev.correct + (a.correct ? 1 : 0),
                 lastAt: now,
                 lastMissAt: a.correct ? prev.lastMissAt : now,
+                ...scheduleAfter(prev, a.correct, date),
               },
             },
           };
@@ -58,7 +64,7 @@ export const useAnatomyProgress = create<AnatomyProgressState>()(
           set((s) => ({
             mastered: {
               ...s.mastered,
-              [mode]: { ...s.mastered[mode], ...Object.fromEntries(fresh.map((id) => [id, now])) },
+              [mode]: { ...(s.mastered[mode] ?? {}), ...Object.fromEntries(fresh.map((id) => [id, now])) },
             },
           }));
         }

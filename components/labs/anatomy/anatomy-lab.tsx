@@ -14,7 +14,7 @@ import {
   meshDescendants,
 } from '@/lib/labs/anatomy/structures';
 import type { AnatomyStructure, AnatomySystemId } from '@/lib/labs/anatomy/types';
-import type { ClipAxis, ClipState, ViewerSystem } from './anatomy-viewer';
+import type { ClipAxis, ClipState, PinSpec, ViewerSystem } from './viewer-types';
 import { InfoPanel } from './info-panel';
 import { QuizPanel, type QuizBridge } from './quiz-panel';
 import { StructureSearch } from './structure-search';
@@ -26,8 +26,10 @@ type WebGlState = 'checking' | 'ok' | 'none';
 type LabMode = 'explore' | 'quiz';
 
 /** Outermost layer first. "Peeling" hides layers from the outside in. */
-const LAYER_ORDER: AnatomySystemId[] = ['skin', 'muscles', 'cardiovascular', 'skeleton'];
-const AVAILABLE = ANATOMY_SYSTEMS.filter((s) => s.glb);
+const LAYER_ORDER: AnatomySystemId[] = ['skin', 'muscles', 'skeleton', 'cardiovascular', 'respiratory', 'digestive', 'urogenital', 'nervous'];
+const AVAILABLE = ANATOMY_SYSTEMS.filter((s) => s.available);
+/** First view: the skeleton with the organs inside it. Muscles start off so the organs stay visible. */
+const START_SYSTEMS: AnatomySystemId[] = ['skeleton', 'cardiovascular', 'respiratory', 'digestive', 'urogenital', 'nervous'];
 const PEELABLE = LAYER_ORDER.filter((id) => AVAILABLE.some((s) => s.id === id));
 
 function hasWebGl(): boolean {
@@ -79,15 +81,21 @@ export function AnatomyLab() {
   const [hidden, setHidden] = useState<Set<string>>(() => new Set());
   const [isolatedId, setIsolatedId] = useState<string | null>(null);
   const [opacity, setOpacity] = useState(1);
-  const [enabled, setEnabled] = useState<Set<AnatomySystemId>>(() => new Set(['skeleton']));
-  /** Systems downloaded at least once; they stay in memory so toggling back is instant. */
-  const [mounted, setMounted] = useState<Set<AnatomySystemId>>(() => new Set(['skeleton']));
+  const [enabled, setEnabled] = useState<Set<AnatomySystemId>>(() => new Set(START_SYSTEMS));
+  /** Systems generated at least once; they stay in memory so toggling back is instant. */
+  // Systems are generated one at a time, so the skeleton appears at once and phones never block
+  // on building the whole body in one go.
+  const [mounted, setMounted] = useState<Set<AnatomySystemId>>(() => new Set(START_SYSTEMS.slice(0, 1)));
+  const [warmup, setWarmup] = useState<AnatomySystemId[]>(() => START_SYSTEMS.slice(1));
   const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
   const [peel, setPeel] = useState(0);
   const [clip, setClip] = useState<ClipState | null>(null);
   const [focus, setFocus] = useState<{ meshes: string[]; nonce: number } | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
   const [quizHighlight, setQuizHighlight] = useState<Set<string> | null>(null);
+  const [pins, setPins] = useState<PinSpec[] | null>(null);
+  const [quizPrompt, setQuizPrompt] = useState<string | null>(null);
+  const pinHandler = useRef<((n: number, droppedId: string | null) => void) | null>(null);
   const keyHandler = useRef<((key: string) => boolean) | null>(null);
   const pickHandler = useRef<((structureId: string | null) => void) | null>(null);
 
@@ -109,16 +117,29 @@ export function AnatomyLab() {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
+  useEffect(() => {
+    if (warmup.length === 0 || ![...mounted].every((id) => loaded.has(id))) return;
+    // No timer: background tabs throttle timers to 1/s, and the build itself already yields to the
+    // browser between small slices (buildSystemGeometryAsync), so the next system can start at once.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setMounted((m) => new Set([...m, warmup[0]]));
+      setWarmup((w) => w.slice(1));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [warmup, mounted, loaded]);
+
   const peeled = useMemo(() => new Set(PEELABLE.slice(0, peel)), [peel]);
   const viewerSystems: ViewerSystem[] = useMemo(
     () =>
       AVAILABLE.filter((s) => mounted.has(s.id)).map((s) => ({
         id: s.id,
-        url: (lowPower ? s.glbLite : s.glb)!,
-        color: s.color,
         visible: enabled.has(s.id) && !peeled.has(s.id),
       })),
-    [mounted, enabled, peeled, lowPower]
+    [mounted, enabled, peeled]
   );
 
   const enableSystem = useCallback((id: AnatomySystemId, on: boolean) => {
@@ -195,6 +216,11 @@ export function AnatomyLab() {
       setPickHandler: (fn) => {
         pickHandler.current = fn;
       },
+      showPins: (next) => setPins(next),
+      setPinHandler: (fn) => {
+        pinHandler.current = fn;
+      },
+      setPrompt: (text) => setQuizPrompt(text),
     }),
     []
   );
@@ -213,6 +239,8 @@ export function AnatomyLab() {
     setMode(next);
     setSelectedId(null);
     setQuizHighlight(null);
+    setPins(null);
+    setQuizPrompt(null);
   };
 
   const quizSystems = AVAILABLE.map((s) => s.id);
@@ -259,8 +287,8 @@ export function AnatomyLab() {
         >
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {pick(
-            'هذا المختبر للتعليم فقط ولا يُعدّ استشارة طبية أو أداة تشخيص. المصطلحات العربية بانتظار مراجعة مختصين.',
-            'This lab is for education only. It is not medical advice or a diagnostic tool. Arabic terms are awaiting expert review.'
+            'هذا المختبر للتعليم فقط ولا يُعدّ استشارة طبية أو أداة تشخيص. الجسم المعروض نموذج توضيحي مبسّط نبنيه بالكود على جهازك، فالأشكال والمقاسات تقريبية. المصطلحات العربية بانتظار مراجعة مختصين.',
+            'This lab is for education only. It is not medical advice or a diagnostic tool. The body is a simplified illustrative model generated in code on your device, so shapes and sizes are approximate. Arabic terms are awaiting expert review.'
           )}
         </p>
       </header>
@@ -306,6 +334,8 @@ export function AnatomyLab() {
                   onSelect={onSelectMesh}
                   onHover={setHoveredMesh}
                   onSystemLoaded={onSystemLoaded}
+                  pins={mode === 'quiz' ? pins : null}
+                  onPinActivate={(n, id) => pinHandler.current?.(n, id)}
                   registerKeyHandler={registerKeyHandler}
                 />
               </ViewerBoundary>
@@ -349,9 +379,15 @@ export function AnatomyLab() {
 
           {/* Hover / status line (names are hidden during a quiz so they do not give the answer away) */}
           <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-            <p className="min-h-8 rounded-[10px] bg-white/90 px-3 py-1.5 text-xs text-[#0A1630] backdrop-blur dark:bg-[#0A1630]/90 dark:text-white">
+            <p
+              aria-live="polite"
+              className={cn(
+                'min-h-8 rounded-[10px] bg-white/90 px-3 py-1.5 text-xs text-[#0A1630] backdrop-blur dark:bg-[#0A1630]/90 dark:text-white',
+                mode === 'quiz' && quizPrompt && 'text-sm font-semibold'
+              )}
+            >
               {mode === 'quiz' ? (
-                pick('وضع الاختبار: الأسماء مخفية', 'Quiz mode: names are hidden')
+                quizPrompt ?? pick('وضع الاختبار: الأسماء مخفية', 'Quiz mode: names are hidden')
               ) : hovered ? (
                 <>
                   <span className="font-semibold">{pick(hovered.nameAr ?? hovered.nameEn, hovered.nameEn)}</span>
@@ -360,7 +396,7 @@ export function AnatomyLab() {
               ) : anyLoaded ? (
                 pick('اضغط على أي تركيب لاختياره، أو مرّر المؤشر فوقه لمعرفة اسمه', 'Tap or click a structure to select it; hover to see its name')
               ) : (
-                pick('جارٍ تحميل النموذج…', 'Loading model…')
+                pick('جارٍ بناء النموذج…', 'Building the model…')
               )}
             </p>
             <p className="hidden items-center gap-1 rounded-[10px] bg-white/90 px-2 py-1.5 text-[11px] text-[#64748B] backdrop-blur sm:flex dark:bg-[#0A1630]/90">
@@ -402,7 +438,7 @@ export function AnatomyLab() {
               <legend className="px-1 text-xs font-bold text-[#0A1630] dark:text-white">{pick('أجهزة الجسم', 'Body systems')}</legend>
               <ul className="mt-1 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {ANATOMY_SYSTEMS.map((sys) => {
-                  const available = Boolean(sys.glb);
+                  const available = sys.available;
                   const on = enabled.has(sys.id);
                   const loading = on && !loaded.has(sys.id);
                   return (
@@ -423,10 +459,7 @@ export function AnatomyLab() {
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: sys.color }} aria-hidden="true" />
                         <span className="min-w-0 flex-1">{pick(sys.labelAr, sys.labelEn)}</span>
                         {!available && <span className="text-[10px]">{pick('قريباً', 'Soon')}</span>}
-                        {available && !mounted.has(sys.id) && sys.sizeMb && (
-                          <bdi dir="ltr" className="font-tabular text-[10px] text-[#94A3B8]">~{sys.sizeMb} MB</bdi>
-                        )}
-                        {loading && <span className="text-[10px] text-[#2F6BFF]">{pick('يحمّل…', 'Loading…')}</span>}
+                        {loading && <span className="text-[10px] text-[#2F6BFF]">{pick('يجهّز…', 'Building…')}</span>}
                       </label>
                     </li>
                   );

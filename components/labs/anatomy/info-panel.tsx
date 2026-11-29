@@ -1,6 +1,6 @@
 'use client';
 
-import { Crosshair, Eye, EyeOff, Focus, ShieldAlert } from 'lucide-react';
+import { Crosshair, Eye, EyeOff, Focus, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { ANATOMY_SYSTEMS, STRUCTURE_BY_ID, childrenOf, counterpartOf } from '@/lib/labs/anatomy/structures';
 import type { AnatomyStructure } from '@/lib/labs/anatomy/types';
@@ -43,8 +43,8 @@ export function InfoPanel({
     return (
       <div className="rounded-[18px] border border-dashed border-[#E2E8F0] p-5 text-sm leading-[1.9] text-[#64748B] dark:border-[#1E325C] dark:text-[#94A3B8]">
         {pick(
-          'اضغط على أي عظمة في النموذج أو ابحث عنها بالاسم لعرض معلوماتها.',
-          'Click any bone in the model, or search by name, to see its details.'
+          'اضغط على أي تركيب في النموذج أو ابحث عنه بالاسم لعرض معلوماته.',
+          'Click any structure in the model, or search by name, to see its details.'
         )}
       </div>
     );
@@ -94,7 +94,26 @@ export function InfoPanel({
       </header>
 
       {structure.nameAr ? (
-        structure.reviewStatus === 'needs_expert_review' && (
+        structure.reviewStatus === 'expert_reviewed' ? (
+          <p className="flex items-start gap-2 rounded-[12px] bg-emerald-50 p-2.5 text-xs leading-[1.8] text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {pick('الاسم العربي راجعه مختص', 'Arabic name reviewed by an expert')}
+              {structure.review && (
+                <>
+                  {': '}
+                  <bdi>{structure.review.by}</bdi>
+                  {structure.review.at && (
+                    <>
+                      {' · '}
+                      <bdi dir="ltr" className="font-tabular">{structure.review.at}</bdi>
+                    </>
+                  )}
+                </>
+              )}
+            </span>
+          </p>
+        ) : (
           <p className="flex items-start gap-2 rounded-[12px] bg-amber-50 p-2.5 text-xs leading-[1.8] text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {structure.arSource === 'derived'
@@ -159,10 +178,13 @@ export function InfoPanel({
       )}
 
       <p className="text-[11px] text-[#94A3B8]">
-        {pick('المصدر:', 'Source:')} <bdi dir="ltr">{structure.source.dataset}</bdi> ·{' '}
+        {pick('الاسم والمعرّف:', 'Name and id:')} <bdi dir="ltr">{structure.id}</bdi> · <bdi dir="ltr">{structure.source.names}</bdi>
+        {structure.source.nameDerived && <> {pick('(مع تحديد الجهة)', '(side added)')}</>} ·{' '}
         <a href={structure.source.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#2F6BFF]">
           <bdi dir="ltr">{structure.source.license}</bdi>
         </a>
+        {' · '}
+        {pick('الشكل ثلاثي الأبعاد توضيحي مبسّط ومولَّد بالكود', 'The 3D shape is a simplified, code-generated illustration')}
         {structure.source.wikidata && (
           <>
             {' · '}

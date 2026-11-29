@@ -4,6 +4,7 @@
 //   identify-mcq    a structure is highlighted; pick its name from 4 options
 //   identify-typed  a structure is highlighted; type its name (Arabic, English or Latin)
 //   locate          a name is shown; click the structure on the model
+//   label           numbered pins sit on several structures; place each name on its pin
 //
 // XP is "mastery XP": a structure earns XP in a mode only the first time it is answered
 // correctly in that mode. Repeating rounds cannot farm points, and every point maps to
@@ -12,11 +13,12 @@
 import { normalizeQuery } from './search';
 import type { AnatomyStructure } from './types';
 
-export type QuizMode = 'identify-mcq' | 'identify-typed' | 'locate';
+export type QuizMode = 'identify-mcq' | 'identify-typed' | 'locate' | 'label';
 
-export const QUIZ_MODES: QuizMode[] = ['identify-mcq', 'identify-typed', 'locate'];
-export const XP_PER_MASTERY: Record<QuizMode, number> = { 'identify-mcq': 2, 'identify-typed': 4, locate: 3 };
+export const QUIZ_MODES: QuizMode[] = ['identify-mcq', 'identify-typed', 'locate', 'label'];
+export const XP_PER_MASTERY: Record<QuizMode, number> = { 'identify-mcq': 2, 'identify-typed': 4, locate: 3, label: 2 };
 export const ROUND_LENGTH = 10;
+export const LABEL_BOARD_SIZE = 5;
 
 export interface QuizQuestion {
   mode: QuizMode;
@@ -193,4 +195,72 @@ export function newlyMastered(answers: QuizAnswer[], mastered: ReadonlySet<strin
 
 export function roundXp(mode: QuizMode, newIds: string[]): number {
   return newIds.length * XP_PER_MASTERY[mode];
+}
+
+/**
+ * Structures for one labeling board. Unmastered ones come first. Names must differ, and structures
+ * under different parent concepts are preferred, so a board rarely holds a left/right pair or five
+ * neighbouring ribs whose pins would sit on top of each other.
+ */
+export function buildLabelBoard(
+  pool: AnatomyStructure[],
+  mastered: ReadonlySet<string>,
+  rng: () => number,
+  locale: 'ar' | 'en',
+  size = LABEL_BOARD_SIZE
+): AnatomyStructure[] {
+  const fresh = shuffle(pool.filter((s) => !mastered.has(s.id)), rng);
+  const seen = shuffle(pool.filter((s) => mastered.has(s.id)), rng);
+  const out: AnatomyStructure[] = [];
+  const names = new Set<string>();
+  const parents = new Set<string>();
+  // Unmastered first; within each group, spread over different parents before allowing repeats.
+  const passes: [AnatomyStructure[], boolean][] = [
+    [fresh, true],
+    [fresh, false],
+    [seen, true],
+    [seen, false],
+  ];
+  for (const [ordered, pass] of passes) {
+    for (const s of ordered) {
+      if (out.length === size) break;
+      if (out.includes(s)) continue;
+      const n = displayName(s, locale);
+      if (names.has(n)) continue;
+      if (pass && s.parentId && parents.has(s.parentId)) continue; // relax only if the pool is too small
+      out.push(s);
+      names.add(n);
+      if (s.parentId) parents.add(s.parentId);
+    }
+  }
+  return out;
+}
+
+/** Grade a board: `placed` maps each pin's structure id to the structure id of the name dropped on it. */
+export function gradeLabelBoard(targets: AnatomyStructure[], placed: Readonly<Record<string, string | null>>): QuizAnswer[] {
+  return targets.map((t) => {
+    const given = placed[t.id] ?? null;
+    return { targetId: t.id, mode: 'label' as const, correct: given === t.id, given };
+  });
+}
+
+/**
+ * Review round: "identify with choices" questions for structures due in the spaced-repetition
+ * queue, possibly from several systems. Distractors come from the target's own system.
+ */
+export function buildReviewRound(
+  targets: AnatomyStructure[],
+  structures: AnatomyStructure[],
+  rng: () => number,
+  locale: 'ar' | 'en',
+  length = ROUND_LENGTH
+): QuizQuestion[] {
+  return targets
+    .filter((t) => t.meshName)
+    .slice(0, length)
+    .map((target) => ({
+      mode: 'identify-mcq' as const,
+      target,
+      options: shuffle([target, ...pickDistractors(target, quizPool(structures.filter((s) => s.system === target.system)), rng, locale)], rng),
+    }));
 }

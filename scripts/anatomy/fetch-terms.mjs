@@ -8,7 +8,7 @@
 // Entries already marked reviewStatus "expert_reviewed" are kept unchanged on re-runs,
 // so expert corrections are never overwritten.
 //
-// Usage: node fetch-terms.mjs --system skeleton
+// Usage: node fetch-terms.mjs --system body
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,13 +16,16 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(here, '..', '..', 'lib', 'labs', 'anatomy', 'data');
-const systemKey = process.argv[process.argv.indexOf('--system') + 1] || 'skeleton';
+const flag = process.argv.indexOf('--system');
+const systemKey = (flag > -1 && process.argv[flag + 1]) || 'body';
 
 const source = JSON.parse(fs.readFileSync(path.join(dataDir, `${systemKey}.source.json`), 'utf8'));
 const termsFile = path.join(dataDir, `${systemKey}.terms.json`);
 const existing = fs.existsSync(termsFile) ? JSON.parse(fs.readFileSync(termsFile, 'utf8')) : {};
 
-const ids = source.structures.map((s) => s.id.replace(/^FMA/, ''));
+// Ids with a side suffix ("FMA32521-R") are not FMA concepts; their Arabic name is derived in the app.
+const isFma = (id) => /^FMA[0-9]+$/.test(id);
+const ids = source.structures.filter((s) => isFma(s.id)).map((s) => s.id.replace(/^FMA/, ''));
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 
 async function query(batch) {
@@ -70,7 +73,7 @@ for (let i = 0; i < ids.length; i += 100) {
 }
 
 const out = {};
-for (const s of source.structures) {
+for (const s of source.structures.filter((x) => isFma(x.id))) {
   if (existing[s.id]?.reviewStatus === 'expert_reviewed') {
     out[s.id] = existing[s.id];
     continue;
@@ -85,6 +88,11 @@ for (const s of source.structures) {
     arSource: w?.nameAr ? 'wikidata' : null,
     reviewStatus: 'needs_expert_review',
   };
+}
+// Expert entries for derived left/right ids (FMA…-R / -L) are not on Wikidata; keep them too.
+const known = new Set(source.structures.map((x) => x.id));
+for (const [id, t] of Object.entries(existing)) {
+  if (!out[id] && known.has(id) && t?.reviewStatus === 'expert_reviewed') out[id] = t;
 }
 fs.writeFileSync(termsFile, JSON.stringify(out, null, 1) + '\n');
 const withAr = Object.values(out).filter((t) => t.nameAr).length;

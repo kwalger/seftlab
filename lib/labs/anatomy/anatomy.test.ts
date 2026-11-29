@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import * as THREE from 'three';
 import {
   ANATOMY_STRUCTURES,
   ANATOMY_SYSTEMS,
@@ -12,6 +13,8 @@ import {
   meshDescendants,
 } from './structures';
 import { normalizeArabic, searchStructures } from './search';
+import { buildSystemGeometry } from './procedural';
+import { recipeFor } from './procedural/recipes';
 
 const systemIds = new Set(ANATOMY_SYSTEMS.map((s) => s.id));
 
@@ -37,10 +40,23 @@ test('every structure belongs to a known system', () => {
   for (const s of ANATOMY_STRUCTURES) assert.ok(systemIds.has(s.system), `${s.id}: ${s.system}`);
 });
 
-test('mesh names are unique and come from the source data', () => {
+test('ids are FMA concepts; side suffixes only on derived left/right names', () => {
+  for (const s of ANATOMY_STRUCTURES) {
+    assert.match(s.id, /^FMA[0-9]+(-[RL])?$/, s.id);
+    const suffixed = /-[RL]$/.test(s.id);
+    assert.equal(suffixed, s.source.nameDerived, `${s.id}: suffix and nameDerived disagree`);
+    if (suffixed) {
+      assert.equal(s.side, s.id.endsWith('-R') ? 'right' : 'left');
+      assert.equal(s.parentId, s.id.slice(0, -2), `${s.id}: parent must be its generic concept`);
+      assert.ok(!s.source.wikidata || s.arSource !== 'wikidata', `${s.id}: derived id cannot carry a Wikidata term`);
+    }
+  }
+});
+
+test('mesh names are unique and equal the structure id', () => {
   const meshes = ANATOMY_STRUCTURES.filter((s) => s.meshName);
   assert.equal(new Set(meshes.map((s) => s.meshName)).size, meshes.length);
-  for (const s of meshes) assert.ok(s.sourceFiles.length > 0, `${s.id} has a mesh but no source files`);
+  for (const s of meshes) assert.equal(s.meshName, s.id);
 });
 
 test('every Arabic term is review-tracked and sourced', () => {
@@ -57,27 +73,42 @@ test('every structure carries license info', () => {
   }
 });
 
-test('available systems point at GLB files that exist', () => {
-  for (const sys of ANATOMY_SYSTEMS.filter((s) => s.glb)) {
-    for (const url of [sys.glb, sys.glbLite]) {
-      assert.ok(url, `${sys.id} missing lite file`);
-      assert.ok(fs.existsSync(path.join(process.cwd(), 'public', url!)), `${url} not found`);
-    }
+test('every mesh has a geometry recipe and no system is left empty', () => {
+  for (const s of ANATOMY_STRUCTURES.filter((x) => x.meshName)) assert.ok(recipeFor(s.key), `${s.key} has no recipe`);
+  for (const sys of ANATOMY_SYSTEMS) {
+    const count = ANATOMY_STRUCTURES.filter((s) => s.system === sys.id && s.meshName).length;
+    assert.equal(count > 0, sys.available, `${sys.id}: available=${sys.available} but ${count} meshes`);
   }
 });
 
-test('every GLB node maps to a structure, and every mesh structure is in its GLB', () => {
-  for (const sys of ANATOMY_SYSTEMS.filter((s) => s.glb)) {
-    for (const url of [sys.glb!, sys.glbLite!]) {
-      const buf = fs.readFileSync(path.join(process.cwd(), 'public', url));
-      const jsonLength = buf.readUInt32LE(12); // GLB header (12 bytes) then the JSON chunk
-      const gltf = JSON.parse(buf.subarray(20, 20 + jsonLength).toString('utf8')) as { nodes: { name: string }[] };
-      const names = new Set(gltf.nodes.map((n) => n.name));
-      const expected = ANATOMY_STRUCTURES.filter((s) => s.system === sys.id && s.meshName).map((s) => s.meshName!);
-      for (const n of names) assert.ok(STRUCTURE_BY_ID.get(n)?.system === sys.id, `${url}: node ${n} has no structure`);
-      assert.equal(names.size, expected.length, `${url}: node count`);
+test('procedural geometry is finite, inside the body, light, and on the correct side', () => {
+  let triangles = 0;
+  const box = new THREE.Box3();
+  for (const sys of ANATOMY_SYSTEMS.filter((s) => s.available)) {
+    const built = buildSystemGeometry(sys.id);
+    assert.equal(built.length, ANATOMY_STRUCTURES.filter((s) => s.system === sys.id && s.meshName).length);
+    for (const m of built) {
+      const pos = m.geometry.getAttribute('position').array as Float32Array;
+      assert.ok(pos.length > 0, `${m.name} is empty`);
+      assert.ok(pos.every(Number.isFinite), `${m.name} has NaN vertices`);
+      box.setFromBufferAttribute(m.geometry.getAttribute('position') as never);
+      assert.ok(box.min.y > -0.01 && box.max.y < 1.77, `${m.name} outside 0–1.77 m in height`);
+      assert.ok(box.min.x > -0.36 && box.max.x < 0.36, `${m.name} outside the width range`);
+      assert.ok(box.min.z > -0.2 && box.max.z < 0.22, `${m.name} outside the depth range`);
+      const s = STRUCTURE_BY_ID.get(m.name)!;
+      const cx = (box.min.x + box.max.x) / 2;
+      // The patient's right is at negative X (as seen from the front).
+      if (s.side === 'right') assert.ok(cx < 0.012, `${m.name} (right) is on the left side: x=${cx.toFixed(3)}`);
+      if (s.side === 'left') assert.ok(cx > -0.012, `${m.name} (left) is on the right side: x=${cx.toFixed(3)}`);
+      triangles += m.geometry.index!.count / 3;
+      m.geometry.dispose();
     }
   }
+  assert.ok(triangles < 250_000, `whole body has ${triangles} triangles`);
+});
+
+test('no downloaded mesh files are shipped', () => {
+  assert.ok(!fs.existsSync(path.join(process.cwd(), 'public', 'anatomy')), 'public/anatomy should not exist');
 });
 
 test('Arabic helpers', () => {
@@ -103,7 +134,7 @@ test('hierarchy helpers', () => {
   assert.ok(sided, 'expected at least one left/right pair');
   assert.equal(counterpartOf(sided!)!.side, 'right');
   // Every mesh is reachable from exactly one root of its own system.
-  for (const sys of ANATOMY_SYSTEMS.filter((s) => s.glb)) {
+  for (const sys of ANATOMY_SYSTEMS.filter((s) => s.available)) {
     const inSys = ANATOMY_STRUCTURES.filter((s) => s.system === sys.id);
     const roots = inSys.filter((s) => s.parentId === null);
     assert.ok(roots.length >= 1, `${sys.id} has no root`);

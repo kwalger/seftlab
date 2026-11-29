@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Crosshair, ListChecks, Keyboard as KeyboardIcon, Play, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, Crosshair, History, ListChecks, Keyboard as KeyboardIcon, Play, RotateCcw, Tag, XCircle } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/use-app-store';
@@ -9,6 +9,8 @@ import {
   QUIZ_MODES,
   ROUND_LENGTH,
   XP_PER_MASTERY,
+  buildLabelBoard,
+  buildReviewRound,
   buildRound,
   createRng,
   displayName,
@@ -21,11 +23,18 @@ import {
   type QuizQuestion,
 } from '@/lib/labs/anatomy/quiz';
 import { useAnatomyProgress } from '@/lib/labs/anatomy/store';
+import { REVIEW_ROUND_LENGTH, reviewQueue } from '@/lib/labs/anatomy/review';
 import { saveAnatomyMastery, type AnatomySaveOutcome } from '@/lib/labs/anatomy/sync';
 import { ANATOMY_SYSTEMS, STRUCTURE_BY_ID } from '@/lib/labs/anatomy/structures';
 import type { AnatomyStructure, AnatomySystemId } from '@/lib/labs/anatomy/types';
+import type { PinSpec } from './viewer-types';
+import { LabelBoard } from './label-board';
 
-const MODE_INFO: Record<QuizMode, { ar: string; en: string; hintAr: string; hintEn: string; icon: typeof ListChecks }> = {
+/** Quiz modes plus the XP-free spaced-repetition review. */
+type PanelMode = QuizMode | 'review';
+const PANEL_MODES: PanelMode[] = [...QUIZ_MODES, 'review'];
+
+const MODE_INFO: Record<PanelMode, { ar: string; en: string; hintAr: string; hintEn: string; icon: typeof ListChecks }> = {
   'identify-mcq': {
     ar: 'تعرّف (اختيارات)',
     en: 'Identify (choices)',
@@ -47,6 +56,20 @@ const MODE_INFO: Record<QuizMode, { ar: string; en: string; hintAr: string; hint
     hintEn: 'You get a name; click that structure on the model.',
     icon: Crosshair,
   },
+  label: {
+    ar: 'التسمية',
+    en: 'Labeling',
+    hintAr: 'نحط أرقاماً على خمسة تراكيب، وإنت بتضع كل اسم على رقمه (سحب، أو ضغط على الاسم ثم الرقم).',
+    hintEn: 'Five structures get numbered pins; place each name on its pin (drag, or tap the name then the pin).',
+    icon: Tag,
+  },
+  review: {
+    ar: 'مراجعة الأخطاء',
+    en: 'Review mistakes',
+    hintAr: 'التراكيب اللي غلطت فيها بترجعلك على فترات متباعدة (اليوم، بعد يوم، 3 أيام، أسبوع…) لحد ما تثبت.',
+    hintEn: 'Structures you missed come back at growing intervals (today, 1 day, 3 days, a week…) until they stick.',
+    icon: History,
+  },
 };
 
 const btn =
@@ -61,13 +84,20 @@ export interface QuizBridge {
   prepareView: (system: AnatomySystemId) => void;
   /** Register the handler that receives clicks on the model while a Locate question is open. */
   setPickHandler: (fn: ((structureId: string | null) => void) | null) => void;
+  /** Numbered label pins on the model (null removes them). */
+  showPins: (pins: PinSpec[] | null) => void;
+  /** Receives pin clicks and label drops on pins. */
+  setPinHandler: (fn: ((n: number, droppedId: string | null) => void) | null) => void;
+  /** Short prompt shown over the model, so the task stays visible next to it on small screens. */
+  setPrompt: (text: string | null) => void;
 }
 
 type Phase =
   | { kind: 'setup' }
   | { kind: 'question'; index: number }
   | { kind: 'feedback'; index: number; answer: QuizAnswer }
-  | { kind: 'done' };
+  | { kind: 'done' }
+  | { kind: 'board'; targets: AnatomyStructure[]; mastered: ReadonlySet<string>; nonce: number };
 
 export function QuizPanel({
   structures,
@@ -84,7 +114,9 @@ export function QuizPanel({
   const awardLabXp = useAppStore((s) => s.awardLabXp);
   const progress = useAnatomyProgress();
 
-  const [mode, setMode] = useState<QuizMode>('identify-mcq');
+  const [mode, setMode] = useState<PanelMode>('identify-mcq');
+  /** True while the current round is a review round (no XP, several systems). */
+  const [reviewing, setReviewing] = useState(false);
   const [system, setSystem] = useState<AnatomySystemId>(availableSystems[0] ?? 'skeleton');
   const [round, setRound] = useState<QuizQuestion[]>([]);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
@@ -95,7 +127,12 @@ export function QuizPanel({
 
   const quizSystem = availableSystems.includes(system) ? system : availableSystems[0] ?? 'skeleton';
   const pool = useMemo(() => quizPool(structures.filter((s) => s.system === quizSystem)), [structures, quizSystem]);
-  const masteredInMode = useMemo(() => new Set(Object.keys(progress.mastered[mode] ?? {})), [progress.mastered, mode]);
+  const xpMode: QuizMode = mode === 'review' ? 'identify-mcq' : mode;
+  const masteredInMode = useMemo(() => new Set(Object.keys(progress.mastered[xpMode] ?? {})), [progress.mastered, xpMode]);
+  const queue = useMemo(
+    () => reviewQueue(progress.stats, new Date(), (id) => Boolean(STRUCTURE_BY_ID.get(id)?.meshName)),
+    [progress.stats]
+  );
   const masteredCount = pool.filter((s) => masteredInMode.has(s.id)).length;
 
   const current = phase.kind === 'question' || phase.kind === 'feedback' ? round[phase.index] : null;
@@ -103,6 +140,15 @@ export function QuizPanel({
   // Show the question on the model.
   useEffect(() => {
     if (phase.kind === 'question' && current) {
+      // A review round can move between systems.
+      if (reviewing && (phase.index === 0 || round[phase.index - 1]?.target.system !== current.target.system)) {
+        bridge.prepareView(current.target.system);
+      }
+      bridge.setPrompt(
+        current.mode === 'locate'
+          ? pick(`اضغط على: ${displayName(current.target, lang)}`, `Click on: ${displayName(current.target, lang)}`)
+          : pick('ما اسم التركيب الملوّن بالأزرق؟', 'What is the structure highlighted in blue?')
+      );
       if (current.mode === 'locate') {
         bridge.highlight(null, false);
         bridge.resetView();
@@ -111,6 +157,9 @@ export function QuizPanel({
       if (current.mode === 'identify-typed') typedRef.current?.focus();
     } else if (phase.kind === 'feedback' && current) {
       bridge.highlight([current.target.meshName!], current.mode === 'locate');
+      bridge.setPrompt(`${phase.answer.correct ? '✓' : '✗'} ${displayName(current.target, lang)}`);
+    } else if (phase.kind === 'setup' || phase.kind === 'done') {
+      bridge.setPrompt(null);
     }
     // bridge functions are stable callbacks from the lab.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -146,6 +195,7 @@ export function QuizPanel({
     () => () => {
       bridge.highlight(null, false);
       bridge.setPickHandler(null);
+      bridge.setPrompt(null);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
@@ -153,9 +203,22 @@ export function QuizPanel({
 
   const start = () => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
-    const next = buildRound(mode, pool, masteredInMode, createRng(seed), lang);
+    const rng = createRng(seed);
+    if (mode === 'label') {
+      const targets = buildLabelBoard(pool, masteredInMode, rng, lang);
+      if (targets.length < 2) return;
+      bridge.prepareView(quizSystem);
+      setReviewing(false);
+      setPhase({ kind: 'board', targets, mastered: new Set(masteredInMode), nonce: seed });
+      return;
+    }
+    const isReview = mode === 'review';
+    const next = isReview
+      ? buildReviewRound(queue.due.map((id) => STRUCTURE_BY_ID.get(id)!), structures, rng, lang, REVIEW_ROUND_LENGTH)
+      : buildRound(mode, pool, masteredInMode, rng, lang);
     if (next.length === 0) return;
-    bridge.prepareView(quizSystem);
+    if (!isReview) bridge.prepareView(quizSystem);
+    setReviewing(isReview);
     setRound(next);
     setAnswers([]);
     setResult(null);
@@ -166,6 +229,8 @@ export function QuizPanel({
     setPhase({ kind: 'done' });
     bridge.highlight(null, false);
     progress.completeRound();
+    // Review rounds only reschedule; points were counted when each structure was first mastered.
+    if (reviewing || mode === 'review' || mode === 'label') return;
     const newIds = newlyMastered(all, masteredInMode);
     const fresh = progress.addMastered(mode, newIds);
     const xp = roundXp(mode, fresh);
@@ -196,7 +261,7 @@ export function QuizPanel({
         </h2>
         <fieldset className="space-y-2">
           <legend className="mb-1 text-xs font-bold text-[#64748B]">{pick('نوع الاختبار', 'Quiz type')}</legend>
-          {QUIZ_MODES.map((m) => {
+          {PANEL_MODES.map((m) => {
             const info = MODE_INFO[m];
             const Icon = info.icon;
             return (
@@ -212,7 +277,19 @@ export function QuizPanel({
                 <span>
                   <span className="block font-semibold text-[#0A1630] dark:text-white">
                     {pick(info.ar, info.en)}{' '}
-                    <bdi dir="ltr" className="font-tabular text-xs text-[#64748B]">+{XP_PER_MASTERY[m]} XP</bdi>
+                    {m === 'review' ? (
+                      <span className="text-xs font-normal text-[#64748B]">
+                        {queue.due.length > 0 ? (
+                          <>
+                            {pick('مستحق الآن:', 'Due now:')} <bdi dir="ltr" className="font-tabular">{queue.due.length}</bdi>
+                          </>
+                        ) : (
+                          pick('ما في شي مستحق', 'Nothing due')
+                        )}
+                      </span>
+                    ) : (
+                      <bdi dir="ltr" className="font-tabular text-xs text-[#64748B]">+{XP_PER_MASTERY[m]} XP</bdi>
+                    )}
                   </span>
                   <span className="block text-xs leading-[1.8] text-[#64748B] dark:text-[#94A3B8]">{pick(info.hintAr, info.hintEn)}</span>
                 </span>
@@ -221,6 +298,7 @@ export function QuizPanel({
           })}
         </fieldset>
 
+        {mode !== 'review' && (
         <label className="block text-xs font-bold text-[#64748B]">
           {pick('الجهاز', 'System')}
           <select
@@ -238,7 +316,35 @@ export function QuizPanel({
             })}
           </select>
         </label>
+        )}
 
+        {mode === 'review' ? (
+          <p className="text-xs leading-[1.8] text-[#64748B] dark:text-[#94A3B8]">
+            {queue.due.length > 0
+              ? pick(
+                  'المراجعة بدون نقاط: هدفها تثبيت اللي غلطت فيه. كل إجابة صحيحة بتأجّل التركيب لفترة أطول، والغلط برجّعه لأول القائمة.',
+                  'Review gives no XP: it is there to fix mistakes. A correct answer pushes the structure further out; a miss brings it back.'
+                )
+              : queue.upcoming.length > 0
+                ? pick('ما في مراجعة مستحقة هلأ. أقرب مراجعة:', 'Nothing is due now. Next review:')
+                : pick(
+                    'لسا ما في أخطاء للمراجعة. التراكيب اللي بتغلط فيها بأي اختبار بتظهر هون.',
+                    'No mistakes to review yet. Structures you miss in any quiz show up here.'
+                  )}{' '}
+            {queue.due.length === 0 && queue.upcoming.length > 0 && (
+              <bdi dir="ltr" className="font-tabular font-semibold text-[#0A1630] dark:text-white">
+                {new Date(queue.upcoming[0].dueAt).toLocaleString(lang === 'ar' ? 'ar-JO' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })}
+              </bdi>
+            )}
+            {queue.upcoming.length > 0 && (
+              <>
+                <br />
+                {pick('مجدول لاحقاً:', 'Scheduled later:')}{' '}
+                <bdi dir="ltr" className="font-tabular">{queue.upcoming.length}</bdi>
+              </>
+            )}
+          </p>
+        ) : (
         <p className="text-xs leading-[1.8] text-[#64748B] dark:text-[#94A3B8]">
           {pick('أتقنت في هذا النوع:', 'Mastered in this mode:')}{' '}
           <bdi dir="ltr" className="font-tabular font-semibold text-[#0A1630] dark:text-white">
@@ -250,12 +356,39 @@ export function QuizPanel({
             'XP counts once per structure, the first time you answer it correctly. Repeating does not add XP.'
           )}
         </p>
+        )}
 
-        <button type="button" onClick={start} disabled={pool.length === 0} className={cn(btn, 'w-full bg-[#2F6BFF] text-white hover:bg-[#2459DB]')}>
+        <button
+          type="button"
+          onClick={start}
+          disabled={mode === 'review' ? queue.due.length === 0 : mode === 'label' ? pool.length < 2 : pool.length === 0}
+          className={cn(btn, 'w-full bg-[#2F6BFF] text-white hover:bg-[#2459DB]')}
+        >
           <Play className="h-4 w-4" aria-hidden="true" />
-          {pick(`ابدأ جولة من ${Math.min(ROUND_LENGTH, pool.length)} أسئلة`, `Start a ${Math.min(ROUND_LENGTH, pool.length)}-question round`)}
+          {mode === 'label'
+            ? pick('ابدأ لوحة تسمية', 'Start a labeling board')
+            : mode === 'review'
+              ? pick(
+                  `راجع ${Math.min(REVIEW_ROUND_LENGTH, queue.due.length)} تراكيب`,
+                  `Review ${Math.min(REVIEW_ROUND_LENGTH, queue.due.length)} structure(s)`
+                )
+              : pick(`ابدأ جولة من ${Math.min(ROUND_LENGTH, pool.length)} أسئلة`, `Start a ${Math.min(ROUND_LENGTH, pool.length)}-question round`)}
         </button>
       </section>
+    );
+  }
+
+  // ---------------------------------------------------------------- labeling board
+  if (phase.kind === 'board') {
+    return (
+      <LabelBoard
+        key={phase.nonce}
+        targets={phase.targets}
+        mastered={phase.mastered}
+        bridge={bridge}
+        onNewBoard={start}
+        onExit={() => setPhase({ kind: 'setup' })}
+      />
     );
   }
 
@@ -271,6 +404,12 @@ export function QuizPanel({
             {correct} / {answers.length}
           </bdi>
         </p>
+        {reviewing && (
+          <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
+            {pick('انحدّثت مواعيد المراجعة. باقي مستحق الآن:', 'Review times updated. Still due now:')}{' '}
+            <bdi dir="ltr" className="font-tabular font-semibold">{queue.due.length}</bdi>
+          </p>
+        )}
         {result && (
           <div className="space-y-1 text-sm text-[#475569] dark:text-[#CBD5E1]">
             <p>
@@ -305,7 +444,7 @@ export function QuizPanel({
         <div className="flex gap-2">
           <button type="button" onClick={start} className={cn(btn, 'flex-1 bg-[#2F6BFF] text-white hover:bg-[#2459DB]')}>
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            {pick('جولة جديدة', 'New round')}
+            {reviewing ? pick('راجع المزيد', 'Review more') : pick('جولة جديدة', 'New round')}
           </button>
           <button
             type="button"

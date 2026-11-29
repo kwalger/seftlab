@@ -1,13 +1,10 @@
-// Joins the generated source data (names + hierarchy from BodyParts3D) with the terms file
-// (Arabic / Latin from Wikidata, or from expert review) into typed structure records.
-// To add or correct an Arabic term, edit data/<system>.terms.json — see README.md.
+// Joins the catalog (FMA ids, English names and hierarchy in data/body.source.json) with the terms
+// file (Arabic / Latin from Wikidata, or from expert review) into typed structure records.
+// To add or correct an Arabic term, edit data/body.terms.json — see README.md.
 
-import skeletonSource from './data/skeleton.source.json';
-import skeletonTerms from './data/skeleton.terms.json';
-import cardiovascularSource from './data/cardiovascular.source.json';
-import cardiovascularTerms from './data/cardiovascular.terms.json';
-import musclesSource from './data/muscles.source.json';
-import musclesTerms from './data/muscles.terms.json';
+import bodySource from './data/body.source.json';
+import bodyTerms from './data/body.terms.json';
+import type { TermRecord } from './term-review';
 import type {
   AnatomyStructure,
   AnatomySystemId,
@@ -18,39 +15,31 @@ import type {
 } from './types';
 
 export const ANATOMY_SYSTEMS: AnatomySystemInfo[] = [
-  { id: 'skeleton', labelAr: 'الجهاز الهيكلي', labelEn: 'Skeletal system', color: '#E8DFCC', glb: '/anatomy/skeleton.glb', glbLite: '/anatomy/skeleton-lite.glb', sizeMb: 1.8 },
-  { id: 'muscles', labelAr: 'الجهاز العضلي', labelEn: 'Muscular system', color: '#C2564B', glb: '/anatomy/muscles.glb', glbLite: '/anatomy/muscles-lite.glb', sizeMb: 3 },
-  { id: 'cardiovascular', labelAr: 'الجهاز القلبي الوعائي', labelEn: 'Cardiovascular system', color: '#B3263A', glb: '/anatomy/cardiovascular.glb', glbLite: '/anatomy/cardiovascular-lite.glb', sizeMb: 3.2 },
-  { id: 'nervous', labelAr: 'الجهاز العصبي', labelEn: 'Nervous system', color: '#E6C34A', glb: null, glbLite: null, sizeMb: null },
-  { id: 'respiratory', labelAr: 'الجهاز التنفسي', labelEn: 'Respiratory system', color: '#E89AA8', glb: null, glbLite: null, sizeMb: null },
-  { id: 'digestive', labelAr: 'الجهاز الهضمي', labelEn: 'Digestive system', color: '#C98A5A', glb: null, glbLite: null, sizeMb: null },
-  { id: 'urogenital', labelAr: 'الجهاز البولي والتناسلي', labelEn: 'Urinary & reproductive', color: '#8E7CC3', glb: null, glbLite: null, sizeMb: null },
-  { id: 'skin', labelAr: 'الجلد', labelEn: 'Skin', color: '#D9B49A', glb: null, glbLite: null, sizeMb: null },
+  { id: 'skeleton', labelAr: 'الجهاز الهيكلي', labelEn: 'Skeletal system', color: '#E8DFCC', available: true },
+  { id: 'muscles', labelAr: 'الجهاز العضلي', labelEn: 'Muscular system', color: '#B8483F', available: true },
+  { id: 'cardiovascular', labelAr: 'الجهاز القلبي الوعائي', labelEn: 'Cardiovascular system', color: '#B3263A', available: true },
+  { id: 'respiratory', labelAr: 'الجهاز التنفسي', labelEn: 'Respiratory system', color: '#E89AA8', available: true },
+  { id: 'digestive', labelAr: 'الجهاز الهضمي', labelEn: 'Digestive system', color: '#C98A5A', available: true },
+  { id: 'urogenital', labelAr: 'الجهاز البولي', labelEn: 'Urinary system', color: '#8E7CC3', available: true },
+  { id: 'nervous', labelAr: 'الجهاز العصبي', labelEn: 'Nervous system', color: '#E6C34A', available: true },
+  { id: 'skin', labelAr: 'الجلد', labelEn: 'Skin', color: '#D9B49A', available: true },
 ];
 
 interface SourceRecord {
+  key: string;
   id: string;
-  meshName: string | null;
-  sourceFiles: string[];
   nameEn: string;
+  system: string;
   parentId: string | null;
-  sourceTree: string;
+  side: BodySide | null;
+  mesh: boolean;
+  idSource: string;
+  nameSource: string;
 }
 
 interface SourceFile {
-  system: string;
-  source: { dataset: string; license: string; licenseUrl: string };
+  source: { names: string; license: string; licenseUrl: string };
   structures: SourceRecord[];
-}
-
-interface TermRecord {
-  nameAr: string | null;
-  nameLatin: string | null;
-  descriptionAr: string | null;
-  descriptionEn: string | null;
-  wikidata: string | null;
-  arSource: string | null;
-  reviewStatus: string;
 }
 
 /** Wikidata sometimes adds a disambiguator, e.g. "فك سفلي (إنسان)". Drop it for display. */
@@ -83,7 +72,7 @@ export function deriveSidedArabic(parentAr: string, side: BodySide): string {
   return `${parentAr} ${definite ? `ال${adjective}` : adjective}`;
 }
 
-function buildSystem(system: AnatomySystemId, file: SourceFile, terms: Record<string, TermRecord>): AnatomyStructure[] {
+function build(file: SourceFile, terms: Record<string, TermRecord>): AnatomyStructure[] {
   const byId = new Map(file.structures.map((s) => [s.id, s]));
   const ancestorsOf = (id: string): SourceRecord[] => {
     const out: SourceRecord[] = [];
@@ -99,7 +88,7 @@ function buildSystem(system: AnatomySystemId, file: SourceFile, terms: Record<st
 
   return file.structures.map((s) => {
     const t = terms[s.id];
-    const side = sideFromEnglishName(s.nameEn);
+    const side = s.side ?? sideFromEnglishName(s.nameEn);
     let nameAr = cleanArabicLabel(t?.nameAr ?? null);
     let arSource: ArabicTermSource | null = nameAr ? ((t?.arSource as ArabicTermSource) ?? 'wikidata') : null;
     if (!nameAr && side && s.parentId) {
@@ -114,12 +103,12 @@ function buildSystem(system: AnatomySystemId, file: SourceFile, terms: Record<st
 
     return {
       id: s.id,
-      meshName: s.meshName,
-      sourceFiles: s.sourceFiles,
+      key: s.key,
+      meshName: s.mesh ? s.id : null,
       nameEn: s.nameEn,
       nameAr,
       nameLatin: t?.nameLatin ?? null,
-      system,
+      system: s.system as AnatomySystemId,
       parentId: s.parentId,
       descriptionEn: t?.descriptionEn ?? null,
       descriptionAr: t?.descriptionAr ?? null,
@@ -127,9 +116,10 @@ function buildSystem(system: AnatomySystemId, file: SourceFile, terms: Record<st
       tags: ancestorsOf(s.id).map((a) => a.nameEn),
       arSource,
       reviewStatus,
+      review: reviewStatus === 'expert_reviewed' && t?.reviewedBy ? { by: t.reviewedBy, at: t.reviewedAt ?? null } : null,
       source: {
-        dataset: file.source.dataset,
-        tree: s.sourceTree,
+        names: s.idSource,
+        nameDerived: s.nameSource === 'derived',
         license: file.source.license,
         licenseUrl: file.source.licenseUrl,
         wikidata: t?.wikidata ?? null,
@@ -138,19 +128,23 @@ function buildSystem(system: AnatomySystemId, file: SourceFile, terms: Record<st
   });
 }
 
-export const ANATOMY_STRUCTURES: AnatomyStructure[] = [
-  ...buildSystem('skeleton', skeletonSource as SourceFile, skeletonTerms as Record<string, TermRecord>),
-  ...buildSystem('cardiovascular', cardiovascularSource as SourceFile, cardiovascularTerms as Record<string, TermRecord>),
-  ...buildSystem('muscles', musclesSource as SourceFile, musclesTerms as Record<string, TermRecord>),
-];
+export const ANATOMY_STRUCTURES: AnatomyStructure[] = build(bodySource as SourceFile, bodyTerms as Record<string, TermRecord>);
 
 export const STRUCTURE_BY_ID = new Map(ANATOMY_STRUCTURES.map((s) => [s.id, s]));
 export const STRUCTURE_BY_MESH = new Map(
   ANATOMY_STRUCTURES.filter((s) => s.meshName).map((s) => [s.meshName as string, s])
 );
 
+const CHILDREN = new Map<string, AnatomyStructure[]>();
+for (const s of ANATOMY_STRUCTURES) {
+  if (!s.parentId) continue;
+  const list = CHILDREN.get(s.parentId) ?? [];
+  list.push(s);
+  CHILDREN.set(s.parentId, list);
+}
+
 export function childrenOf(id: string): AnatomyStructure[] {
-  return ANATOMY_STRUCTURES.filter((s) => s.parentId === id);
+  return CHILDREN.get(id) ?? [];
 }
 
 /** Every structure that has a mesh at or under `id` (the structure itself included). */
