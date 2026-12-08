@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { CycleSimLab } from '@/components/labs/cycle-sim/cycle-sim-lab';
+import { Acc1Course } from '@/components/labs/acc1/acc1-course';
 
 export function AccountingLabHub() {
-  return <CycleSimLab />;
+  return <Acc1Course />;
 }
