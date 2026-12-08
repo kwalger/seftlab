@@ -229,14 +229,6 @@ export function Footer() {
                   {pick('عن المنصة والمؤسس', 'About & Founder')}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/seo"
-                  className="inline-flex min-h-[36px] items-center font-medium text-[#8BB2FF] transition-colors hover:text-[#2F6BFF]"
-                >
-                  {pick('صفحة تصدر البحث (SEO)', 'SEO Index')}
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
@@ -263,12 +255,6 @@ export function Footer() {
             </Link>
             <Link href="/disclaimer" className="hover:text-[#FAFBFC]">
               {pick('إخلاء المسؤولية', 'Disclaimer')}
-            </Link>
-            <Link href="/seo" className="font-medium text-[#8BB2FF] hover:text-[#FAFBFC]">
-              {pick('مركز SEO', 'SEO')}
-            </Link>
-            <Link href="/sitemap.xml" className="font-tabular hover:text-[#FAFBFC]">
-              sitemap.xml
             </Link>
           </div>
         </div>

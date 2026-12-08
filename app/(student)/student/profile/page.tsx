@@ -117,6 +117,8 @@ export default function StudentProfileEditorPage() {
       university: values.university,
       organizationOrUniversity: values.university,
       major: values.major,
+      // the student confirmed university/major themselves (used by the university ranking)
+      profileCompletedAt: new Date().toISOString(),
       graduationYear: values.graduationYear,
       city: values.city,
       bio: values.bio,

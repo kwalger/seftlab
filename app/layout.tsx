@@ -9,6 +9,7 @@ import { LocaleSyncToaster } from '@/components/providers/locale-sync';
 import { SmoothScrollProvider } from '@/components/shared/smooth-scroll-provider';
 import { PageTransition } from '@/components/shared/page-transition';
 import { FirebaseAuthSync } from '@/components/providers/firebase-auth-sync';
+import { ProfileCompletionGate } from '@/components/providers/profile-completion-gate';
 import { getRootJsonLd, safeJsonLdStringify } from '@/lib/seo/json-ld';
 import './globals.css';
 
@@ -146,6 +147,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(rootJsonLd) }}
         />
         <FirebaseAuthSync />
+        <ProfileCompletionGate />
         <PWARuntimeManager />
         <SmoothScrollProvider>
           <OfflineIndicator />

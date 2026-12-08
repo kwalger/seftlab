@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ALNOOR_CASE } from '@/lib/labs/cycle-sim/case-alnoor';
+import { generateCycleCase, newCaseSeed } from '@/lib/labs/cycle-sim/case-generator';
 import { formatJod, parseAmountToFils } from '@/lib/labs/cycle-sim/accounts';
 import {
   ETHICS_POINTS,
@@ -35,7 +36,14 @@ import { EntryBuilder } from './entry-builder';
 import { BooksPanel } from './books-panel';
 import { AchievementCardDialog } from '@/components/achievements/achievement-card-dialog';
 
-const CASE = ALNOOR_CASE;
+/** Every generated round has the same task ids/kinds and questions as the original case. */
+const SHAPE = ALNOOR_CASE;
+
+/** The case for the current round, derived from the persisted seed. */
+function useCycleCase() {
+  const seed = useCycleSimStore((s) => s.seed);
+  return useMemo(() => generateCycleCase(seed), [seed]);
+}
 const EMPTY: TaskProgress = { wrong: 0, hintLevel: 0, revealed: false, done: false };
 
 type Step =
@@ -45,7 +53,7 @@ type Step =
   | { kind: 'result' };
 
 const STEPS: Step[] = [
-  ...CASE.tasks.map((_, i) => ({ kind: 'task' as const, taskIndex: i })),
+  ...SHAPE.tasks.map((_, i) => ({ kind: 'task' as const, taskIndex: i })),
   { kind: 'statements' },
   { kind: 'ethics' },
   { kind: 'result' },
@@ -60,7 +68,7 @@ const PHASES = [
 ] as const;
 
 function phaseOf(step: Step): (typeof PHASES)[number]['id'] {
-  if (step.kind === 'task') return CASE.tasks[step.taskIndex].kind;
+  if (step.kind === 'task') return SHAPE.tasks[step.taskIndex].kind;
   return step.kind;
 }
 
@@ -68,14 +76,15 @@ function isStepDoneIn(
   st: Pick<ReturnType<typeof useCycleSimStore.getState>, 'tasks' | 'statements' | 'ethics'>,
   step: Step
 ) {
-  if (step.kind === 'task') return Boolean(st.tasks[CASE.tasks[step.taskIndex].id]?.done);
-  if (step.kind === 'statements') return CASE.statementQuestions.every((q) => st.statements[q.id]?.done);
+  if (step.kind === 'task') return Boolean(st.tasks[SHAPE.tasks[step.taskIndex].id]?.done);
+  if (step.kind === 'statements') return SHAPE.statementQuestions.every((q) => st.statements[q.id]?.done);
   if (step.kind === 'ethics') return st.ethics.done;
   return false;
 }
 
 export function CycleSimLab() {
   const store = useCycleSimStore();
+  const CASE = useCycleCase();
   const awardLabXp = useAppStore((s) => s.awardLabXp);
   const [hydrated, setHydrated] = useState(false);
   const [started, setStarted] = useState(false);
@@ -88,7 +97,13 @@ export function CycleSimLab() {
     const api = useCycleSimStore.persist;
     const finish = () => {
       const st = useCycleSimStore.getState();
-      if (st.caseId !== CASE.id) st.reset(CASE.id);
+      // first visit: a fresh random round; older saved progress keeps its own case
+      if (!st.caseId) {
+        const seed = newCaseSeed();
+        st.startCase(seed, generateCycleCase(seed).id);
+      } else if (st.caseId !== generateCycleCase(st.seed).id) {
+        st.startCase(st.seed, generateCycleCase(st.seed).id);
+      }
       const fresh = useCycleSimStore.getState();
       const open = STEPS.findIndex((s) => !isStepDoneIn(fresh, s));
       setCursor(open === -1 ? STEPS.length - 1 : open);
@@ -103,7 +118,7 @@ export function CycleSimLab() {
 
   const posted = useMemo(
     () => CASE.tasks.filter((t) => store.tasks[t.id]?.done).map(toPosted),
-    [store.tasks]
+    [store.tasks, CASE]
   );
   const ledger = useMemo(() => buildLedger(posted), [posted]);
   const statements = useMemo(() => buildStatements(ledger), [ledger]);
@@ -122,36 +137,38 @@ export function CycleSimLab() {
       s += store.ethics.picks.length <= 1 ? ETHICS_POINTS.correctFirst : ETHICS_POINTS.correctLater;
     }
     return s;
-  }, [store.tasks, store.statements, store.ethics]);
+  }, [store.tasks, store.statements, store.ethics, CASE]);
   const max = maxScore(CASE);
 
   const step = STEPS[Math.min(cursor, STEPS.length - 1)];
   const currentPhase = phaseOf(step);
   const doneSteps = STEPS.slice(0, -1).filter(isStepDone).length;
 
-  // award XP and save to the profile once, when the result screen is first reached
+  // XP and the profile/university record come from the first completed round only;
+  // later rounds (new numbers) are practice.
+  const isScoredRound = !store.completedCaseId || store.completedCaseId === CASE.id;
   useEffect(() => {
     if (!hydrated || step.kind !== 'result' || completionRan.current) return;
     completionRan.current = true;
-    const xp = xpForScore(score, max);
     const firstTime = !store.completedAt;
+    const xp = firstTime ? xpForScore(score, max) : store.xpAwarded;
     if (firstTime) {
       store.markCompleted(xp);
       awardLabXp('accounting', xp, `أكمل الدورة المحاسبية الكاملة: ${CASE.companyAr}`);
     }
-    if (!store.savedToProfile) {
+    if (!store.savedToProfile && (firstTime || store.completedCaseId === CASE.id)) {
       saveCycleResultToProfile({
         caseId: CASE.id,
         caseTitleAr: CASE.companyAr,
         score,
         maxScore: max,
-        xp: firstTime ? xp : store.xpAwarded,
+        xp,
       }).then((outcome) => {
         setSaveOutcome(outcome);
         if (outcome === 'saved' || outcome === 'already_saved') store.markSaved();
       });
     }
-  }, [hydrated, step.kind, score, max, store, awardLabXp]);
+  }, [hydrated, step.kind, score, max, store, awardLabXp, CASE]);
 
   if (!hydrated) {
     return (
@@ -247,15 +264,17 @@ export function CycleSimLab() {
             <ResultStage
               score={score}
               max={max}
-              xp={store.xpAwarded || xpForScore(score, max)}
+              xp={isScoredRound ? store.xpAwarded || xpForScore(score, max) : 0}
               saveOutcome={saveOutcome ?? (store.savedToProfile ? 'already_saved' : null)}
               completedAt={store.completedAt}
+              practiceOnly={!isScoredRound}
               onRestart={() => {
-                if (window.confirm('إعادة المحاكاة من البداية؟ لن تُحتسب نقاط خبرة جديدة لنفس الحالة.')) {
-                  store.reset(CASE.id);
-                  completionRan.current = false;
-                  setCursor(0);
-                }
+                const seed = newCaseSeed();
+                store.startCase(seed, generateCycleCase(seed).id);
+                completionRan.current = false;
+                setSaveOutcome(null);
+                setCursor(0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
           )}
@@ -278,6 +297,7 @@ export function CycleSimLab() {
 // --------------------------------------------------------------- intro
 
 function Intro({ onStart }: { onStart: () => void }) {
+  const CASE = useCycleCase();
   const steps = [
     ['سجّل 11 عملية من مستنداتها', 'فواتير وسندات قبض وصرف حقيقية الشكل، بقيود بسيطة ومركّبة.'],
     ['أعدّ 5 قيود تسوية', 'مدفوعات مقدماً، لوازم، إهلاك وفق IAS 16، إيراد مقبوض مقدماً وفق IFRS 15، ومصروفات مستحقة.'],
@@ -312,7 +332,7 @@ function Intro({ onStart }: { onStart: () => void }) {
       <div className="mt-6 rounded-[16px] bg-[#F8FAFC] p-4 text-xs leading-[1.9] text-[#475569] dark:bg-[#070D1F] dark:text-[#CBD5E1]">
         <p className="font-bold text-[#0A1630] dark:text-white">كيف تُحسب النقاط؟</p>
         <p>
-          10 نقاط للقيد الصحيح من أول محاولة، و7 ثم 5 ثم 3 بعد المحاولات الخاطئة، وكل تلميح ينقص نقطة. بعد 3 محاولات يمكنك عرض الحل (نقطة واحدة). عند الإكمال تُضاف حتى 150 نقطة خبرة إلى مختبر المحاسبة في بروفايلك.
+          10 نقاط للقيد الصحيح من أول محاولة، و7 ثم 5 ثم 3 بعد المحاولات الخاطئة، وكل تلميح ينقص نقطة. بعد 3 محاولات يمكنك عرض الحل (نقطة واحدة). عند أول إكمال تُضاف حتى 150 نقطة خبرة لبروفايلك ونقاط لجامعتك. كل جولة جديدة بتجيب شركة وأرقام جديدة للتدريب.
         </p>
       </div>
 
@@ -337,6 +357,7 @@ function StatementsStage({
   onNext: () => void;
 }) {
   const store = useCycleSimStore();
+  const CASE = useCycleCase();
   const [inputs, setInputs] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const allDone = CASE.statementQuestions.every((q) => store.statements[q.id]?.done);
@@ -440,6 +461,7 @@ function StatementsStage({
 
 function EthicsStage({ onNext }: { onNext: () => void }) {
   const store = useCycleSimStore();
+  const CASE = useCycleCase();
   const e = CASE.ethics;
   return (
     <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-4 sm:p-5 dark:border-[#1E325C] dark:bg-[#0A1630]">
@@ -514,6 +536,7 @@ function ResultStage({
   xp,
   saveOutcome,
   completedAt,
+  practiceOnly,
   onRestart,
 }: {
   score: number;
@@ -521,12 +544,15 @@ function ResultStage({
   xp: number;
   saveOutcome: SaveOutcome | null;
   completedAt: string | null;
+  /** a later round with new numbers: no XP, no profile write, no card */
+  practiceOnly: boolean;
   onRestart: () => void;
 }) {
+  const CASE = useCycleCase();
   const pct = Math.round((score / max) * 100);
   const username = useAppStore((s) => s.currentStudent.username);
   const [cardOpen, setCardOpen] = useState(false);
-  const verified = saveOutcome === 'saved' || saveOutcome === 'already_saved';
+  const verified = !practiceOnly && (saveOutcome === 'saved' || saveOutcome === 'already_saved');
   return (
     <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 text-center sm:p-8 dark:border-[#1E325C] dark:bg-[#0A1630]">
       <Award className="mx-auto h-10 w-10 text-[#2F6BFF]" aria-hidden="true" />
@@ -548,6 +574,14 @@ function ResultStage({
         </div>
       </div>
 
+      {practiceOnly ? (
+        <p
+          role="status"
+          className="mx-auto mt-5 max-w-md rounded-[12px] bg-[#F1F5F9] px-4 py-2.5 text-xs font-semibold text-[#475569] dark:bg-[#070D1F] dark:text-[#CBD5E1]"
+        >
+          جولة تدريبية بأرقام جديدة. نقاط الخبرة وترتيب الجامعة بينحسبوا من أول إكمال فقط.
+        </p>
+      ) : (
       <p
         role="status"
         className={cn(
@@ -565,6 +599,7 @@ function ResultStage({
         {saveOutcome === 'signed_out' && 'سجّل الدخول ثم افتح المحاكاة مرة أخرى لحفظ النتيجة في بروفايلك.'}
         {saveOutcome === 'error' && 'تعذّر الحفظ الآن. افتح المحاكاة لاحقاً وسنحاول الحفظ من جديد.'}
       </p>
+      )}
 
       {verified && (
         <div className="mx-auto mt-6 max-w-md rounded-[18px] border border-[#2F6BFF]/25 bg-[#EEF4FF] p-4 dark:bg-[#0F1E3E]">
@@ -620,7 +655,7 @@ function ResultStage({
           className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] px-5 text-sm font-semibold text-[#475569] hover:bg-[#F1F5F9] dark:border-[#1E325C] dark:text-[#CBD5E1]"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          إعادة المحاكاة
+          جولة جديدة بأرقام جديدة
         </button>
       </div>
     </section>

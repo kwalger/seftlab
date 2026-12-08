@@ -13,13 +13,17 @@ export interface TaskProgress {
 }
 
 export interface CycleSimState {
+  /** seed of the current generated round (0 = the original Al-Noor case) */
+  seed: number;
   caseId: string;
   tasks: Record<string, TaskProgress>;
   statements: Record<string, TaskProgress>;
   ethics: { picks: string[]; done: boolean };
+  /** first ever successful completion; XP and university points come from this run only */
   completedAt: string | null;
+  completedCaseId: string | null;
   xpAwarded: number;
-  /** id of the saved run on the profile, set once the result is written */
+  /** the first completion was written to the Firestore profile */
   savedToProfile: boolean;
 
   recordTaskAttempt: (taskId: string, correct: boolean) => void;
@@ -30,7 +34,8 @@ export interface CycleSimState {
   pickEthics: (optionId: string, correct: boolean) => void;
   markCompleted: (xp: number) => void;
   markSaved: () => void;
-  reset: (caseId: string) => void;
+  /** start a round for `seed` (clears this round's answers, keeps the first-completion record) */
+  startCase: (seed: number, caseId: string) => void;
 }
 
 const empty = (): TaskProgress => ({ wrong: 0, hintLevel: 0, revealed: false, done: false });
@@ -38,11 +43,13 @@ const empty = (): TaskProgress => ({ wrong: 0, hintLevel: 0, revealed: false, do
 export const useCycleSimStore = create<CycleSimState>()(
   persist(
     (set) => ({
+      seed: 0,
       caseId: '',
       tasks: {},
       statements: {},
       ethics: { picks: [], done: false },
       completedAt: null,
+      completedCaseId: null,
       xpAwarded: 0,
       savedToProfile: false,
 
@@ -100,31 +107,37 @@ export const useCycleSimStore = create<CycleSimState>()(
         }),
 
       markCompleted: (xp) =>
-        set((s) => (s.completedAt ? s : { completedAt: new Date().toISOString(), xpAwarded: xp })),
+        set((s) =>
+          s.completedAt ? s : { completedAt: new Date().toISOString(), completedCaseId: s.caseId, xpAwarded: xp }
+        ),
 
       markSaved: () => set({ savedToProfile: true }),
 
-      reset: (caseId) =>
+      startCase: (seed, caseId) =>
         set((s) => ({
+          seed,
           caseId,
           tasks: {},
           statements: {},
           ethics: { picks: [], done: false },
-          // keep completion/xp history so XP is never awarded twice for the same case
-          completedAt: s.caseId === caseId ? s.completedAt : null,
-          xpAwarded: s.caseId === caseId ? s.xpAwarded : 0,
-          savedToProfile: s.caseId === caseId ? s.savedToProfile : false,
+          // completion/xp history is kept so XP is never awarded twice
+          completedAt: s.completedAt,
+          completedCaseId: s.completedCaseId ?? (s.completedAt ? s.caseId : null),
+          xpAwarded: s.xpAwarded,
+          savedToProfile: s.savedToProfile,
         })),
     }),
     {
       name: 'seft-cycle-sim-v1',
       storage: ssrSafeLocalStorage,
       partialize: (s) => ({
+        seed: s.seed,
         caseId: s.caseId,
         tasks: s.tasks,
         statements: s.statements,
         ethics: s.ethics,
         completedAt: s.completedAt,
+        completedCaseId: s.completedCaseId,
         xpAwarded: s.xpAwarded,
         savedToProfile: s.savedToProfile,
       }),

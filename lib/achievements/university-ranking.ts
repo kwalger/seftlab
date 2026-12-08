@@ -12,6 +12,8 @@ export interface RankableUser {
   university?: unknown;
   organizationOrUniversity?: unknown;
   role?: unknown;
+  /** set when the student confirmed name/university/major themselves */
+  profileCompletedAt?: unknown;
   labProgress?: {
     accountingCycle?: Record<string, { xp?: unknown } | undefined>;
     anatomy?: { mastered?: Record<string, Record<string, unknown> | undefined> };
@@ -63,6 +65,8 @@ export function rankUniversities(users: RankableUser[]): UniversityRow[] {
   const byName = new Map<string, { display: string; points: number; completions: number; students: number }>();
   for (const u of users) {
     if (typeof u.role === 'string' && u.role && u.role.toLowerCase() !== 'student') continue;
+    // sign-in alone fills a default university, so only count universities the student confirmed
+    if (!u.profileCompletedAt) continue;
     const display = typeof u.university === 'string' && u.university.trim() ? u.university : u.organizationOrUniversity;
     const key = normalizeUniversity(display);
     if (!key) continue;

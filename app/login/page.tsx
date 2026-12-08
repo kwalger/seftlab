@@ -423,8 +423,8 @@ export default function LoginPage() {
           </h1>
           <p className="mt-1.5 text-sm text-[#526077] dark:text-[#94A3B8]">
             {pick(
-              'أدخل بريدك أو سجّل بواسطة Google للانتقال تلقائياً إلى لوحتك المخصصة.',
-              'Enter your email or continue with Google to jump directly into your workspace.'
+              'سجّل بضغطة وحدة بحساب Google، أو استخدم بريدك الإلكتروني.',
+              'One tap with Google, or use your email.'
             )}
           </p>
         </div>
@@ -436,6 +436,45 @@ export default function LoginPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => handleGoogleSignIn(false)}
+            disabled={loading || googleLoading}
+            className="w-full gap-3 border-2 border-[#2F6BFF] bg-white min-h-[54px] text-base font-bold text-[#0A1630] shadow-sm hover:bg-[#EEF4FF] dark:bg-[#070D1F] dark:text-white dark:hover:bg-[#0F1E3E]"
+          >
+            <GoogleIcon />
+            <span>
+              {googleLoading
+                ? pick('جارٍ الاتصال بـ Google...', 'Connecting to Google...')
+                : pick('الدخول بواسطة Google', 'Continue with Google')}
+            </span>
+          </Button>
+
+          {(isStandalone || showRedirectFallback) && (
+            <button
+              type="button"
+              onClick={() => handleGoogleSignIn(true)}
+              disabled={loading || googleLoading}
+              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[#E3E8F0] bg-[#F8FAFC] px-3 text-xs font-medium text-[#2F6BFF] transition-colors hover:border-[#2F6BFF] dark:border-[#1E325C] dark:bg-[#070D1F]"
+            >
+              <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
+              <span>
+                {pick(
+                  'الدخول عبر إعادة التوجيه المباشر (مناسب للتطبيق المثبّت)',
+                  'Sign in via Direct Redirect (Recommended for Installed App)'
+                )}
+              </span>
+            </button>
+          )}
+          <div className="relative my-4 flex items-center justify-center">
+            <span className="w-full border-t border-[#E2E8F0] dark:border-[#1E325C]" />
+            <span className="absolute bg-white px-3 text-xs font-semibold text-[#64748B] dark:bg-[#0A1630] dark:text-[#94A3B8]">
+              {pick('أو بالبريد الإلكتروني', 'or with email')}
+            </span>
+          </div>
+
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[#0A1630] dark:text-[#FAFBFC]">
               {pick('البريد الإلكتروني', 'Email Address')}
@@ -480,8 +519,9 @@ export default function LoginPage() {
           <Button
             type="submit"
             size="lg"
+            variant="secondary"
             disabled={loading || googleLoading}
-            className="w-full gap-2 font-bold shadow-xs min-h-[48px] text-base"
+            className="w-full gap-2 font-bold min-h-[48px] text-base"
           >
             <LogIn className="h-4 w-4 stroke-[1.5]" />
             <span>
@@ -491,45 +531,6 @@ export default function LoginPage() {
             </span>
           </Button>
 
-          <div className="relative my-4 flex items-center justify-center">
-            <span className="w-full border-t border-[#E2E8F0] dark:border-[#1E325C]" />
-            <span className="absolute bg-white px-3 text-xs font-semibold text-[#64748B] dark:bg-[#0A1630] dark:text-[#94A3B8]">
-              {pick('أو', 'OR')}
-            </span>
-          </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={() => handleGoogleSignIn(false)}
-            disabled={loading || googleLoading}
-            className="w-full gap-3 border-2 border-[#CBD5E1] bg-white min-h-[48px] text-sm font-bold text-[#0A1630] shadow-sm hover:bg-[#F8FAFC] dark:border-[#1E325C] dark:bg-[#070D1F] dark:text-white dark:hover:bg-[#0F1E3E]"
-          >
-            <GoogleIcon />
-            <span>
-              {googleLoading
-                ? pick('جارٍ الاتصال بـ Google...', 'Connecting to Google...')
-                : pick('الدخول بواسطة Google', 'Continue with Google')}
-            </span>
-          </Button>
-
-          {(isStandalone || showRedirectFallback) && (
-            <button
-              type="button"
-              onClick={() => handleGoogleSignIn(true)}
-              disabled={loading || googleLoading}
-              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[#E3E8F0] bg-[#F8FAFC] px-3 text-xs font-medium text-[#2F6BFF] transition-colors hover:border-[#2F6BFF] dark:border-[#1E325C] dark:bg-[#070D1F]"
-            >
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
-              <span>
-                {pick(
-                  'الدخول عبر إعادة التوجيه المباشر (مناسب للتطبيق المثبّت)',
-                  'Sign in via Direct Redirect (Recommended for Installed App)'
-                )}
-              </span>
-            </button>
-          )}
         </form>
 
         <p className="mt-6 text-center text-xs text-[#526077] dark:text-[#94A3B8]">

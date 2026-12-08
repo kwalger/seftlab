@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { getPythonRunner, lastTracebackLine } from '@/lib/labs/python-runner';
 import Link from 'next/link';
 import {
   Terminal,
@@ -29,15 +30,6 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-
-declare global {
-  interface Window {
-    loadPyodide?: (config: { indexURL: string }) => Promise<{
-      runPythonAsync: (code: string) => Promise<unknown>;
-      setStdout: (options: { batched: (msg: string) => void }) => void;
-    }>;
-  }
-}
 
 const CODE_SYMBOLS: { label: string; value: string }[] = [
   { label: 'Tab', value: '    ' },
@@ -76,10 +68,12 @@ export default function PythonLabPage() {
   const [terminalDrawerOpen, setTerminalDrawerOpen] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const pyodideRef = useRef<{
-    runPythonAsync: (code: string) => Promise<unknown>;
-    setStdout: (options: { batched: (msg: string) => void }) => void;
-  } | null>(null);
+
+  // Python runs in a Web Worker that is only downloaded when the student starts coding
+  useEffect(
+    () => getPythonRunner().onStatus((s) => setPyodideStatus(s === 'unavailable' ? 'fallback' : s)),
+    []
+  );
 
   const pythonXp = currentStudent.labXp.python || 0;
   const skillInfo = calculateSkillLevelFromXp(pythonXp);
@@ -111,48 +105,6 @@ export default function PythonLabPage() {
     });
   };
 
-  const ensurePyodideLoaded = async () => {
-    if (pyodideRef.current) return pyodideRef.current;
-    if (typeof window === 'undefined') return null;
-
-    try {
-      setPyodideStatus('loading');
-      if (!window.loadPyodide) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src =
-            'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
-          script.async = true;
-          const timeout = setTimeout(
-            () => reject(new Error('Pyodide CDN timeout')),
-            2500
-          );
-          script.onload = () => {
-            clearTimeout(timeout);
-            resolve();
-          };
-          script.onerror = () => {
-            clearTimeout(timeout);
-            reject(new Error('Failed to load Pyodide script'));
-          };
-          document.head.appendChild(script);
-        });
-      }
-
-      if (window.loadPyodide) {
-        const instance = await window.loadPyodide({
-          indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/',
-        });
-        pyodideRef.current = instance;
-        setPyodideStatus('ready');
-        return instance;
-      }
-    } catch {
-      setPyodideStatus('fallback');
-    }
-    return null;
-  };
-
   const handleRunCode = async () => {
     triggerHaptic('tap');
     setIsRunning(true);
@@ -162,25 +114,23 @@ export default function PythonLabPage() {
     let passed = false;
     let feedbackMsg = '';
 
-    const pyodide = await ensurePyodideLoaded();
+    const result = await getPythonRunner().run(code);
 
-    if (pyodide) {
-      try {
-        const lines: string[] = [];
-        pyodide.setStdout({
-          batched: (msg: string) => lines.push(msg),
-        });
-        await pyodide.runPythonAsync(code);
-        finalStdout = lines.join('\n').trim();
-        passed = finalStdout.includes(selectedEx.expectedOutputSubstring);
-        feedbackMsg = passed
-          ? 'تم تنفيذ الكود عبر Pyodide واجتياز الاختبار التلقائي بنجاح!'
-          : `الناتج الفعلي (${finalStdout || 'فارغ'}) لا يطابق الناتج المتوقع (${selectedEx.expectedOutputSubstring}).`;
-      } catch (err) {
-        finalStdout = String(err);
-        passed = false;
-        feedbackMsg = 'حدث خطأ برمجي أثناء التنفيذ. راجع الصياغة وحاول مجدداً.';
-      }
+    if (result?.timedOut) {
+      finalStdout = '';
+      passed = false;
+      feedbackMsg =
+        'الكود أخذ وقت أطول من 8 ثوانٍ فأوقفناه. غالباً في حلقة while ما بتنتهي؛ تأكد إن الشرط بيصير False بالآخر.';
+    } else if (result) {
+      finalStdout = result.ok
+        ? result.stdout.trim()
+        : [result.stdout.trim(), lastTracebackLine(result.error)].filter(Boolean).join('\n');
+      passed = result.ok && finalStdout.includes(selectedEx.expectedOutputSubstring);
+      feedbackMsg = !result.ok
+        ? `خطأ في التنفيذ: ${lastTracebackLine(result.error)}. راجع السطر المذكور وحاول مجدداً.`
+        : passed
+        ? 'تم تنفيذ الكود ببايثون حقيقي (Pyodide) واجتياز الاختبار التلقائي بنجاح!'
+        : `الناتج الفعلي (${finalStdout || 'فارغ'}) لا يطابق الناتج المتوقع (${selectedEx.expectedOutputSubstring}).`;
     } else {
       const fallbackRes = evaluatePythonCodeFallback(code, selectedEx);
       finalStdout = fallbackRes.stdout;
@@ -344,10 +294,12 @@ export default function PythonLabPage() {
               <span className="inline-flex items-center gap-1.5 text-xs text-[#526077] dark:text-[#94A3B8]">
                 <Cpu className="h-4 w-4 text-[#2F6BFF]" />
                 {pyodideStatus === 'loading'
-                  ? 'جاري تحميل Pyodide...'
+                  ? 'جاري تحميل بايثون (أول مرة بس)...'
                   : pyodideStatus === 'ready'
-                  ? 'مفسر Pyodide نشط'
-                  : 'مفسر بايثون جاهز'}
+                  ? 'بايثون حقيقي جاهز على جهازك'
+                  : pyodideStatus === 'fallback'
+                  ? 'وضع المحاكاة (ما قدرنا نحمّل بايثون)'
+                  : 'بايثون حقيقي يعمل على جهازك'}
               </span>
             </div>
 
@@ -417,6 +369,7 @@ export default function PythonLabPage() {
             <div dir="ltr" className="p-3.5 sm:p-4">
               <textarea
                 ref={textareaRef}
+                onFocus={() => void getPythonRunner().warm()}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 rows={8}

@@ -17,7 +17,7 @@ export type SaveOutcome = 'saved' | 'already_saved' | 'signed_out' | 'error';
  * Write a completed practice set to the signed-in student's Firestore profile,
  * which is what the public profile page reads (labXp, totalXp, topAchievements).
  * Uses increment() so a stale local XP value never overwrites the stored one,
- * and records the run under labProgress so the same case is counted once.
+ * and records the run under labProgress; only the first completed round is counted.
  */
 export async function saveCycleResultToProfile(result: CycleResult): Promise<SaveOutcome> {
   const user = auth?.currentUser;
@@ -29,7 +29,9 @@ export async function saveCycleResultToProfile(result: CycleResult): Promise<Sav
     const data = (snap.exists() ? snap.data() : {}) as {
       labProgress?: { accountingCycle?: Record<string, unknown> };
     };
-    if (data.labProgress?.accountingCycle?.[result.caseId]) {
+    // XP and university points come from the first completed round only;
+    // later rounds use new numbers for practice and are not counted again.
+    if (data.labProgress?.accountingCycle && Object.keys(data.labProgress.accountingCycle).length > 0) {
       return 'already_saved';
     }
 

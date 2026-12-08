@@ -21,6 +21,13 @@ import { LabId } from '@/types';
 import { useI18n } from '@/lib/i18n';
 import { UniversityRankingBoard } from '@/components/achievements/university-ranking-board';
 
+/**
+ * The student list below uses illustrative sample profiles. It stays hidden
+ * until the platform has enough real students; the university ranking above
+ * is built from real, verified lab results only.
+ */
+const SHOW_DEMO_STUDENTS = false;
+
 const LAB_TITLES_EN: Record<LabId, string> = {
   accounting: 'Financial Accounting Lab',
   marketing: 'Digital Marketing Lab',
@@ -101,8 +108,8 @@ export default function LeaderboardPage() {
         <div>
           <span className="font-tabular text-xs font-medium tracking-widest text-[#2F6BFF] uppercase">
             {pick(
-              'PERFORMANCE INDEX PREVIEW · نموذج عرض وتصنيف',
-              'PERFORMANCE INDEX PREVIEW · SKILL RANKING DEMO'
+              'LIVE RANKING · ترتيب مباشر',
+              'LIVE RANKING · VERIFIED RESULTS'
             )}
           </span>
           <h1
@@ -110,14 +117,14 @@ export default function LeaderboardPage() {
             style={{ fontSize: 'clamp(28px, 4vw, 52px)', lineHeight: 1.15 }}
           >
             {pick(
-              'نموذج ترتيب المهارات حسب الخبرة العملية.',
-              'Practical Skills Index by Verified Output XP.'
+              'المتصدرون: الجامعات الأكثر إنجازاً عملياً.',
+              'Leaderboard: universities by practical results.'
             )}
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#526077] sm:text-base dark:text-[#94A3B8]">
             {pick(
-              'واجهة توضيحية تبين كيفية احتساب نقاط الخبرة والأوسمة وتصنيف الإنجاز في المختبرات الأربعة.',
-              'An illustrative interface showing how practical experience points, badges, and mastery rank across the four interactive labs.'
+              'كل مختبر بيخلّصه طالب بنجاح بيضيف نقاط لجامعته. الترتيب محسوب من نتائج حقيقية محفوظة فقط.',
+              'Every lab a student completes adds points to their university, computed from real saved results only.'
             )}
           </p>
         </div>
@@ -132,6 +139,8 @@ export default function LeaderboardPage() {
 
       <UniversityRankingBoard />
 
+      {SHOW_DEMO_STUDENTS && (
+        <>
       {/* Transparency Notice Banner */}
       <div
         role="note"
@@ -584,6 +593,8 @@ export default function LeaderboardPage() {
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }
