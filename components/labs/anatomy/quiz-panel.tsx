@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Crosshair, History, ListChecks, Keyboard as KeyboardIcon, Play, RotateCcw, Tag, XCircle } from 'lucide-react';
+import { CheckCircle2, Crosshair, History, ListChecks, Keyboard as KeyboardIcon, Play, RotateCcw, Tag, Trophy, XCircle } from 'lucide-react';
+import { AchievementCardDialog } from '@/components/achievements/achievement-card-dialog';
 import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/use-app-store';
@@ -124,6 +125,7 @@ export function QuizPanel({
   const [typed, setTyped] = useState('');
   const [result, setResult] = useState<{ fresh: number; xp: number; save: AnatomySaveOutcome | 'saving' } | null>(null);
   const typedRef = useRef<HTMLInputElement>(null);
+  const [cardOpen, setCardOpen] = useState(false);
 
   const quizSystem = availableSystems.includes(system) ? system : availableSystems[0] ?? 'skeleton';
   const pool = useMemo(() => quizPool(structures.filter((s) => s.system === quizSystem)), [structures, quizSystem]);
@@ -427,6 +429,34 @@ export function QuizPanel({
               {result.save === 'signed_out' && pick('سجّل الدخول عشان تنحفظ النقاط في ملفك الشخصي.', 'Sign in to save XP to your profile.')}
               {result.save === 'error' && pick('تعذّر الحفظ في ملفك الآن، والتقدّم محفوظ على هذا الجهاز.', 'Could not save to your profile; progress is kept on this device.')}
             </p>
+          </div>
+        )}
+        {result?.save === 'saved' && answers.length > 0 && correct / answers.length >= 0.8 && (
+          <div className="rounded-[14px] border border-[#2F6BFF]/25 bg-[#EEF4FF] p-3.5 dark:bg-[#0F1E3E]">
+            <p className="text-sm font-bold text-[#0A1630] dark:text-white">
+              {pick('نتيجة موثّقة بترفع ترتيب جامعتك', 'A verified result that lifts your university')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setCardOpen(true)}
+              className={cn(btn, 'mt-2.5 w-full bg-[#2F6BFF] text-white hover:bg-[#2459DB]')}
+            >
+              <Trophy className="h-4 w-4" aria-hidden="true" />
+              {pick('بطاقة إنجازي', 'My achievement card')}
+            </button>
+            <AchievementCardDialog
+              open={cardOpen}
+              onOpenChange={setCardOpen}
+              achievement={{
+                achievementId: `anatomy:${quizSystem}:${mode}`,
+                labId: 'anatomy',
+                labTitleAr: `مختبر التشريح · ${ANATOMY_SYSTEMS.find((x) => x.id === quizSystem)?.labelAr ?? ''}`,
+                achievementAr: `أتقن ${result.fresh} تراكيب في ${ANATOMY_SYSTEMS.find((x) => x.id === quizSystem)?.labelAr ?? 'التشريح'} (${MODE_INFO[mode].ar})`,
+                scoreLabel: `${correct} / ${answers.length}`,
+                scoreCaptionAr: 'إجابات صحيحة',
+                xp: result.xp,
+              }}
+            />
           </div>
         )}
         {missed.length > 0 && (

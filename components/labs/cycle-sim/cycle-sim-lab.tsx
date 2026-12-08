@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Scale,
   ShieldCheck,
+  Trophy,
   XCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -32,6 +33,7 @@ import { saveCycleResultToProfile, type SaveOutcome } from '@/lib/labs/cycle-sim
 import { useAppStore } from '@/store/use-app-store';
 import { EntryBuilder } from './entry-builder';
 import { BooksPanel } from './books-panel';
+import { AchievementCardDialog } from '@/components/achievements/achievement-card-dialog';
 
 const CASE = ALNOOR_CASE;
 const EMPTY: TaskProgress = { wrong: 0, hintLevel: 0, revealed: false, done: false };
@@ -247,6 +249,7 @@ export function CycleSimLab() {
               max={max}
               xp={store.xpAwarded || xpForScore(score, max)}
               saveOutcome={saveOutcome ?? (store.savedToProfile ? 'already_saved' : null)}
+              completedAt={store.completedAt}
               onRestart={() => {
                 if (window.confirm('إعادة المحاكاة من البداية؟ لن تُحتسب نقاط خبرة جديدة لنفس الحالة.')) {
                   store.reset(CASE.id);
@@ -510,16 +513,20 @@ function ResultStage({
   max,
   xp,
   saveOutcome,
+  completedAt,
   onRestart,
 }: {
   score: number;
   max: number;
   xp: number;
   saveOutcome: SaveOutcome | null;
+  completedAt: string | null;
   onRestart: () => void;
 }) {
   const pct = Math.round((score / max) * 100);
   const username = useAppStore((s) => s.currentStudent.username);
+  const [cardOpen, setCardOpen] = useState(false);
+  const verified = saveOutcome === 'saved' || saveOutcome === 'already_saved';
   return (
     <section className="rounded-[20px] border border-[#E2E8F0] bg-white p-5 text-center sm:p-8 dark:border-[#1E325C] dark:bg-[#0A1630]">
       <Award className="mx-auto h-10 w-10 text-[#2F6BFF]" aria-hidden="true" />
@@ -558,6 +565,37 @@ function ResultStage({
         {saveOutcome === 'signed_out' && 'سجّل الدخول ثم افتح المحاكاة مرة أخرى لحفظ النتيجة في بروفايلك.'}
         {saveOutcome === 'error' && 'تعذّر الحفظ الآن. افتح المحاكاة لاحقاً وسنحاول الحفظ من جديد.'}
       </p>
+
+      {verified && (
+        <div className="mx-auto mt-6 max-w-md rounded-[18px] border border-[#2F6BFF]/25 bg-[#EEF4FF] p-4 dark:bg-[#0F1E3E]">
+          <p className="text-sm font-bold text-[#0A1630] dark:text-white">إنجازك صار موثّق وبيرفع ترتيب جامعتك</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#526077] dark:text-[#94A3B8]">
+            خذ بطاقة إنجاز باسمك وجامعتك، وشاركها مع زملائك. أي حدا بيقدر يتحقق منها من بروفايلك.
+          </p>
+          <button
+            type="button"
+            onClick={() => setCardOpen(true)}
+            className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2F6BFF] px-6 text-sm font-bold text-white hover:bg-[#1D4ED8]"
+          >
+            <Trophy className="h-4 w-4" aria-hidden="true" />
+            بطاقة إنجازي
+          </button>
+        </div>
+      )}
+      <AchievementCardDialog
+        open={cardOpen}
+        onOpenChange={setCardOpen}
+        achievement={{
+          achievementId: `accounting-cycle:${CASE.id}`,
+          labId: 'accounting',
+          labTitleAr: 'مختبر المحاسبة · الدورة المحاسبية الكاملة',
+          achievementAr: `أكمل الدورة المحاسبية الكاملة لـ${CASE.companyAr}`,
+          scoreLabel: `${pct}%`,
+          scoreCaptionAr: 'دقة الحل',
+          xp,
+          completedAt,
+        }}
+      />
 
       <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row">
         {saveOutcome === 'signed_out' ? (

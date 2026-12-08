@@ -11,6 +11,7 @@ import {
   PublicImpactMetrics,
 } from '@/lib/voluntary-impact-data';
 import { StudentTalent, UserRole } from '@/types';
+import { rankUniversities, type RankableUser, type UniversityRow } from '@/lib/achievements/university-ranking';
 
 interface ServiceAccountCredentials {
   projectId: string;
@@ -1493,4 +1494,25 @@ export async function getPublicImpactMetricsServer(): Promise<PublicImpactMetric
       clearTimeout(timer);
     }
   }
+}
+
+let universityRankingCache: { rows: UniversityRow[]; at: number } | null = null;
+
+/**
+ * Public university ranking: reads `users` with admin credentials and returns
+ * ONLY per-university aggregates (no names, emails or ids) built from the
+ * verified lab results stored under each profile's `labProgress`.
+ * `maxAgeMs` lets a caller ask for fresher data, but never below 15 seconds.
+ */
+export async function getUniversityRankingServer(maxAgeMs = 60_000): Promise<UniversityRow[] | null> {
+  const ttl = Math.max(15_000, maxAgeMs);
+  if (universityRankingCache && Date.now() - universityRankingCache.at < ttl) {
+    return universityRankingCache.rows;
+  }
+  if (!isFirebaseAdminConfigured()) return null;
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  const docs = await listFirestoreCollectionRest(projectId, 'users', accessToken);
+  const rows = rankUniversities(docs.map((d) => d.data as RankableUser));
+  universityRankingCache = { rows, at: Date.now() };
+  return rows;
 }

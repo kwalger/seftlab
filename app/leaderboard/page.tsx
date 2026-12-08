@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { LabId } from '@/types';
 import { useI18n } from '@/lib/i18n';
+import { UniversityRankingBoard } from '@/components/achievements/university-ranking-board';
 
 const LAB_TITLES_EN: Record<LabId, string> = {
   accounting: 'Financial Accounting Lab',
@@ -128,6 +129,8 @@ export default function LeaderboardPage() {
           </Button>
         </Link>
       </header>
+
+      <UniversityRankingBoard />
 
       {/* Transparency Notice Banner */}
       <div
