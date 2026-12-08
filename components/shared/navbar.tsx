@@ -167,13 +167,12 @@ export function Navbar() {
 
   const primaryLinks = [
     { href: '/', label: pick('الرئيسية', 'Home') },
-    { href: '/labs', label: pick('المختبرات', 'Labs') },
+    { href: '/leaderboard', label: pick('المتصدرون', 'Leaderboard') },
     { href: '/impact', label: pick('الأثر التطوعي', 'Impact') },
     { href: '/about', label: pick('عن المبادرة', 'About') },
   ];
 
   const secondaryLinks = [
-    { href: '/leaderboard', label: pick('المتصدرون', 'Leaderboard') },
     { href: '/for-companies', label: pick('لأصحاب العمل', 'For Employers') },
   ];
 
