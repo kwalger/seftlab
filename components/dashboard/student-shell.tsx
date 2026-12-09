@@ -77,12 +77,12 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       ],
     },
     {
-      label: pick('بنك الامتحانات والمراجعة', 'Exam & Review Bank'),
+      label: pick('بنك الأسئلة والامتحانات', 'Question & Exam Bank'),
       href: '/student/exam-bank',
       icon: ClipboardList,
     },
     {
-      label: pick('الملخصات والقوانين', 'Summaries & Formulas'),
+      label: pick('الملخصات وأوراق العمل', 'Summaries & Worksheets'),
       href: '/student/summaries',
       icon: FileSpreadsheet,
     },

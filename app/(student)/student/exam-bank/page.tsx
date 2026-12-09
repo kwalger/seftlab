@@ -23,17 +23,83 @@ import {
 import {
   EXAM_BANK_QUESTIONS,
   EXAM_UNITS_CONFIG,
+  EXAM_SOURCE,
   ExamBankQuestion,
   ExamQuestionType,
+  type ExamUnit,
 } from '@/data/examBankQuestions';
 import { Button } from '@/components/ui/button';
 import { triggerHaptic } from '@/lib/haptics';
+import { MidExamsSection } from '@/components/exam-bank/mid-exam';
+import { MID_EXAMS } from '@/data/midExams';
 import { cn } from '@/lib/utils';
 
 type FilterType = 'all' | ExamQuestionType;
-type SelectedUnitType = 1 | 2 | 'all' | null;
+type SelectedUnitType = ExamUnit | 'all' | null;
+
+type Mode = 'home' | 'bank' | 'mid';
 
 export default function ExamBankPage() {
+  const [mode, setMode] = useState<Mode>('home');
+  const go = (m: Mode) => {
+    triggerHaptic('tap');
+    setMode(m);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  if (mode === 'bank') return <QuestionBank onHome={() => go('home')} />;
+  if (mode === 'mid') return <MidExamsSection onHome={() => go('home')} />;
+
+  const tiles = [
+    {
+      key: 'bank' as const,
+      icon: Layers,
+      title: 'بنك الأسئلة',
+      desc: 'أسئلة الفصول 1 و2 و3 مع حلولها، بتتدرّب عليها سؤال سؤال وبتعرف فوراً وين غلطت.',
+      meta: `${EXAM_BANK_QUESTIONS.length} سؤال · ${EXAM_UNITS_CONFIG.length} فصول + امتحان شامل`,
+    },
+    {
+      key: 'mid' as const,
+      icon: GraduationCap,
+      title: 'امتحان الميد',
+      desc: 'أوراق امتحانات نصفية من سنوات سابقة بنفس شكلها بالضبط، بمؤقت وظروف قاعة حقيقية.',
+      meta: `${MID_EXAMS.length} أوراق امتحانات · جامعة الزرقاء`,
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-8 pb-20">
+      <div>
+        <div className="flex items-center gap-2 text-xs font-bold text-[#2F6BFF]">
+          <ClipboardList className="h-4 w-4 stroke-[2]" />
+          <span>محاسبة 1 · جامعة الزرقاء</span>
+        </div>
+        <h1 className="mt-1 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">بنك الأسئلة والامتحانات</h1>
+        <p className="mt-1 text-sm text-[#475569] dark:text-[#94A3B8]">اختار: تدريب على الأسئلة، أو امتحان ميد كامل بظروف حقيقية.</p>
+      </div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {tiles.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => go(t.key)}
+            className="flex aspect-[4/3] flex-col justify-between rounded-[28px] border border-[#E2E8F0] bg-white p-6 text-start shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] transition-all hover:-translate-y-0.5 hover:border-[#2F6BFF] sm:p-7 dark:border-[#1E325C] dark:bg-[#0A1630]"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2F6BFF]/10 text-[#2F6BFF]">
+              <t.icon className="h-6 w-6" />
+            </span>
+            <span>
+              <span className="block text-2xl font-extrabold text-[#0A1630] dark:text-white">{t.title}</span>
+              <span className="mt-2 block text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">{t.desc}</span>
+              <span className="mt-3 block text-xs font-bold text-[#2F6BFF]">{t.meta}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function QuestionBank({ onHome }: { onHome: () => void }) {
   // حالة اختيار الوحدة: null تعني عرض صفحة "اختيار الوحدة"
   const [selectedUnit, setSelectedUnit] = useState<SelectedUnitType>(null);
 
@@ -91,7 +157,7 @@ export default function ExamBankPage() {
       : 0;
 
   // اختيار وحدة معينة وبدء الاختبار
-  const handleSelectUnit = (unit: 1 | 2 | 'all') => {
+  const handleSelectUnit = (unit: ExamUnit | 'all') => {
     triggerHaptic('tap');
     setSelectedUnit(unit);
     setSelectedFilter('all');
@@ -157,18 +223,26 @@ export default function ExamBankPage() {
   if (selectedUnit === null) {
     return (
       <div className="mx-auto max-w-4xl space-y-8 pb-20">
+        <button
+          type="button"
+          onClick={onHome}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] dark:text-[#94A3B8] dark:hover:bg-[#0E1A38]"
+        >
+          <ArrowRight className="h-4 w-4 stroke-[2]" />
+          <span>بنك الأسئلة والامتحانات</span>
+        </button>
         {/* الترويسة الرئيسية */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[#2F6BFF]">
               <ClipboardList className="h-4 w-4 stroke-[2]" />
-              <span>امتحانات ومراجعة الـ Mid الأكاديمية</span>
+              <span>محاسبة 1 · أسئلة مع حلولها</span>
             </div>
             <h1 className="mt-1 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">
-              اختيار الوحدة للاختبار
+              بنك الأسئلة
             </h1>
             <p className="mt-1 text-sm text-[#475569] dark:text-[#94A3B8]">
-              اختر الوحدة الدراسية لبدء التدريب التفاعلي بنمط أسئلة الـ Mid المعتمدة في الجامعات.
+              أسئلة كل وحدة مع حلّها، بتتدرّب عليها وبتعرف فوراً وين غلطت.
             </p>
           </div>
 
@@ -176,83 +250,65 @@ export default function ExamBankPage() {
             <Link href="/student/summaries">
               <Button variant="outline" size="sm" className="gap-1.5 text-xs font-bold">
                 <BookOpen className="h-3.5 w-3.5 stroke-[2]" />
-                <span>الملخصات والقوانين</span>
+                <span>الملخصات وأوراق العمل</span>
               </Button>
             </Link>
           </div>
         </div>
 
-        {/* بطاقات الوحدات الدراسية للاختيار */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {/* بطاقات الفصول */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {EXAM_UNITS_CONFIG.map((u) => {
+            const qs = EXAM_BANK_QUESTIONS.filter((q) => q.unit === u.unitNumber);
+            const mcqs = qs.filter((q) => q.type === 'mcq').length;
+            const essays = qs.length - mcqs;
             return (
               <div
                 key={u.unitNumber}
-                className="flex flex-col justify-between rounded-[24px] border border-[#E2E8F0] bg-white p-6 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] transition-all hover:border-[#2F6BFF]/50 sm:p-7 dark:border-[#1E325C] dark:bg-[#0A1630]"
+                className="flex flex-col justify-between rounded-[24px] border border-[#E2E8F0] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] transition-all hover:border-[#2F6BFF]/50 dark:border-[#1E325C] dark:bg-[#0A1630]"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-[#2F6BFF]/10 px-3 py-1 text-xs font-bold text-[#2F6BFF]">
-                      الوحدة {u.unitNumber}
-                    </span>
-                    <span className="flex items-center gap-1 font-tabular text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>{u.durationLabel}</span>
-                    </span>
-                  </div>
-
-                  <h2 className="text-xl font-bold text-[#0A1630] dark:text-white">
-                    {u.title}
-                  </h2>
-                  <p className="text-xs font-medium text-[#2F6BFF] dark:text-[#8BB2FF]">
-                    {u.subtitle}
-                  </p>
-
-                  <p className="text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                    {u.topicsSummary}
-                  </p>
-
-                  <div className="rounded-[16px] bg-[#F8FAFC] p-3 text-xs font-bold text-[#0A1630] dark:bg-[#070D1F] dark:text-[#E2E8F0]">
-                    {u.breakdown}
+                <div className="space-y-2.5">
+                  <span className="inline-block rounded-full bg-[#2F6BFF]/10 px-3 py-1 text-xs font-bold text-[#2F6BFF]">
+                    الفصل {u.unitNumber}
+                  </span>
+                  <h2 className="text-lg font-bold leading-snug text-[#0A1630] dark:text-white">{u.title}</h2>
+                  <p className="text-xs font-medium text-[#2F6BFF] dark:text-[#8BB2FF]">{u.subtitle}</p>
+                  <p className="text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">{u.topicsSummary}</p>
+                  <div className="rounded-[14px] bg-[#F8FAFC] p-2.5 text-xs font-bold text-[#0A1630] dark:bg-[#070D1F] dark:text-[#E2E8F0]">
+                    {mcqs} اختيار من متعدد{essays ? ` · ${essays} سؤال حل عملي` : ''}
                   </div>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-[#F1F5F9] dark:border-[#1E325C]">
-                  <Button
-                    type="button"
-                    onClick={() => handleSelectUnit(u.unitNumber)}
-                    className="w-full gap-2 text-sm font-bold"
-                  >
-                    <span>بدء امتحان الوحدة {u.unitNumber} ({u.questionCount} سؤالاً)</span>
-                    <ChevronLeft className="h-4 w-4 stroke-[2]" />
-                  </Button>
-                </div>
+                <Button
+                  type="button"
+                  onClick={() => handleSelectUnit(u.unitNumber)}
+                  className="mt-5 w-full gap-2 text-sm font-bold"
+                >
+                  <span>ابدأ أسئلة الفصل {u.unitNumber} ({qs.length})</span>
+                  <ChevronLeft className="h-4 w-4 stroke-[2]" />
+                </Button>
               </div>
             );
           })}
         </div>
 
-        {/* بطاقة امتحان الـ Mid الشامل لكلا الوحدتين */}
+        {/* الامتحان الكامل كما هو بالورقة */}
         <div className="rounded-[24px] border-2 border-[#2F6BFF]/30 bg-gradient-to-br from-white to-[#F0F5FF] p-6 shadow-xs sm:p-7 dark:border-[#2F6BFF]/40 dark:from-[#0A1630] dark:to-[#071330]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
               <span className="inline-block rounded-full bg-[#2F6BFF] px-3 py-0.5 text-xs font-bold text-white">
-                امتحان شامل
+                امتحان شامل · 35 علامة
               </span>
-              <h2 className="text-xl font-bold text-[#0A1630] dark:text-white">
-                امتحان الـ Mid الشامل (الوحدة 1 + الوحدة 2)
-              </h2>
+              <h2 className="text-xl font-bold text-[#0A1630] dark:text-white">امتحان مقترح للميد شامل 3 فصول</h2>
               <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
-                مراجعة شاملة لجميع مفاهيم الإطار الفكري، الدورة المحاسبية، معادلة الميزانية، والقوائم المالية (80 سؤالاً مجمعة).
+                السؤال الأول: 15 اختيار من متعدد (15 علامة) · السؤال الثاني: حالة شركة الريف (20 علامة). المصدر: {EXAM_SOURCE}.
               </p>
             </div>
-
             <Button
               type="button"
               onClick={() => handleSelectUnit('all')}
               className="shrink-0 gap-2 bg-[#2F6BFF] px-6 text-sm font-bold shadow-sm hover:bg-[#1E56E8]"
             >
-              <span>بدء الامتحان الشامل (80 سؤالاً)</span>
+              <span>ابدأ الامتحان الكامل ({EXAM_BANK_QUESTIONS.length})</span>
               <ChevronLeft className="h-4 w-4 stroke-[2]" />
             </Button>
           </div>
@@ -267,11 +323,11 @@ export default function ExamBankPage() {
   const activeUnitConfig =
     selectedUnit === 'all'
       ? {
-          title: 'امتحان الـ Mid الشامل (الوحدة 1 و 2)',
-          subtitle: '80 سؤالاً تفاعلياً شاملاً',
+          title: 'امتحان مقترح للميد شامل 3 فصول',
+          subtitle: EXAM_SOURCE,
         }
       : EXAM_UNITS_CONFIG.find((u) => u.unitNumber === selectedUnit) || {
-          title: `الوحدة ${selectedUnit}`,
+          title: `الفصل ${selectedUnit}`,
           subtitle: '',
         };
 
@@ -285,7 +341,7 @@ export default function ExamBankPage() {
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] dark:text-[#94A3B8] dark:hover:bg-[#0E1A38]"
         >
           <ArrowRight className="h-4 w-4 stroke-[2]" />
-          <span>العودة لاختيار الوحدة</span>
+          <span>كل الفصول</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -314,8 +370,8 @@ export default function ExamBankPage() {
           <ClipboardList className="h-4 w-4 stroke-[2]" />
           <span>
             {selectedUnit === 'all'
-              ? 'امتحان الميد الشامل'
-              : `امتحان الوحدة ${selectedUnit}`}
+              ? 'الامتحان الكامل'
+              : `أسئلة الفصل ${selectedUnit}`}
           </span>
         </div>
         <h1 className="mt-1 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">
@@ -380,6 +436,7 @@ export default function ExamBankPage() {
           <span>الكل ({unitQuestions.length})</span>
         </button>
 
+        {unitQuestions.some((q) => q.type === 'true_false') && (
         <button
           type="button"
           onClick={() => {
@@ -397,6 +454,7 @@ export default function ExamBankPage() {
             صح وخطأ ({unitQuestions.filter((q) => q.type === 'true_false').length})
           </span>
         </button>
+        )}
 
         <button
           type="button"
@@ -430,7 +488,7 @@ export default function ExamBankPage() {
           )}
         >
           <span>
-            أسئلة مقالية وتحليلية ({unitQuestions.filter((q) => q.type === 'essay').length})
+            حل عملي ({unitQuestions.filter((q) => q.type === 'essay').length})
           </span>
         </button>
       </div>
@@ -458,6 +516,11 @@ export default function ExamBankPage() {
 
           {/* نص السؤال */}
           <div className="mt-5">
+            {currentQ.context && (
+              <div className="mb-4 whitespace-pre-line rounded-[16px] bg-[#F8FAFC] p-4 text-sm leading-[1.9] text-[#334155] dark:bg-[#070D1F] dark:text-[#CBD5E1]">
+                {currentQ.context}
+              </div>
+            )}
             <h2 className="text-[19px] leading-[1.75] font-bold text-[#0A1630] sm:text-[22px] dark:text-white">
               {currentQ.prompt}
             </h2>

@@ -78,7 +78,7 @@ const DESKTOP_MENU_STEPS: MenuTourStep[] = [
     selector:
       '[data-tour-menu="desktop"] [data-tour-item="/student/exam-bank"]',
     badge: 'المراجعة والاختبارات',
-    title: 'بنك الامتحانات والمراجعة',
+    title: 'بنك الأسئلة والامتحانات',
     description:
       'قبل أي امتحان جامعي فوت هون: بتلاقي بنك أسئلة شامل بتصحيح فوري مع شرح واضح لسبب كل إجابة صح أو غلط.',
   },
@@ -87,9 +87,9 @@ const DESKTOP_MENU_STEPS: MenuTourStep[] = [
     selector:
       '[data-tour-menu="desktop"] [data-tour-item="/student/summaries"]',
     badge: 'مرجع المذاكرة',
-    title: 'الملخصات والقوانين',
+    title: 'الملخصات وأوراق العمل',
     description:
-      'كل القوانين المحاسبية والمعادلات وملخصات الوحدات مرتبة قدامك في مكان واحد عشان ترجعلها بسرعة وقت الدراسة والحل.',
+      'ملخصات وأوراق عمل وحلول محاسبة 1 مرتبة بمكان واحد، بتقرأها جوّا الموقع مباشرة.',
   },
   {
     id: 'desktop-progress',
@@ -156,7 +156,7 @@ const MOBILE_MENU_STEPS: MenuTourStep[] = [
     selector:
       '[data-tour-menu="mobile"] [data-tour-item="/student/exam-bank"]',
     badge: 'المراجعة والاختبارات',
-    title: 'بنك الامتحانات والمراجعة',
+    title: 'بنك الأسئلة والامتحانات',
     description:
       'قبل الامتحان فوت هون: أسئلة شاملة بتصحيح فوري وشرح لكل إجابة عشان تثبّت فهمك.',
     requiresMobileDrawer: true,
@@ -166,9 +166,9 @@ const MOBILE_MENU_STEPS: MenuTourStep[] = [
     selector:
       '[data-tour-menu="mobile"] [data-tour-item="/student/summaries"]',
     badge: 'مرجع المذاكرة',
-    title: 'الملخصات والقوانين',
+    title: 'الملخصات وأوراق العمل',
     description:
-      'مرجعك السريع لكل القوانين المحاسبية والمعادلات وملخصات الوحدات مرتبة وجاهزة.',
+      'ملخصات وأوراق عمل وحلول محاسبة 1، بتقرأها جوّا الموقع مباشرة.',
     requiresMobileDrawer: true,
   },
   {

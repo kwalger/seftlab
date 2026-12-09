@@ -1,341 +1,206 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { toast } from 'sonner';
-import {
-  FileSpreadsheet,
-  Download,
-  Copy,
-  Printer,
-  Sparkles,
-  BookOpen,
-  Scale,
-  GitFork,
-  Check,
-  ArrowUpLeft,
-} from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, FileText, Minus, Plus, Sparkles } from 'lucide-react';
 import { PageHeader } from '@/components/dashboard/ui-kit';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { pageSrc, STUDY_FILES, type StudyFile } from '@/data/studyFiles';
 
-interface SummaryCard {
-  id: string;
-  title: string;
-  subtitle: string;
-  badge: string;
-  category: 'معادلات' | 'قواعد التسجيل' | 'شجرة الحسابات' | 'مفاهيم الوحدة 1';
-  content: string[];
-  keyRules?: { label: string; rule: string; type?: 'debit' | 'credit' | 'neutral' }[];
-  downloadableText: string;
-}
+const FILTERS = ['الكل', 'ملخص', 'ورقة عمل', 'أمثلة', 'حلول'] as const;
+type Filter = (typeof FILTERS)[number];
 
-const SUMMARIES_DATA: SummaryCard[] = [
-  {
-    id: 'sheet-equation',
-    title: 'معادلة الميزانية العمومية الموسعة وقواعد توازنها',
-    subtitle: 'الأساس الجوهري الذي تبنى عليه كافة العمليات المحاسبية في المنشآت',
-    badge: 'أساسي للميد',
-    category: 'معادلات',
-    content: [
-      'المعادلة الأساسية: الأصول (Assets) = الالتزامات (Liabilities) + حقوق الملكية (Owner\'s Equity).',
-      'المعادلة الموسعة: الأصول = الالتزامات + رأس المال + الإيرادات - المصروفات - المسحوبات الشخصية.',
-      'أي عملية مالية يجب أن تحافظ على توازن طرفي المعادلة دون أي خلل.',
-      'قاعدة الأثر المزدوج: إذا زاد أصل، فإما أن ينقص أصل آخر، أو يزيد التزام، أو تزيد حقوق الملكية بنفس المقدار.',
-    ],
-    keyRules: [
-      { label: 'الأصول (Assets)', rule: 'موارد اقتصادية تملكها المنشأة وتتوقع منها منافع مستقبلية (صندوق، بنك، مدينون، أراضٍ، سيارات).' },
-      { label: 'الالتزامات (Liabilities)', rule: 'تعهدات وديون على المنشأة للغير واجبة السداد مستقبلاً (دائنون، أوراق دفع، قروض بنكية).' },
-      { label: 'حقوق الملكية (Equity)', rule: 'حق المالك المتبقي في الأصول بعد سداد جميع الالتزامات = رأس المال + الأرباح.' },
-    ],
-    downloadableText: `SEFT Lab - ورقة ملخص معادلة الميزانية العمومية
-===================================================
-1. المعادلة الأساسية:
-   الأصول = الالتزامات + حقوق الملكية
+const block = (e: React.SyntheticEvent) => e.preventDefault();
 
-2. المعادلة الموسعة:
-   الأصول = الالتزامات + رأس المال + الإيرادات - المصروفات - المسحوبات الشخصية
+export default function SummariesPage() {
+  const [filter, setFilter] = useState<Filter>('الكل');
+  const [open, setOpen] = useState<StudyFile | null>(null);
 
-3. القواعد الذهبية للعمليات المالية:
-   - شراء أصل نقداً: زيادة أصل ونقص أصل آخر (المجموع ثابت).
-   - شراء أصل على الحساب: زيادة أصل وزيادة التزامات (المجموع يرتفع في الطرفين).
-   - سداد دين نقداً: نقص أصل ونقص التزامات (المجموع ينخفض في الطرفين).
-   - تقديم خدمة نقداً أو على الحساب: زيادة أصل وزيادة إيرادات تزيد حقوق الملكية.
-   - سداد مصروفات أو سحب المالك: نقص أصل ونقص حقوق الملكية.`,
-  },
-  {
-    id: 'sheet-debit-credit',
-    title: 'المصفوفة الذهبية لقواعد المدين والدائن (Debit & Credit)',
-    subtitle: 'كيف تحدد طبيعة كل حساب بدقة متناهية ودون ارتباك عند إعداد القيود',
-    badge: 'الأكثر استخداماً',
-    category: 'قواعد التسجيل',
-    content: [
-      'الحسابات بطبيعتها إما مدينة (Debit) أو دائنة (Credit).',
-      'القاعدة الذهبية: الزيادة تتبع طبيعة الحساب الأصلية، بينما النقص يعاكسها تماماً.',
-      'الحسابات المدينة بطبيعتها: الأصول، المصروفات، والمسحوبات الشخصية.',
-      'الحسابات الدائنة بطبيعتها: الالتزامات، رأس المال، والإيرادات.',
-    ],
-    keyRules: [
-      { label: 'الأصول (Assets)', rule: 'طبيعتها مدينة. تزيد في الجانب المدين (من حـ/)، وتنقص في الجانب الدائن (إلى حـ/).', type: 'debit' },
-      { label: 'المصروفات (Expenses)', rule: 'طبيعتها مدينة. تزيد في الجانب المدين، وتخفض الأرباح وحقوق الملكية.', type: 'debit' },
-      { label: 'المسحوبات (Drawings)', rule: 'طبيعتها مدينة. تزيد في الجانب المدين، وتخفض رصيد رأس المال.', type: 'debit' },
-      { label: 'الالتزامات (Liabilities)', rule: 'طبيعتها دائنة. تزيد في الجانب الدائن (إلى حـ/)، وتنقص في الجانب المدين (من حـ/).', type: 'credit' },
-      { label: 'رأس المال (Capital)', rule: 'طبيعته دائنة. يزيد في الجانب الدائن بالاستثمارات، وينقص نادراً في المدين.', type: 'credit' },
-      { label: 'الإيرادات (Revenues)', rule: 'طبيعتها دائنة. تزيد في الجانب الدائن وتزيد حقوق الملكية وصافي الربح.', type: 'credit' },
-    ],
-    downloadableText: `SEFT Lab - المصفوفة الذهبية لقواعد المدين والدائن
-===================================================
-1. الحسابات المدينة بطبيعتها (تزيد مَدينة وتنقص دائنة):
-   - الأصول (Assets)
-   - المصروفات (Expenses)
-   - المسحوبات الشخصية (Drawings)
-
-2. الحسابات الدائنة بطبيعتها (تزيد دائنة وتنقص مدينة):
-   - الالتزامات (Liabilities)
-   - رأس المال (Capital)
-   - الإيرادات (Revenues)
-
-3. شكل القيد البسيط:
-   من حـ/ الحساب المدين (الذي أخذ أو زاد)
-      إلى حـ/ الحساب الدائن (الذي أعطى أو زاد دائنية)`,
-  },
-  {
-    id: 'sheet-chart-accounts',
-    title: 'الدليل المحاسبي وشجرة الحسابات القياسية',
-    subtitle: 'تصنيف الأصول المتداولة والثابتة والالتزامات القصيرة والطويلة الأجل',
-    badge: 'مرجع كامل',
-    category: 'شجرة الحسابات',
-    content: [
-      'الأصول المتداولة: النقدية، البنك، المدينون، أوراق القبض، بضاعة آخر المدة، والمصروفات المدفوعة مقدماً.',
-      'الأصول غير المتداولة (الثابتة): الأراضي، المباني، الآلات، السيارات، والأثاث المكتبي.',
-      'الالتزامات المتداولة: الدائنون (الموردون)، أوراق الدفع، القروض قصيرة الأجل، والإيرادات المقبوضة مقدماً.',
-      'الالتزامات غير المتداولة: القروض البنكية طويلة الأجل وسندات القرض.',
-    ],
-    keyRules: [
-      { label: 'المدينون vs الدائنون', rule: 'المدينون (أصل - لنا حق عند العميل) | الدائنون (التزام - علينا دين للمورد).' },
-      { label: 'أوراق القبض vs الدفع', rule: 'أوراق القبض كمبيالة لصالحنا (أصل) | أوراق الدفع كمبيالة تعهدنا بسدادها (التزام).' },
-      { label: 'قائمة الدخل vs المركز المالي', rule: 'قائمة الدخل (إيرادات ومصروفات لفترة) | المركز المالي (أصول والتزامات في لحظة زمنية محددة).' },
-    ],
-    downloadableText: `SEFT Lab - شجرة الحسابات والتصنيفات المالية
-===================================================
-1. الأصول (Assets):
-   - متداولة: الصندوق، البنك، المدينون، أوراق القبض، المخزون، تأمين مسترد.
-   - غير متداولة: أراضي، مباني، آلات ومعدات، سيارات، أثاث ديكور.
-
-2. الالتزامات (Liabilities):
-   - متداولة: دائنون (موردون)، أوراق دفع، قروض سنوية، رواتب مستحقة.
-   - طويلة الأجل: قروض عقارية وبنكية لأكثر من سنة.
-
-3. حقوق الملكية (Equity):
-   - رأس المال، الأرباح المحتجزة، جاري المالك، مطروحاً منه المسحوبات.`,
-  },
-  {
-    id: 'sheet-unit1-concepts',
-    title: 'الفروض والمبادئ المحاسبية الأربعة (مفاهيم الوحدة 1)',
-    subtitle: 'الركائز النظرية التي يركز عليها أساتذة الجامعات في أسئلة الامتحان النظري',
-    badge: 'نظري الميد',
-    category: 'مفاهيم الوحدة 1',
-    content: [
-      'فرض الشخصية المعنوية المستقلة: للمنشأة ذمة مالية مستقلة تماماً عن ذمة مالكها.',
-      'فرض الاستمرارية: المنشأة مستمرة في نشاطها ولا نية لتصفيتها في الأجل المنظور.',
-      'فرض وحدة القياس النقدي: تسجل الأحداث القابلة للقياس بوحدة النقد الرسمية فقط.',
-      'فرض الفترة المحاسبية: تقسيم عمر المنشأة إلى فترات دورية (شهر، سنة) لإصدار القوائم.',
-      'مبدأ التكلفة التاريخية: إثبات الأصول بتكلفتها الفعلية وقت الشراء دون تعديل بتغير الأسعار السوقية.',
-      'مبدأ الاعتراف بالإيراد ومقابلة الإيرادات بالمصروفات: إثبات الإيراد عند تحققه وربط مصروفات الفترة بإيراداتها.',
-    ],
-    downloadableText: `SEFT Lab - ملخص الفروض والمبادئ المحاسبية المقررة
-===================================================
-1. الفروض المحاسبية (Assumptions):
-   - فرض الشخصية المعنوية المستقلة: فصل أموال المالك عن أموال الشركة.
-   - فرض الاستمرارية: افتراض استمرار المشروع للأمام وتقييم الأصول بتكلفتها واستهلاكها.
-   - فرض القياس النقدي: إهمال الأحداث غير المقيسة بالنقود (ككفاءة العمال ورضاهم).
-   - فرض الدورية (الفترة المحاسبية): إصدار تقارير دورية ربعية وسنوية.
-
-2. المبادئ المحاسبية (Principles):
-   - مبدأ التكلفة التاريخية (Historical Cost): الثبات على سعر الشراء الفعلي.
-   - مبدأ الاعتراف بالإيراد (Revenue Recognition): عند أداء الخدمة أو تسليم السلعة.
-   - مبدأ المقابلة (Matching): تحميل الفترة بمصاريفها التي ولدت إيراداتها.
-   - مبدأ الإفصاح التام (Full Disclosure): إظهار كل المعلومات المؤثرة في القرار.`,
-  },
-];
-
-export default function StudentSummariesPage() {
-  const [activeCategory, setActiveCategory] = useState<string>('الكل');
-
-  const handleDownload = (summary: SummaryCard) => {
-    const blob = new Blob([summary.downloadableText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${summary.id}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success(`تم تحميل ملف: ${summary.title}`);
+  const openFile = (f: StudyFile | null) => {
+    setOpen(f);
+    window.scrollTo({ top: 0 });
   };
 
-  const handleCopy = (summary: SummaryCard) => {
-    navigator.clipboard.writeText(summary.downloadableText);
-    toast.success('تم نسخ الملخص والقوانين إلى الحافظة بنجاح');
-  };
+  if (open) return <Viewer file={open} onBack={() => openFile(null)} />;
 
-  const handleDownloadAll = () => {
-    const allText = SUMMARIES_DATA.map((s) => s.downloadableText).join('\n\n===================================================\n\n');
-    const blob = new Blob([allText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `SEFTLab-All-Accounting-CheatSheets.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success('تم تنزيل حزمة الملخصات المحاسبية الكاملة بنجاح');
-  };
-
-  const filteredSummaries =
-    activeCategory === 'الكل'
-      ? SUMMARIES_DATA
-      : SUMMARIES_DATA.filter((s) => s.category === activeCategory);
+  const files = filter === 'الكل' ? STUDY_FILES : STUDY_FILES.filter((f) => f.kind === filter);
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6 pb-20">
       <PageHeader
-        title="ملخصات وقوانين المحاسبة المالية"
-        description="بطاقات المراجعة السريعة وقوانين امتحان الـ Mid: معادلة الميزانية الموسعة، المصفوفة الذهبية للمدين والدائن، وشجرة الحسابات القياسية للتحميل والمراجعة على الموبايل."
+        title="الملخصات وأوراق العمل"
+        description="ملخصات وأوراق عمل وحلول محاسبة 1، بتقرأها هون جوّا الموقع مباشرة بدون تحميل."
         actions={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleDownloadAll}
-              className="gap-1.5"
-            >
-              <Download className="h-3.5 w-3.5 stroke-[1.5]" />
-              <span>تحميل الحزمة كاملة (.txt)</span>
+          <Link href="/student/exam-bank">
+            <Button size="sm" className="gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 stroke-[1.5]" />
+              <span>التدرب في بنك الأسئلة والامتحانات</span>
             </Button>
-            <Link href="/student/exam-bank">
-              <Button size="sm" className="gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 stroke-[1.5]" />
-                <span>التدرب في بنك الامتحانات</span>
-              </Button>
-            </Link>
-          </div>
+          </Link>
         }
       />
 
-      {/* Filter Tabs */}
       <div className="flex flex-wrap items-center gap-2 rounded-[20px] border border-[#E3E8F0] bg-white p-2.5 shadow-xs dark:border-[#1E325C] dark:bg-[#0A1630]">
-        {['الكل', 'معادلات', 'قواعد التسجيل', 'شجرة الحسابات', 'مفاهيم الوحدة 1'].map((cat) => (
+        {FILTERS.map((f) => (
           <button
-            key={cat}
+            key={f}
             type="button"
-            onClick={() => setActiveCategory(cat)}
+            onClick={() => setFilter(f)}
             className={cn(
               'rounded-[14px] px-3.5 py-1.5 text-xs font-semibold transition-all',
-              activeCategory === cat
-                ? 'bg-[#2F6BFF] text-white shadow-xs'
-                : 'text-[#526077] hover:bg-[#F1F5F9] dark:text-[#94A3B8] dark:hover:bg-[#1E325C]'
+              filter === f ? 'bg-[#2F6BFF] text-white shadow-xs' : 'text-[#526077] hover:bg-[#F1F5F9] dark:text-[#94A3B8] dark:hover:bg-[#1E325C]'
             )}
           >
-            {cat}
+            {f}
           </button>
         ))}
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid gap-5">
-        {filteredSummaries.map((card) => (
-          <div
-            key={card.id}
-            className="rounded-[24px] border border-[#E3E8F0] bg-white p-5 shadow-xs transition-all dark:border-[#1E325C] dark:bg-[#0A1630]"
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {files.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            onClick={() => openFile(f)}
+            className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E3E8F0] bg-white text-start shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#2F6BFF] dark:border-[#1E325C] dark:bg-[#0A1630]"
           >
-            {/* Header */}
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3E8F0]/70 pb-4 dark:border-[#1E325C]/70">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[#2F6BFF]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#2F6BFF] dark:text-[#8BB2FF]">
-                    {card.badge}
-                  </span>
-                  <span className="text-xs font-medium text-[#526077] dark:text-[#94A3B8]">
-                    {card.category}
-                  </span>
-                </div>
-                <h3 className="mt-2 text-base font-bold text-[#0A1630] dark:text-[#FAFBFC]">
-                  {card.title}
-                </h3>
-                <p className="mt-0.5 text-xs text-[#526077] dark:text-[#94A3B8]">
-                  {card.subtitle}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleCopy(card)}
-                  className="h-8 gap-1 rounded-[12px] px-2.5 text-xs"
-                >
-                  <Copy className="h-3 w-3 stroke-[1.5]" />
-                  <span>نسخ</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleDownload(card)}
-                  className="h-8 gap-1 rounded-[12px] px-2.5 text-xs"
-                >
-                  <Download className="h-3 w-3 stroke-[1.5]" />
-                  <span>تحميل</span>
-                </Button>
-              </div>
-            </div>
-
-            {/* Bullets */}
-            <div className="mt-4 space-y-2">
-              {card.content.map((line, i) => (
-                <div key={i} className="flex items-start gap-2 text-xs leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F6BFF]" />
-                  <span>{line}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Rules Matrix Table if available */}
-            {card.keyRules && card.keyRules.length > 0 && (
-              <div className="mt-4 overflow-hidden rounded-[18px] border border-[#E3E8F0] dark:border-[#1E325C]">
-                <table className="w-full text-right text-xs">
-                  <thead className="bg-[#F8FAFC] text-[#526077] dark:bg-[#070D1F] dark:text-[#94A3B8]">
-                    <tr>
-                      <th className="px-4 py-2.5 font-bold">الحساب أو العنصر</th>
-                      <th className="px-4 py-2.5 font-bold">القاعدة المحاسبية والأثر</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E3E8F0] dark:divide-[#1E325C]">
-                    {card.keyRules.map((rule, idx) => (
-                      <tr
-                        key={idx}
-                        className={cn(
-                          'transition-colors',
-                          rule.type === 'debit'
-                            ? 'bg-[#2F6BFF]/[0.02] hover:bg-[#2F6BFF]/[0.05]'
-                            : rule.type === 'credit'
-                            ? 'bg-[#10B981]/[0.02] hover:bg-[#10B981]/[0.05]'
-                            : 'hover:bg-[#F8FAFC] dark:hover:bg-[#070D1F]'
-                        )}
-                      >
-                        <td className="whitespace-nowrap px-4 py-2.5 font-bold text-[#0A1630] dark:text-[#FAFBFC]">
-                          {rule.label}
-                        </td>
-                        <td className="px-4 py-2.5 leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
-                          {rule.rule}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+            <span className="relative block aspect-[3/4] overflow-hidden border-b border-[#E3E8F0] bg-[#F8FAFC] dark:border-[#1E325C]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={pageSrc(f.id, 1)}
+                alt=""
+                loading="lazy"
+                draggable={false}
+                onContextMenu={block}
+                className="h-full w-full select-none object-cover object-top transition-transform group-hover:scale-[1.02]"
+              />
+              <span className="absolute end-2 top-2 rounded-full bg-[#0A1630]/80 px-2 py-0.5 text-[10px] font-bold text-white">{f.kind}</span>
+            </span>
+            <span className="flex flex-1 flex-col p-3">
+              <span className="text-sm font-bold leading-snug text-[#0A1630] dark:text-white">{f.title}</span>
+              <span className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#526077] dark:text-[#94A3B8]">{f.description}</span>
+              <span className="mt-auto flex items-center gap-1 pt-2 text-[11px] font-bold text-[#2F6BFF]">
+                <FileText className="h-3.5 w-3.5" />
+                {f.pages} صفحة · اقرأ
+              </span>
+            </span>
+          </button>
         ))}
       </div>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* عارض الملف: صفحات صور جوّا الموقع، بدون زر تحميل                       */
+/* ------------------------------------------------------------------ */
+const ZOOMS = [60, 75, 90, 100, 125, 150];
+
+function Viewer({ file, onBack }: { file: StudyFile; onBack: () => void }) {
+  const [zoom, setZoom] = useState(3);
+  const [current, setCurrent] = useState(1);
+  const refs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setCurrent(Number((visible.target as HTMLElement).dataset.page));
+      },
+      { threshold: [0.25, 0.5, 0.75] }
+    );
+    refs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [file.id]);
+
+  const goTo = useCallback(
+    (p: number) => {
+      const n = Math.min(file.pages, Math.max(1, p));
+      refs.current[n - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [file.pages]
+  );
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-4 pb-24" onContextMenu={block}>
+      <div className="sticky top-[calc(env(safe-area-inset-top)+64px)] z-20 sm:top-[88px] flex flex-wrap items-center justify-between gap-2 rounded-[18px] border border-[#E2E8F0] bg-white/95 px-3 py-2 shadow-sm backdrop-blur dark:border-[#1E325C] dark:bg-[#0A1630]/95">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] dark:text-[#94A3B8] dark:hover:bg-[#0E1A38]"
+        >
+          <ArrowRight className="h-4 w-4" />
+          كل الملفات
+        </button>
+        <p className="order-last w-full truncate text-center text-sm font-bold text-[#0A1630] sm:order-none sm:w-auto dark:text-white">{file.title}</p>
+        <div className="flex items-center gap-1">
+          <IconBtn label="الصفحة السابقة" onClick={() => goTo(current - 1)} disabled={current <= 1}>
+            <ChevronRight className="h-4 w-4" />
+          </IconBtn>
+          <span className="min-w-[64px] text-center font-tabular text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+            {current} / {file.pages}
+          </span>
+          <IconBtn label="الصفحة التالية" onClick={() => goTo(current + 1)} disabled={current >= file.pages}>
+            <ChevronLeft className="h-4 w-4" />
+          </IconBtn>
+          <span className="mx-1 h-5 w-px bg-[#E2E8F0] dark:bg-[#1E325C]" />
+          <IconBtn label="تصغير" onClick={() => setZoom((z) => Math.max(0, z - 1))} disabled={zoom === 0}>
+            <Minus className="h-4 w-4" />
+          </IconBtn>
+          <span className="hidden min-w-[44px] text-center font-tabular text-xs font-bold text-[#334155] sm:inline dark:text-[#CBD5E1]">{ZOOMS[zoom]}%</span>
+          <IconBtn label="تكبير" onClick={() => setZoom((z) => Math.min(ZOOMS.length - 1, z + 1))} disabled={zoom === ZOOMS.length - 1}>
+            <Plus className="h-4 w-4" />
+          </IconBtn>
+        </div>
+      </div>
+
+      {file.author && <p className="text-center text-xs text-[#64748B]">إعداد: {file.author}</p>}
+
+      <div className="overflow-x-auto">
+        <div className="mx-auto space-y-4" style={{ width: `${ZOOMS[zoom]}%`, minWidth: ZOOMS[zoom] > 100 ? `${ZOOMS[zoom]}%` : undefined }}>
+          {Array.from({ length: file.pages }, (_, i) => (
+            <div
+              key={i}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              data-page={i + 1}
+              className="relative scroll-mt-36 sm:scroll-mt-44 overflow-hidden bg-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)]"
+              style={{ aspectRatio: String(file.ratio) }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={pageSrc(file.id, i + 1)}
+                alt={`${file.title} · صفحة ${i + 1}`}
+                loading={i < 2 ? 'eager' : 'lazy'}
+                draggable={false}
+                onContextMenu={block}
+                onDragStart={block}
+                className="pointer-events-none h-full w-full select-none"
+              />
+              <span className="absolute bottom-2 start-2 rounded-full bg-[#0A1630]/70 px-2 py-0.5 font-tabular text-[10px] font-bold text-white">
+                {i + 1}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function IconBtn({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      disabled={disabled}
+      className="flex h-9 w-9 items-center justify-center rounded-full text-[#334155] hover:bg-[#F1F5F9] disabled:opacity-30 dark:text-[#CBD5E1] dark:hover:bg-[#0E1A38]"
+    >
+      {children}
+    </button>
   );
 }

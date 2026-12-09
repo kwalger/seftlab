@@ -18,6 +18,10 @@ export async function GET(request: NextRequest) {
     );
   } catch (err) {
     console.warn('[student-ranking] failed:', err);
-    return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 502 });
+    // a short, secret-free reason so a bad admin key is visible from outside
+    const msg = String(err);
+    const reason = /invalid_grant|JWT/i.test(msg) ? 'admin_key_rejected' : /OAuth2/i.test(msg) ? 'token_failed' : 'firestore_failed';
+    // 500, not 502: Cloudflare swaps a 502 body for its own "error code: 502" page
+    return NextResponse.json({ ok: false, error: 'unavailable', reason }, { status: 500 });
   }
 }

@@ -48,7 +48,8 @@ export async function loadStudentRanking(fresh = false): Promise<StudentRow[]> {
   } catch (serverErr) {
     try {
       rows = await loadFromClient();
-    } catch {
+    } catch (clientErr) {
+      console.warn('[StudentRanking] client fallback failed:', clientErr);
       throw serverErr;
     }
   }

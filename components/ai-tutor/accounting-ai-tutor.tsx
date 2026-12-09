@@ -285,7 +285,7 @@ export function AccountingAiTutorComponent() {
                 className="h-8 gap-1 rounded-[12px] px-2.5 text-xs"
               >
                 <FileSpreadsheet className="h-3 w-3 stroke-[1.5]" />
-                <span>الملخصات والقوانين</span>
+                <span>الملخصات وأوراق العمل</span>
               </Button>
             </Link>
           </div>

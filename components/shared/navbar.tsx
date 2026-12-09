@@ -174,6 +174,7 @@ export function Navbar() {
 
   const secondaryLinks = [
     { href: '/for-companies', label: pick('لأصحاب العمل', 'For Employers') },
+    { href: '/mid-seat', label: pick('قاعتي بالميد', 'My Mid-Exam Hall') },
   ];
 
   const allNavLinks = [...primaryLinks, ...secondaryLinks];

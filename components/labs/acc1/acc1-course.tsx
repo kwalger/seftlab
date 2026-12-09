@@ -68,7 +68,8 @@ export function Acc1Course() {
   const [saveOutcome, setSaveOutcome] = useState<SaveOutcome | null>(null);
   const saving = useRef(false);
 
-  const unlocked = (id: StageId) => id === 1 || stageDone(items, (id - 1) as StageId);
+  // all stages are open: students can start from any chapter
+  const unlocked = (_id: StageId) => true;
   const allDone = ([1, 2, 3, 4] as StageId[]).every((s) => stageDone(items, s));
   const rate = firstTryRate(items);
 
@@ -151,8 +152,8 @@ export function Acc1Course() {
         تعلّم محاسبة 1 من الصفر، خطوة بخطوة
       </h1>
       <p className="mt-2 max-w-3xl text-sm leading-[1.9] text-[#334155] dark:text-[#CBD5E1]">
-        نفس أمثلة وأسئلة ملخصات مدرّس المادة، بس تفاعلية: بتحل، وبتعرف فوراً وين غلطت وليش، مع القاعدة من الملف. كل مرحلة بتفتح
-        لما تخلّص اللي قبلها، وتقدّمك محفوظ على جهازك.
+        نفس أمثلة وأسئلة ملخصات مدرّس المادة، بس تفاعلية: بتحل، وبتعرف فوراً وين غلطت وليش، مع القاعدة من الملف. كل المراحل مفتوحة،
+        ابدأ من وين ما بدك، وتقدّمك محفوظ على جهازك.
       </p>
 
       {(allDone || active === 'result') && completedAt && (
