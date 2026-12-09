@@ -7,8 +7,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { useAppStore } from '@/store/use-app-store';
 import { getCertificateId } from '@/components/shared/certificate-modal';
 import { canvasToBlob, drawAchievementCard, type AchievementCardData } from '@/lib/achievements/draw-card';
-import { findUniversityRank } from '@/lib/achievements/university-ranking';
-import { useUniversityRanking } from '@/lib/achievements/use-university-ranking';
+import { findStudentRank, LAUNCH_UNIVERSITY_AR } from '@/lib/achievements/student-ranking';
+import { useStudentRanking } from '@/lib/achievements/use-student-ranking';
 import { cn } from '@/lib/utils';
 
 export interface AchievementInput {
@@ -37,13 +37,13 @@ export function AchievementCardDialog({
 }) {
   const student = useAppStore((s) => s.currentStudent);
   // re-read the ranking each time the dialog opens so the freshly saved result is counted
-  const ranking = useUniversityRanking(open ? 'open' : 0);
+  const ranking = useStudentRanking(open ? 'open' : 0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [copied, setCopied] = useState(false);
   const [openedAt] = useState(() => new Date().toISOString());
   const [note, setNote] = useState<string | null>(null);
 
-  const uniRow = useMemo(() => findUniversityRank(ranking.rows, student.university), [ranking.rows, student.university]);
+  const myRow = useMemo(() => findStudentRank(ranking.rows, student.username), [ranking.rows, student.username]);
   const verifyUrl = useMemo(() => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://seftlab.com';
     return `${origin}/students/${student.username}`;
@@ -58,7 +58,7 @@ export function AchievementCardDialog({
       scoreLabel: achievement.scoreLabel,
       scoreCaptionAr: achievement.scoreCaptionAr,
       xp: achievement.xp,
-      universityRank: uniRow?.rank ?? null,
+      studentRank: myRow?.rank ?? null,
       dateLabel: new Date(achievement.completedAt ?? openedAt).toLocaleDateString('ar-JO-u-nu-latn', {
         year: 'numeric',
         month: 'long',
@@ -67,7 +67,7 @@ export function AchievementCardDialog({
       verifyId: getCertificateId(student.username, achievement.achievementId),
       verifyUrl: verifyUrl.replace(/^https?:\/\//, ''),
     }),
-    [student, achievement, uniRow, verifyUrl, openedAt]
+    [student, achievement, myRow, verifyUrl, openedAt]
   );
 
   // draw whenever a canvas mounts (desktop dialog and mobile drawer mount different nodes) or the data changes
@@ -134,7 +134,7 @@ export function AchievementCardDialog({
           بطاقة إنجازك
         </DialogTitle>
         <DialogDescription>
-          شاركها مع زملائك. كل إنجاز موثّق يرفع ترتيب جامعتك، وأي حد بيقدر يتحقّق منه من بروفايلك.
+          شاركها مع زملائك. كل إنجاز موثّق بيرفع ترتيبك بين الطلاب، وأي حد بيقدر يتحقّق منه من بروفايلك.
         </DialogDescription>
 
         <canvas
@@ -147,21 +147,21 @@ export function AchievementCardDialog({
         />
 
         <p className="mt-3 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
-          {ranking.status === 'loading' && 'جاري حساب ترتيب جامعتك…'}
+          {ranking.status === 'loading' && 'جاري حساب ترتيبك…'}
           {ranking.status === 'ready' &&
-            (uniRow ? (
+            (myRow ? (
               <>
-                {data.university} الآن بالمرتبة{' '}
-                <bdi dir="ltr" className="font-tabular font-bold text-[#047857] dark:text-[#34D399]">#{uniRow.rank}</bdi>{' '}
-                من بين <bdi dir="ltr" className="font-tabular">{ranking.rows.length}</bdi> جامعة.{' '}
-                <Link href="/leaderboard#universities" className="font-semibold text-[#2F6BFF] underline-offset-2 hover:underline">
+                ترتيبك الآن{' '}
+                <bdi dir="ltr" className="font-tabular font-bold text-[#047857] dark:text-[#34D399]">#{myRow.rank}</bdi>{' '}
+                من بين <bdi dir="ltr" className="font-tabular">{ranking.rows.length}</bdi> طالب في {LAUNCH_UNIVERSITY_AR}.{' '}
+                <Link href="/leaderboard#students" className="font-semibold text-[#2F6BFF] underline-offset-2 hover:underline">
                   شوف الترتيب
                 </Link>
               </>
             ) : (
-              'سجّل الدخول وحدّد جامعتك في البروفايل حتى تنحسب إنجازاتك لجامعتك.'
+              'سجّل الدخول حتى ينحسب إنجازك بقائمة المتصدرين.'
             ))}
-          {ranking.status === 'error' && 'ما قدرنا نجيب ترتيب الجامعات هلّق.'}
+          {ranking.status === 'error' && 'ما قدرنا نجيب الترتيب هلّق.'}
         </p>
 
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">

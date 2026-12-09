@@ -118,7 +118,7 @@ export function ProfileCompletionGate() {
           خطوة وحدة وبتخلص
         </DialogTitle>
         <DialogDescription>
-          اسمك وجامعتك وتخصصك بيظهروا على بطاقات إنجازك، وكل مختبر بتخلّصه بيضيف نقاط لجامعتك.
+          اسمك وجامعتك وتخصصك بيظهروا على بطاقات إنجازك، وكل مختبر بتخلّصه بيرفع ترتيبك بقائمة المتصدرين.
         </DialogDescription>
         <form onSubmit={save} className="mt-4 space-y-3">
           <label className="block text-sm font-semibold text-[#0A1630] dark:text-white">

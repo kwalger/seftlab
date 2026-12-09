@@ -13,7 +13,7 @@ export interface AchievementCardData {
   scoreCaptionAr: string;
   xp: number;
   /** university rank at the time the card was created, if known */
-  universityRank?: number | null;
+  studentRank?: number | null;
   dateLabel: string;
   verifyId: string;
   verifyUrl: string;
@@ -154,7 +154,7 @@ export async function drawAchievementCard(canvas: HTMLCanvasElement, d: Achievem
     { value: d.scoreLabel, label: d.scoreCaptionAr, accent: '#FFFFFF' },
     { value: `+${d.xp}`, label: 'نقطة خبرة XP', accent: '#8FB0FF' },
   ];
-  if (d.universityRank) tiles.push({ value: `#${d.universityRank}`, label: 'ترتيب جامعتك', accent: '#6EE7B7' });
+  if (d.studentRank) tiles.push({ value: `#${d.studentRank}`, label: 'ترتيبك بين الطلاب', accent: '#6EE7B7' });
   const gap = 24;
   const tw = (CARD_W - pad * 2 - gap * (tiles.length - 1)) / tiles.length;
   const th = 190;

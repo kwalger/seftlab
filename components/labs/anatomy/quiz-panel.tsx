@@ -434,7 +434,7 @@ export function QuizPanel({
         {result?.save === 'saved' && answers.length > 0 && correct / answers.length >= 0.8 && (
           <div className="rounded-[14px] border border-[#2F6BFF]/25 bg-[#EEF4FF] p-3.5 dark:bg-[#0F1E3E]">
             <p className="text-sm font-bold text-[#0A1630] dark:text-white">
-              {pick('نتيجة موثّقة بترفع ترتيب جامعتك', 'A verified result that lifts your university')}
+              {pick('نتيجة موثّقة بترفع ترتيبك بين الطلاب', 'A verified result that lifts your rank')}
             </p>
             <button
               type="button"
