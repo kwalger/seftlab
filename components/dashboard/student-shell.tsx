@@ -6,6 +6,7 @@ import {
   FlaskConical,
   GraduationCap,
   ClipboardList,
+  Brain,
   FileSpreadsheet,
   Award,
   ListOrdered,
@@ -80,6 +81,11 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       label: pick('بنك الأسئلة والامتحانات', 'Question & Exam Bank'),
       href: '/student/exam-bank',
       icon: ClipboardList,
+    },
+    {
+      label: pick('الذكاء الدراسي', 'Study AI'),
+      href: '/student/study-ai',
+      icon: Brain,
     },
     {
       label: pick('الملخصات وأوراق العمل', 'Summaries & Worksheets'),

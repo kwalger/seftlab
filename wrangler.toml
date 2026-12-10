@@ -2,3 +2,7 @@ name = "seft-lab"
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".vercel/output/static"
+
+# Workers AI: البحث بالمعنى في «الذكاء الدراسي» (ربط داخلي، ما فيه مفاتيح)
+[ai]
+binding = "AI"

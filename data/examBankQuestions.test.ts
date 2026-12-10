@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EXAM_BANK_QUESTIONS, EXAM_UNITS_CONFIG } from './examBankQuestions';
 
-// مفتاح الإجابة من ورقة الحل (أ. مهند رباح)
+// مفتاح الإجابة من ورقة الحل
 const KEY = ['أ', 'ج', 'د', 'ج', 'د', 'ب', 'ب', 'ج', 'أ', 'أ', 'د', 'أ', 'ج', 'ب', 'أ'];
 
 test('question 1 answers match the instructor key', () => {

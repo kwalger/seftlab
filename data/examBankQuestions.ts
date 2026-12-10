@@ -1,6 +1,6 @@
 /**
  * بنك الأسئلة والامتحانات — محاسبة 1.
- * المصدر: «امتحان مقترح للميد شامل 3 فصول» وإجاباته (أ. مهند رباح).
+ * المصدر: «امتحان مقترح للميد شامل 3 فصول» وإجاباته.
  * الإجابات الصحيحة منقولة من ورقة الحل كما هي؛ كل سؤال مربوط بالفصل اللي بيغطيه.
  */
 export interface ExamOption {
@@ -29,7 +29,7 @@ export interface ExamBankQuestion {
   modelAnswer?: string;
 }
 
-export const EXAM_SOURCE = 'امتحان مقترح للميد شامل 3 فصول · أ. مهند رباح';
+export const EXAM_SOURCE = 'امتحان مقترح للميد شامل 3 فصول';
 
 const UNIT_TITLES: Record<ExamUnit, string> = {
   1: 'الفصل 1: الإطار الفكري للمحاسبة',

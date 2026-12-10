@@ -62,7 +62,7 @@ export default function ExamBankPage() {
       icon: GraduationCap,
       title: 'امتحان الميد',
       desc: 'أوراق امتحانات نصفية من سنوات سابقة بنفس شكلها بالضبط، بمؤقت وظروف قاعة حقيقية.',
-      meta: `${MID_EXAMS.length} أوراق امتحانات · جامعة الزرقاء`,
+      meta: `${MID_EXAMS.length} أوراق امتحانات · سنوات سابقة`,
     },
   ];
 
@@ -71,7 +71,7 @@ export default function ExamBankPage() {
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-[#2F6BFF]">
           <ClipboardList className="h-4 w-4 stroke-[2]" />
-          <span>محاسبة 1 · جامعة الزرقاء</span>
+          <span>محاسبة 1</span>
         </div>
         <h1 className="mt-1 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">بنك الأسئلة والامتحانات</h1>
         <p className="mt-1 text-sm text-[#475569] dark:text-[#94A3B8]">اختار: تدريب على الأسئلة، أو امتحان ميد كامل بظروف حقيقية.</p>

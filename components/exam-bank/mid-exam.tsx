@@ -120,7 +120,7 @@ export function MidExamsSection({ onHome }: { onHome: () => void }) {
         بنك الأسئلة والامتحانات
       </button>
       <div>
-        <p className="text-xs font-bold text-[#2F6BFF]">محاسبة 1 · جامعة الزرقاء · سنوات سابقة</p>
+        <p className="text-xs font-bold text-[#2F6BFF]">محاسبة 1 · سنوات سابقة</p>
         <h1 className="mt-1 text-2xl font-bold text-[#0A1630] sm:text-3xl dark:text-white">امتحان الميد</h1>
         <p className="mt-1 text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
           أوراق امتحانات نصفية حقيقية بنفس شكلها، صفحة بصفحة. بتكتب اسمك، بتضع دائرة على الإجابة، وبتعبّي القيود والقوائم جوّا الورقة.
@@ -145,7 +145,7 @@ export function MidExamsSection({ onHome }: { onHome: () => void }) {
             </span>
             <span className="mt-3 text-lg font-bold text-[#0A1630] dark:text-white">{exam.title}</span>
             <span className="mt-1 text-xs text-[#526077] dark:text-[#94A3B8]">
-              مدرس المادة: {exam.instructor} · {exam.questions.length} أسئلة · {examTotal(exam)} علامة
+              {exam.questions.length} أسئلة · {examTotal(exam)} علامة
             </span>
             {exam.missing && <span className="mt-2 text-[11px] leading-relaxed text-[#B45309]">ملاحظة: {exam.missing}</span>}
             <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#2F6BFF]">
@@ -390,7 +390,6 @@ function PaperPage({ ctx, pageNo, blocks }: { ctx: PaperCtx; pageNo: number; blo
       {pageNo === exam.firstPage && (
         <span className="pointer-events-none absolute left-3 top-2 text-[10px] font-medium text-[#94A3B8]">نسخة تدريبية · SEFT Lab</span>
       )}
-      {!exam.footer.form && <p className="mb-2 text-center text-[12px]">{pageNo}</p>}
       <div className={cn('flex flex-1 flex-col gap-3', boxed && 'border border-black p-3 sm:p-4')}>
         {blocks.map((b, i) => (
           <BlockView key={i} ctx={ctx} b={b} />
@@ -398,15 +397,7 @@ function PaperPage({ ctx, pageNo, blocks }: { ctx: PaperCtx; pageNo: number; blo
       </div>
       <footer className="mt-6 text-[11.5px]">
         {exam.footer.pageOf && <p className="text-center font-bold">Page {pageNo} of {exam.footer.pageOf}</p>}
-        {exam.footer.form ? (
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <span>رقم النموذج: {exam.footer.form}</span>
-            <span>الإصدار: {exam.footer.issue}</span>
-            <span>تاريخ الإصدار: {exam.footer.issueDate}</span>
-          </div>
-        ) : (
-          <p className="text-center">{pageNo}</p>
-        )}
+        {!exam.footer.pageOf && <p className="text-center">{pageNo}</p>}
       </footer>
     </section>
   );
@@ -430,15 +421,6 @@ function BlockView({ ctx, b }: { ctx: PaperCtx; b: Block }) {
             </li>
           ))}
         </ol>
-      );
-    case 'clo':
-      return (
-        <table className="mx-auto border-collapse text-center text-[12px] font-bold">
-          <tbody>
-            <tr>{b.head.map((h, i) => <td key={i} className="border border-black px-3 py-0.5">{h}</td>)}</tr>
-            <tr>{b.vals.map((v, i) => <td key={i} className="border border-black px-3 py-0.5">{v}</td>)}</tr>
-          </tbody>
-        </table>
       );
     case 'table':
       return <DataTable b={b} />;
@@ -537,7 +519,6 @@ function PaperHeader({ ctx }: { ctx: PaperCtx }) {
         {col(h.right, 'text-right')}
         <div className="pt-1 text-center font-bold">
           <Emblem />
-          <p className="mt-1">جامعة الزرقاء</p>
         </div>
         {col(h.left, 'text-right')}
       </div>
@@ -658,18 +639,8 @@ function AnswerTable({ ctx, b }: { ctx: PaperCtx; b: Extract<Block, { t: 'answer
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-center text-[12.5px] font-bold">
         <tbody>
-          {b.outcomes && (
-            <tr>
-              {label(b.labels[0])}
-              {b.outcomes.map((o, i) => (
-                <td key={i} className="border border-black px-1 py-0.5">
-                  {o}
-                </td>
-              ))}
-            </tr>
-          )}
           <tr>
-            {label(b.outcomes ? b.labels[1] : b.labels[0])}
+            {label(b.labels[0])}
             {b.ids.map((_, i) => (
               <td key={i} className="border border-black px-1 py-0.5">
                 {i + 1}
@@ -677,7 +648,7 @@ function AnswerTable({ ctx, b }: { ctx: PaperCtx; b: Extract<Block, { t: 'answer
             ))}
           </tr>
           <tr>
-            {label(b.outcomes ? b.labels[2] : b.labels[1])}
+            {label(b.labels[1])}
             {b.ids.map((id) => {
               const v = a.mcq[id];
               const ok = v !== undefined && v === correctOf(id);
