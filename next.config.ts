@@ -7,6 +7,9 @@ const firebaseProjectId = (
 ).trim();
 
 const nextConfig: NextConfig = {
+  // ملفات *.dev.ts (مثل app/api/dev/blog-store/route.dev.ts) بتشتغل مع next dev بس وما بتنبني للإنتاج
+  pageExtensions:
+    process.env.NODE_ENV === 'development' ? ['dev.ts', 'tsx', 'ts', 'jsx', 'js'] : ['tsx', 'ts', 'jsx', 'js'],
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: {},

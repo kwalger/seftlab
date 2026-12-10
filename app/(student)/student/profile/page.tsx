@@ -436,9 +436,6 @@ export default function StudentProfileEditorPage() {
                   { label: 'المحاسبة المالية والدورة المحاسبية', xp: currentStudent.labXp.accounting },
                   { label: 'إدارة الأعمال وتحليل نقطة التعادل', xp: currentStudent.labXp.management },
                   { label: 'التسويق الرقمي وتكلفة الاستحواذ', xp: currentStudent.labXp.marketing },
-                  ...((currentStudent.labXp.anatomy || 0) > 0
-                    ? [{ label: 'التشريح البشري (Anatomy)', xp: currentStudent.labXp.anatomy }]
-                    : []),
                 ].map((s) => {
                   const pct = Math.min(100, Math.round((s.xp / 500) * 100));
                   return (

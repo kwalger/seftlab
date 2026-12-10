@@ -169,6 +169,7 @@ export function Navbar() {
     { href: '/', label: pick('الرئيسية', 'Home') },
     { href: '/leaderboard', label: pick('المتصدرون', 'Leaderboard') },
     { href: '/impact', label: pick('الأثر التطوعي', 'Impact') },
+    { href: '/blog', label: pick('المدونة', 'Blog') },
     { href: '/about', label: pick('عن المبادرة', 'About') },
   ];
 

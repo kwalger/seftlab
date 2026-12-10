@@ -1516,3 +1516,139 @@ export async function getStudentRankingServer(maxAgeMs = 60_000): Promise<Studen
   studentRankingCache = { rows, at: Date.now() };
   return rows;
 }
+
+/**
+ * Raw `users` docs for the students sitemap (`app/students/sitemap.ts`), which
+ * keeps only public, indexable student profiles. Null when admin is not configured.
+ */
+export async function listUserDocsForSitemapServer(): Promise<
+  Array<{ id: string; data: Record<string, unknown> }> | null
+> {
+  if (!isFirebaseAdminConfigured()) return null;
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  return listFirestoreCollectionRest(projectId, 'users', accessToken);
+}
+
+// ── إحصائيات الزوار: زيادات ذرّية وقراءة دفعة وحدة ─────────────────────────
+
+/** مقطع field path بفايرستور: لو مش اسم بسيط بنحطه بين `backticks`. */
+export function quoteFirestoreFieldSegment(segment: string): string {
+  if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(segment)) return segment;
+  return '`' + segment.replace(/\\/g, '\\\\').replace(/`/g, '\\`') + '`';
+}
+
+/**
+ * بيزيد (أو بينقص) حقول رقمية بعدة مستندات بطلب commit واحد.
+ * المستند بينعمل لحاله إذا مش موجود. كل مستند = كتابة وحدة.
+ */
+export async function incrementFirestoreFieldsServer(
+  collectionName: string,
+  docs: Record<string, Record<string, number>>
+): Promise<void> {
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  const docPrefix = `projects/${projectId}/databases/(default)/documents/${collectionName}`;
+  const writes = Object.entries(docs)
+    .map(([docId, increments]) => {
+      const fieldTransforms = Object.entries(increments)
+        .filter(([, by]) => Number.isFinite(by) && by !== 0)
+        .map(([fieldPath, by]) => ({
+          fieldPath,
+          increment: { integerValue: String(Math.round(by)) },
+        }));
+      if (fieldTransforms.length === 0) return null;
+      return {
+        update: { name: `${docPrefix}/${docId}`, fields: {} },
+        updateMask: { fieldPaths: [] },
+        updateTransforms: fieldTransforms,
+      };
+    })
+    .filter(Boolean);
+  if (writes.length === 0) return;
+
+  const res = await fetch(
+    `${getFirestoreDocumentsBaseUrl(projectId)}:commit`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ writes }),
+    }
+  );
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(
+      `Firestore commit ${collectionName} failed (${res.status}): ${errText.slice(0, 200)}`
+    );
+  }
+}
+
+/** بيقرأ عدة مستندات من نفس المجموعة بطلب batchGet واحد (الناقص بيرجع null). */
+export async function batchGetFirestoreDocsServer(
+  collectionName: string,
+  docIds: string[]
+): Promise<Record<string, Record<string, unknown> | null>> {
+  const out: Record<string, Record<string, unknown> | null> = {};
+  if (docIds.length === 0) return out;
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  const docPrefix = `projects/${projectId}/databases/(default)/documents/${collectionName}`;
+
+  const res = await fetch(
+    `${getFirestoreDocumentsBaseUrl(projectId)}:batchGet`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ documents: docIds.map((id) => `${docPrefix}/${id}`) }),
+    }
+  );
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(
+      `Firestore batchGet ${collectionName} failed (${res.status}): ${errText.slice(0, 200)}`
+    );
+  }
+  const items = (await res.json()) as Array<{
+    found?: FirestoreRestDocument;
+    missing?: string;
+  }>;
+  for (const id of docIds) out[id] = null;
+  for (const item of items) {
+    if (item.found) {
+      const { id, data } = decodeFirestoreDocument(item.found);
+      out[id] = data;
+    }
+  }
+  return out;
+}
+
+// ── مقالات المدونة من المجتمع: قراءة وكتابة مستند واحد وقائمة المجموعة ─────────
+
+export async function getFirestoreDocServer(
+  collectionName: string,
+  docId: string
+): Promise<Record<string, unknown> | null> {
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  const doc = await getFirestoreDocRest(projectId, collectionName, docId, { type: 'bearer', token: accessToken });
+  return doc ? doc.data : null;
+}
+
+/** بيكتب الحقول المعطاة بس (merge). المستند بينعمل إذا مش موجود. */
+export async function setFirestoreDocServer(
+  collectionName: string,
+  docId: string,
+  fields: Record<string, unknown>
+): Promise<void> {
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  await patchFirestoreDocRest(projectId, collectionName, docId, fields, accessToken);
+}
+
+export async function listFirestoreCollectionServer(
+  collectionName: string
+): Promise<Array<{ id: string; data: Record<string, unknown> }>> {
+  const { accessToken, projectId } = await getGoogleAdminAccessToken();
+  return listFirestoreCollectionRest(projectId, collectionName, accessToken);
+}

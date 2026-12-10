@@ -10,6 +10,7 @@ import { SmoothScrollProvider } from '@/components/shared/smooth-scroll-provider
 import { PageTransition } from '@/components/shared/page-transition';
 import { FirebaseAuthSync } from '@/components/providers/firebase-auth-sync';
 import { ProfileCompletionGate } from '@/components/providers/profile-completion-gate';
+import { VisitorBeacon } from '@/components/analytics/visitor-beacon';
 import { getRootJsonLd, safeJsonLdStringify } from '@/lib/seo/json-ld';
 import './globals.css';
 
@@ -160,6 +161,7 @@ export default function RootLayout({
           <SmartPWAInstallBanner />
         </SmoothScrollProvider>
         <LocaleSyncToaster />
+        <VisitorBeacon />
       </body>
     </html>
   );

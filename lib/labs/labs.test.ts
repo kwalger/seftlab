@@ -79,7 +79,6 @@ test('skill calculator maps XP to beginner, intermediate, advanced, and expert l
     marketing: 300,
     management: 350,
     python: 460,
-    anatomy: 0,
   });
   assert.equal(radar.length, 6);
 });

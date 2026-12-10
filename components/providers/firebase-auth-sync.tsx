@@ -14,9 +14,8 @@ import {
   peekPendingAuthRedirect,
   PendingAuthRedirect,
   setClientRoleCookies,
-  syncServerSessionWithFirebaseUser,
 } from '@/lib/auth-client';
-import { ensureFirestoreUserDocument } from '@/lib/client-user-sync';
+import { syncProfileAndSession } from '@/lib/user-sign-in';
 import { useAppStore } from '@/store/use-app-store';
 import { UserRole, UserSession } from '@/types';
 
@@ -89,25 +88,15 @@ export function FirebaseAuthSync() {
         setClientRoleCookies('admin', userEmail);
       }
 
-      const resolved = await ensureFirestoreUserDocument({
-        uid: fbUser.uid,
-        email: userEmail,
+      const { syncRes: syncResult, resolved } = await syncProfileAndSession(fbUser, {
         displayName: pending?.name?.trim() || fbUser.displayName,
         photoURL: fbUser.photoURL,
         role: isSuper ? 'admin' : pending?.role,
         organizationOrUniversity: pending?.organizationOrUniversity,
-        createdAt: fbUser.metadata?.creationTime || undefined,
       });
 
       const resolvedRole: UserRole = isSuper ? 'admin' : resolved.role;
       const finalEmail = resolved.email || userEmail;
-
-      const syncResult = await syncServerSessionWithFirebaseUser(fbUser, {
-        name: resolved.displayName,
-        role: resolvedRole,
-        photoURL: resolved.photoURL || undefined,
-        organizationOrUniversity: resolved.organizationOrUniversity,
-      });
 
       const authoritativeRole: UserRole = isSuper
         ? 'admin'

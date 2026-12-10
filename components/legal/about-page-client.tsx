@@ -18,11 +18,13 @@ import { LegalArticle, LegalShell } from '@/components/legal/legal-shell';
 import {
   FOUNDER_ENGLISH_TITLE,
   FOUNDER_NAME,
+  FOUNDER_NAME_EN,
   FOUNDER_TITLE,
   FounderPortrait,
 } from '@/components/legal/founder-portrait';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
+import { FOUNDER_BIO_AR, FOUNDER_BIO_EN } from '@/lib/founder-profile';
 
 const SEFT_PILLARS = [
   {
@@ -154,7 +156,7 @@ export function AboutPageClient() {
               />
               <div className="mt-3 px-1 pb-1 text-center">
                 <p className="text-sm font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
-                  {pick(FOUNDER_NAME, 'Hassan Abdulrahman Al-Arjan')}
+                  {pick(FOUNDER_NAME, FOUNDER_NAME_EN)}
                 </p>
                 <p className="mt-0.5 text-xs font-medium text-[#2F6BFF]">
                   {pick(FOUNDER_TITLE, 'Founder & Initiative Lead — SEFT Lab')}
@@ -179,7 +181,7 @@ export function AboutPageClient() {
 
             <h2 className="mt-3 text-xl font-semibold text-[#0A1630] sm:text-2xl dark:text-[#FAFBFC]">
               {pick('كلمة مؤسس المبادرة:', 'Founder’s Message:')}{' '}
-              {pick(FOUNDER_NAME, 'Hassan Abdulrahman Al-Arjan')}
+              {pick(FOUNDER_NAME, FOUNDER_NAME_EN)}
             </h2>
 
             <blockquote className="mt-4 rounded-[20px] border-s-4 border-[#2F6BFF] bg-[#FAFBFC] p-4 text-sm leading-[1.9] text-[#334155] sm:p-5 sm:text-base dark:bg-[#070D1F] dark:text-[#CBD5E1]">
@@ -212,6 +214,22 @@ export function AboutPageClient() {
                   )}
                 </p>
               </div>
+            </div>
+
+            <div className="mt-5 rounded-[18px] border border-[#E3E8F0] p-4 dark:border-[#1E325C]">
+              <h3 className="text-sm font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
+                {pick('نبذة عن المؤسس', 'About the founder')}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569] sm:text-sm dark:text-[#CBD5E1]">
+                {pick(FOUNDER_BIO_AR, FOUNDER_BIO_EN)}
+              </p>
+              <Link
+                href="/press"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F6BFF] hover:underline"
+              >
+                <span>{pick('المركز الإعلامي: الصور والشعارات والحقائق الموثقة', 'Press kit: photos, logos and verified facts')}</span>
+                <DirectionArrow className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </div>
@@ -278,7 +296,7 @@ export function AboutPageClient() {
         <p>
           {pick(
             `تُعرَّف منصة SEFT Lab (seftlab.com) بأنها مبادرة تطوعية فردية مجانية في التعليم والتدريب العملي والابتكار أسسها ويمولها ذاتياً ${FOUNDER_NAME} لتوفير بيئة محاكاة وجداول عملية رقمية دون رسوم تدريبية لتحقيق تكافؤ الفرص للطلبة والخريجين.`,
-            'SEFT Lab (seftlab.com) operates as an individual, non-profit, self-funded voluntary initiative led by Hassan Abdulrahman Al-Arjan to deliver free digital simulation labs and promote equal learning opportunities.'
+            `SEFT Lab (seftlab.com) operates as an individual, non-profit, self-funded voluntary initiative led by ${FOUNDER_NAME_EN} to deliver free digital simulation labs and promote equal learning opportunities.`
           )}
         </p>
         <p>

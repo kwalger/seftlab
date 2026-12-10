@@ -23,9 +23,8 @@ import {
   peekPendingAuthRedirect,
   setClientRoleCookies,
   startGoogleAuth,
-  syncServerSessionWithFirebaseUser,
 } from '@/lib/auth-client';
-import { ensureFirestoreUserDocument } from '@/lib/client-user-sync';
+import { syncProfileAndSession } from '@/lib/user-sign-in';
 import { extractSlugFromEmail } from '@/lib/student-profile';
 import { useAppStore } from '@/store/use-app-store';
 import { useAdminStore } from '@/store/use-admin-store';
@@ -141,23 +140,13 @@ export default function LoginPage() {
 
   const completeFirebaseUserSession = useCallback(
     async (user: FirebaseUser, returnToOverride?: string | null) => {
-      const resolved = await ensureFirestoreUserDocument({
-        uid: user.uid,
-        email: user.email,
+      const isSuper = isSuperAdminEmail(user.email);
+      const { syncRes, resolved } = await syncProfileAndSession(user, {
         displayName: user.displayName,
         photoURL: user.photoURL,
-        createdAt: user.metadata?.creationTime || undefined,
+        role: isSuper ? 'admin' : undefined,
       });
-
-      const isSuper = isSuperAdminEmail(resolved.email || user.email);
       const initialRole: UserRole = isSuper ? 'admin' : resolved.role;
-
-      const syncRes = await syncServerSessionWithFirebaseUser(user, {
-        name: resolved.displayName,
-        role: initialRole,
-        photoURL: resolved.photoURL || user.photoURL || undefined,
-        organizationOrUniversity: resolved.organizationOrUniversity,
-      });
 
       if (!syncRes.ok) {
         const msg =

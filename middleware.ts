@@ -24,6 +24,35 @@ function getRequiredRoleForPath(pathname: string): UserRole | null {
   return null;
 }
 
+/**
+ * لما التحقق المحلي يفشل والكوكي موجود: بنسأل /api/auth/me على نفس السيرفر.
+ * على كلاودفلير الـ middleware أحياناً ما بيقرأ SESSION_SECRET مثل باقي الـ API،
+ * فالكوكي السليم كان ينرفض وينرجع الطالب لصفحة الدخول.
+ * التحقق نفسه (توقيع HMAC) بيصير بالـ API، فالأمان ما بيتغيّر.
+ */
+async function verifySessionViaApi(
+  request: NextRequest
+): Promise<{ role: UserRole; email?: string } | null> {
+  try {
+    const res = await fetch(new URL('/api/auth/me', request.url), {
+      headers: { cookie: request.headers.get('cookie') ?? '' },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      authenticated?: boolean;
+      user?: { role?: string; email?: string } | null;
+    };
+    const role = data?.user?.role as UserRole | undefined;
+    if (data?.authenticated && role && VALID_ROLES.includes(role)) {
+      return { role, email: data.user?.email?.toLowerCase().trim() };
+    }
+  } catch (err) {
+    console.warn('[middleware] session fallback failed:', err);
+  }
+  return null;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const requiredRole = getRequiredRoleForPath(pathname);
@@ -105,6 +134,17 @@ export async function middleware(request: NextRequest) {
       }
     } catch {
       hasValidSession = false;
+    }
+  }
+
+  if (!hasValidSession && sessionCookie) {
+    const viaApi = await verifySessionViaApi(request);
+    if (viaApi) {
+      sessionEmail = viaApi.email;
+      sessionRole = isSuperAdminEmail(sessionEmail) ? 'admin' : viaApi.role;
+      hasValidSession = true;
+    } else {
+      console.warn('[middleware] session cookie present but not valid');
     }
   }
 

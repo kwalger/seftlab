@@ -48,12 +48,15 @@ interface StudentProfileClientProps {
   initialUsername: string;
   initialStudent?: StudentTalent | null;
   isSimulatedProfile?: boolean;
+  /** The server found the profile but its owner made it private. */
+  isPrivateProfile?: boolean;
 }
 
 export function StudentProfileClient({
   initialUsername,
   initialStudent,
   isSimulatedProfile = false,
+  isPrivateProfile = false,
 }: StudentProfileClientProps) {
   const {
     allStudents,
@@ -75,14 +78,17 @@ export function StudentProfileClient({
   const [contactOpen, setContactOpen] = useState(false);
   const [failedAvatarSrc, setFailedAvatarSrc] = useState<string | null>(null);
 
-  const localMatch = useMemo(() => {
-    if (!raw) return null;
-    if (
+  const isOwnProfile = Boolean(
+    raw &&
       currentStudent &&
       currentStudent.id !== 'stu-current' &&
       (currentStudent.username.toLowerCase() === normalized ||
         currentStudent.id === raw)
-    ) {
+  );
+
+  const localMatch = useMemo(() => {
+    if (!raw) return null;
+    if (isOwnProfile && currentStudent) {
       return currentStudent;
     }
     return (
@@ -90,10 +96,10 @@ export function StudentProfileClient({
         (s) => s.username.toLowerCase() === normalized || s.id === raw
       ) || null
     );
-  }, [allStudents, currentStudent, normalized, raw]);
+  }, [allStudents, currentStudent, isOwnProfile, normalized, raw]);
 
   useEffect(() => {
-    if (initialStudent) return;
+    if (initialStudent || isPrivateProfile) return;
 
     let cancelled = false;
     findStudentProfileClient(initialUsername)
@@ -111,7 +117,7 @@ export function StudentProfileClient({
     return () => {
       cancelled = true;
     };
-  }, [initialUsername, initialStudent]);
+  }, [initialUsername, initialStudent, isPrivateProfile]);
 
   const firestoreStudent =
     lookupResult?.key === initialUsername ? lookupResult.student : null;
@@ -154,6 +160,38 @@ export function StudentProfileClient({
       message: `مرحباً ${student.fullName}، اطلعنا على نتائجك الموثقة في مختبرات SEFT Lab ونود دعوتك لمقابلة تعارف قصيرة.`,
     });
   }, [student, reset]);
+
+  // Only the owner sees a private profile; everyone else gets a short notice.
+  const isHiddenProfile =
+    !isOwnProfile && (isPrivateProfile || student?.isPublicToCompanies === false);
+
+  if (isHiddenProfile) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="rounded-[20px] border border-[#E3E8F0] bg-white p-8 text-center dark:border-[#1E325C] dark:bg-[#0A1630]">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#2F6BFF]/10 text-[#2F6BFF]">
+            <ShieldCheck className="h-7 w-7 stroke-[1.5]" />
+          </div>
+          <h1 className="text-xl font-semibold text-[#0A1630] sm:text-2xl dark:text-[#FAFBFC]">
+            هذا البروفايل خاص
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#526077] dark:text-[#94A3B8]">
+            اختار صاحب البروفايل إخفاءه عن العموم وجهات العمل. يمكنك تصفح لوحة المتصدرين أو الانتقال إلى المختبرات.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/leaderboard">
+              <Button size="sm">عرض جدول المتصدرين</Button>
+            </Link>
+            <Link href="/labs">
+              <Button variant="outline" size="sm">
+                استكشاف المختبرات
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading && !student) {
     return (

@@ -15,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
         '/unauthorized',
       ],
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/students/sitemap.xml`, `${baseUrl}/blog/sitemap.xml`],
   };
 }

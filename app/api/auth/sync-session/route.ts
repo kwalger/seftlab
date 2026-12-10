@@ -96,6 +96,15 @@ export async function POST(request: NextRequest) {
         slug,
         isSuperAdmin: isSuper,
         syncedToFirestore: syncResult.synced,
+        // الملف كما انحفظ بفايرستور، عشان المتصفح ما يحتاج يقرأه أو يكتبه بنفسه
+        profile: syncResult.synced
+          ? {
+              email: verified.email,
+              displayName: syncResult.displayName || displayName,
+              organizationOrUniversity: syncResult.organizationOrUniversity,
+              photoURL: syncResult.photoURL || '',
+            }
+          : null,
       },
       {
         headers: { 'Cache-Control': 'no-store, max-age=0' },

@@ -24,7 +24,7 @@ test('ranked by verified lab results only; registered students with no results a
     doc('mid', {
       fullName: 'مراد',
       university: 'جامعة الزرقاء',
-      labProgress: { anatomy: { mastered: { 'identify-typed': { a: 1, b: 1 } } } },
+      labProgress: { marketingLab: { 'mkt1-course': { xp: 8 } } },
     }),
   ]);
   assert.deepEqual(

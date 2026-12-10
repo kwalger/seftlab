@@ -1,7 +1,34 @@
 import { StudentTalent } from '@/types';
 import { LabMetadata } from '@/data/mock-data';
+import {
+  FOUNDER_ALTERNATE_NAMES,
+  FOUNDER_AWARDS,
+  FOUNDER_BIO_AR,
+  FOUNDER_BIO_EN,
+  FOUNDER_IMAGE_PATH,
+  FOUNDER_NAME_AR,
+  FOUNDER_NAME_EN,
+  FOUNDER_SAME_AS,
+  FOUNDER_TITLE_AR,
+  INITIATIVE_EXPANSION,
+  INITIATIVE_FOUNDING_DATE,
+  INITIATIVE_NAME_AR,
+  INITIATIVE_NAME_EN,
+  INITIATIVE_PARTNERS,
+  INITIATIVE_SAME_AS,
+} from '@/lib/founder-profile';
+import {
+  getStudentSameAs,
+  getStudentSeoDescription,
+  getStudentShareImage,
+  getStudentTopics,
+} from '@/lib/seo/student-profile-seo';
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://seftlab.com';
+
+export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+export const WEBSITE_ID = `${BASE_URL}/#website`;
+export const FOUNDER_ID = `${BASE_URL}/about#founder`;
 
 export function safeJsonLdStringify(data: unknown): string {
   return JSON.stringify(data)
@@ -10,38 +37,76 @@ export function safeJsonLdStringify(data: unknown): string {
     .replace(/&/g, '\\u0026');
 }
 
+/** The founder as one Person node; every page refers to it by `FOUNDER_ID`. */
+export function getFounderPersonJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: FOUNDER_NAME_AR,
+    alternateName: [FOUNDER_NAME_EN, ...FOUNDER_ALTERNATE_NAMES],
+    givenName: 'حسن',
+    familyName: 'العرجان',
+    jobTitle: FOUNDER_TITLE_AR,
+    description: FOUNDER_BIO_AR,
+    disambiguatingDescription: FOUNDER_BIO_EN,
+    image: {
+      '@type': 'ImageObject',
+      url: `${BASE_URL}${FOUNDER_IMAGE_PATH}`,
+      caption: `${FOUNDER_NAME_AR} (${FOUNDER_NAME_EN})`,
+    },
+    url: `${BASE_URL}/about`,
+    mainEntityOfPage: `${BASE_URL}/about`,
+    worksFor: { '@id': ORGANIZATION_ID },
+    knowsLanguage: ['ar', 'en'],
+    ...(FOUNDER_SAME_AS.length ? { sameAs: FOUNDER_SAME_AS } : {}),
+    ...(FOUNDER_AWARDS.length
+      ? { award: FOUNDER_AWARDS.map((a) => `${a.nameAr} (${a.nameEn}) ${a.year}`) }
+      : {}),
+  };
+}
+
 export function getRootJsonLd() {
   return [
     {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': `${BASE_URL}/#organization`,
-      name: 'مبادرة SEFT Lab التطوعية — Skills, Experience, Future, Training (seftlab.com)',
+      '@type': ['Organization', 'EducationalOrganization'],
+      '@id': ORGANIZATION_ID,
+      name: INITIATIVE_NAME_EN,
+      alternateName: [INITIATIVE_NAME_AR, `SEFT Lab — ${INITIATIVE_EXPANSION}`, 'seftlab.com'],
       url: BASE_URL,
       logo: `${BASE_URL}/pwa-512x512.png`,
       description:
         'مبادرة SEFT Lab التطوعية الفردية المجانية في التعليم والتدريب العملي والابتكار لتمكين طلبة الجامعات والخريجين وسد فجوة التطبيق العملي عبر 4 مختبرات وتصحيح آلي وبروفايل مخرجات أعمال دون أي رسوم.',
-      founder: {
-        '@type': 'Person',
-        name: 'حسن عبدالرحمن العرجان',
-        jobTitle: 'مؤسس مبادرة SEFT Lab التطوعية للتعليم والتدريب العملي',
-        image: `${BASE_URL}/founder-hasan-alarjan.jpg`,
-        url: `${BASE_URL}/about`,
-        sameAs: ['https://ibb.co/qY9QF7wS'],
-      },
+      founder: { '@id': FOUNDER_ID },
+      ...(INITIATIVE_FOUNDING_DATE ? { foundingDate: INITIATIVE_FOUNDING_DATE } : {}),
+      ...(INITIATIVE_SAME_AS.length ? { sameAs: INITIATIVE_SAME_AS } : {}),
+      ...(INITIATIVE_PARTNERS.length
+        ? {
+            memberOf: INITIATIVE_PARTNERS.map((p) => ({
+              '@type': 'Organization',
+              name: p.name,
+              url: p.url,
+            })),
+          }
+        : {}),
+      knowsAbout: ['المحاسبة المالية', 'التسويق الرقمي', 'إدارة الأعمال', 'Python', 'العمل التطوعي'],
+      areaServed: { '@type': 'Country', name: 'Jordan' },
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Amman',
         addressCountry: 'JO',
       },
     },
+    getFounderPersonJsonLd(),
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      '@id': `${BASE_URL}/#website`,
+      '@id': WEBSITE_ID,
       name: 'SEFT Lab — seftlab.com',
       url: BASE_URL,
       inLanguage: 'ar',
+      publisher: { '@id': ORGANIZATION_ID },
       potentialAction: {
         '@type': 'SearchAction',
         target: `${BASE_URL}/labs?q={search_term_string}`,
@@ -49,6 +114,35 @@ export function getRootJsonLd() {
       },
     },
   ];
+}
+
+/** /about: an AboutPage about the initiative, with the founder as a main subject. */
+export function getAboutPageJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${BASE_URL}/about#webpage`,
+    url: `${BASE_URL}/about`,
+    name: `عن مبادرة SEFT Lab ومؤسسها ${FOUNDER_NAME_AR}`,
+    inLanguage: 'ar',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: [{ '@id': ORGANIZATION_ID }, { '@id': FOUNDER_ID }],
+    primaryImageOfPage: `${BASE_URL}${FOUNDER_IMAGE_PATH}`,
+  };
+}
+
+/** /press: the media kit page. */
+export function getPressPageJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${BASE_URL}/press#webpage`,
+    url: `${BASE_URL}/press`,
+    name: 'المركز الإعلامي لمبادرة SEFT Lab',
+    inLanguage: 'ar',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: [{ '@id': ORGANIZATION_ID }, { '@id': FOUNDER_ID }],
+  };
 }
 
 export function getCourseJsonLd(lab: LabMetadata) {
@@ -70,28 +164,38 @@ export function getCourseJsonLd(lab: LabMetadata) {
   };
 }
 
-export function getPersonJsonLd(student: StudentTalent) {
+/**
+ * ProfilePage + Person for a public student profile. Call it only for indexable
+ * profiles (see `getStudentIndexability`). Public profile fields only: no email,
+ * no uid, no city (it is often a default, not something the student entered).
+ */
+export function getStudentProfileJsonLd(student: StudentTalent) {
   if (!student.isPublicToCompanies) return null;
+  const url = `${BASE_URL}/students/${student.username}`;
+  const image = getStudentShareImage(student);
+  const sameAs = getStudentSameAs(student);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: student.fullName,
-    url: `${BASE_URL}/students/${student.username}`,
-    description: student.bio,
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: student.university,
-    },
-    knowsAbout: [
-      student.major,
-      'المحاسبة المالية',
-      'التسويق الرقمي',
-      'إدارة الأعمال',
-      'Python',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: student.city,
+    '@type': 'ProfilePage',
+    '@id': `${url}#profilepage`,
+    url,
+    name: `${student.fullName} — بروفايل الأعمال العملي`,
+    description: getStudentSeoDescription(student),
+    inLanguage: 'ar',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${url}#person`,
+      name: student.fullName,
+      url,
+      ...(image ? { image } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+      affiliation: [
+        { '@type': 'CollegeOrUniversity', name: student.university },
+        { '@id': ORGANIZATION_ID },
+      ],
+      knowsAbout: [student.major, ...getStudentTopics(student)],
+      ...(student.topAchievements.length ? { award: student.topAchievements.slice(0, 5) } : {}),
     },
   };
 }

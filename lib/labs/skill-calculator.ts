@@ -74,18 +74,6 @@ export function generateStudentSkillMetrics(
       score: py.score,
       level: py.level,
     },
-    // Anatomy only appears once the student has earned real XP in it, so business
-    // students never see an "Anatomy: beginner 20%" bar they did not earn.
-    ...((labXp.anatomy || 0) > 0
-      ? [
-          {
-            skillName: 'التشريح البشري (Anatomy)',
-            labId: 'anatomy' as const,
-            score: calculateSkillLevelFromXp(labXp.anatomy).score,
-            level: calculateSkillLevelFromXp(labXp.anatomy).level,
-          },
-        ]
-      : []),
   ];
 }
 

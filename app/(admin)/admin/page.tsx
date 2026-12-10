@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ResponsiveContainer,
@@ -10,20 +10,18 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  BarChart,
-  Bar,
+  AreaChart,
+  Area,
 } from 'recharts';
 import {
-  Activity,
   ArrowUpLeft,
-  ClipboardCheck,
-  MessageSquare,
+  Eye,
   ShieldCheck,
+  UserPlus,
   Users,
 } from 'lucide-react';
+import type { VisitorAnalyticsReport } from '@/lib/analytics/visitor-stats';
 import { useAdminStore } from '@/store/use-admin-store';
-import { useTeacherStore } from '@/store/use-teacher-store';
-import { useAppStore } from '@/store/use-app-store';
 import { useFirestoreUsers } from '@/lib/hooks/use-firestore-users';
 import {
   ChartCard,
@@ -41,13 +39,42 @@ export default function AdminOverviewPage() {
     teacherCount,
     companyCount,
     adminCount,
-    activeUsersCount,
     userGrowthData,
+    newUsersLast30Days,
+    accountCounts,
+    accountCountsError,
   } = useFirestoreUsers();
+  const missingProfiles = accountCounts
+    ? Math.max(0, accountCounts.authUsersCount - accountCounts.firestoreCount)
+    : 0;
 
   const { approvalRequests, auditLogs } = useAdminStore();
-  const { assignments, submissions } = useTeacherStore();
-  const { companyMessages } = useAppStore();
+
+  // أرقام الزوار الحقيقية (نفس مصدر صفحة «زوار الموقع»)
+  const [visitors, setVisitors] = useState<VisitorAnalyticsReport | null>(null);
+  const [visitorsState, setVisitorsState] = useState<'loading' | 'ok' | 'error'>('loading');
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/visit', { cache: 'no-store' })
+      .then((r) => r.json() as Promise<{ ok: boolean; report?: VisitorAnalyticsReport }>)
+      .then((d) => {
+        if (!alive) return;
+        if (d.ok && d.report) {
+          setVisitors(d.report);
+          setVisitorsState('ok');
+        } else setVisitorsState('error');
+      })
+      .catch(() => alive && setVisitorsState('error'));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const visitorValue = (n: number | undefined) =>
+    visitorsState === 'ok' && n !== undefined
+      ? n.toLocaleString('en-US')
+      : visitorsState === 'loading'
+        ? '…'
+        : '—';
 
   const realPendingList = realUsers.filter((u) => u.status === 'بانتظار الموافقة');
   const totalPendingCount = realPendingList.length > 0 ? realPendingList.length : approvalRequests.filter((a) => a.status === 'قيد المراجعة').length;
@@ -59,16 +86,6 @@ export default function AdminOverviewPage() {
     { role: 'إدارة المنصة (أدمن)', count: adminCount },
   ];
 
-  const realLabActivityData = [
-    {
-      lab: 'المحاسبة',
-      sessions: Math.max(submissions.length * 3 + realUsers.length, 1),
-      submissions: submissions.length,
-    },
-    { lab: 'Python', sessions: 0, submissions: 0 },
-    { lab: 'التسويق', sessions: 0, submissions: 0 },
-    { lab: 'الإدارة', sessions: 0, submissions: 0 },
-  ];
 
   return (
     <div>
@@ -93,51 +110,78 @@ export default function AdminOverviewPage() {
         }
       />
 
+      {((!usersLoading && missingProfiles > 0) || accountCountsError) && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
+          <span>
+            {accountCountsError
+              ? `ما قدرنا نقرأ حسابات الدخول من Firebase Auth (${accountCountsError})، فالأرقام تحت من ملفات Firestore بس وممكن تكون أقل من الحقيقي.`
+              : `في ${missingProfiles} حساب دخول بـ Firebase Auth ما إلهم ملف بـ Firestore (حسابات دخول ${accountCounts?.authUsersCount} · ملفات ${accountCounts?.firestoreCount}).`}
+          </span>
+          <Link href="/admin/users" className="font-semibold underline">
+            مزامنة من Firebase Auth
+          </Link>
+        </div>
+      )}
+
       <section aria-label="مؤشرات المنصة الكلية" className="mb-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-[#0A1630] dark:text-[#FAFBFC]">
             مؤشرات الأداء والنمو الفعلية (مباشر من قاعدة البيانات)
           </h2>
           <span className="font-tabular text-xs text-[#526077] dark:text-[#94A3B8]">
-            {usersLoading ? 'جارٍ مزامنة Firestore...' : 'تحديث حي ومباشر'}
+            {usersLoading ? 'جارٍ مزامنة Firestore...' : 'أرقام حقيقية بدون بيانات تجريبية'}
           </span>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <DashboardStatCard
             label="إجمالي المستخدمين المسجلين"
             value={totalCount.toLocaleString('en-US')}
-            changeText="بيانات حقيقية من Firestore"
+            changeText={
+              accountCounts
+                ? `${accountCounts.authUsersCount} حساب دخول · ${accountCounts.firestoreCount} ملف`
+                : 'من ملفات Firestore'
+            }
             subtitle={`${studentCount} طلاب، ${teacherCount} معلمين، ${companyCount} شركات، ${adminCount} إدارة`}
             icon={Users}
           />
           <DashboardStatCard
-            label="المستخدمون النشطون"
-            value={activeUsersCount.toLocaleString('en-US')}
-            changeText="حسابات بحالة نشطة"
-            subtitle={`معدل التفعيل ${totalCount > 0 ? Math.round((activeUsersCount / totalCount) * 100) : 0}%`}
-            icon={Activity}
+            label="تسجيلات جديدة"
+            value={usersLoading ? '…' : newUsersLast30Days.toLocaleString('en-US')}
+            changeText="آخر 30 يوم"
+            changeTone="neutral"
+            subtitle="حسب تاريخ إنشاء الحساب"
+            icon={UserPlus}
           />
-          <DashboardStatCard
-            label="الواجبات العملية المنشورة"
-            value={assignments.length.toLocaleString('en-US')}
-            changeText="واجبات تطبيقية فعلية"
-            subtitle="في مختبر المحاسبة المالية"
-            icon={ClipboardCheck}
-          />
-          <DashboardStatCard
-            label="رسائل التوظيف من الشركات"
-            value={companyMessages.length.toLocaleString('en-US')}
-            changeText="عروض مقابلات وتدريب"
-            subtitle="تواصل مباشر موثق"
-            icon={MessageSquare}
-          />
+          <Link href="/admin/visitors" className="block">
+            <DashboardStatCard
+              label="زوار الموقع اليوم"
+              value={visitorValue(visitors?.ranges.today.visitors)}
+              changeText={`${visitorValue(visitors?.ranges.week.visitors)} آخر 7 أيام`}
+              subtitle={
+                visitorsState === 'error'
+                  ? 'تعذّر تحميل إحصائيات الزوار'
+                  : 'زوار فريدين، بتوقيت عمّان'
+              }
+              icon={Users}
+            />
+          </Link>
+          <Link href="/admin/visitors" className="block">
+            <DashboardStatCard
+              label="مشاهدات الصفحات"
+              value={visitorValue(visitors?.ranges.week.pageViews)}
+              changeText={`ارتداد ${visitorsState === 'ok' && visitors ? visitors.ranges.week.bounceRate : '—'}%`}
+              changeTone="neutral"
+              subtitle="آخر 7 أيام"
+              icon={Eye}
+            />
+          </Link>
         </div>
       </section>
 
       <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <ChartCard
           title="نمو المستخدمين حسب الدور"
-          subtitle="تطور أعداد الحسابات المسجلة فعلياً في قاعدة البيانات"
+          subtitle="عدد الحسابات التراكمي بنهاية كل شهر حسب تاريخ التسجيل"
           className="lg:col-span-7"
         >
           <div className="h-[220px] sm:h-64 w-full" dir="ltr">
@@ -190,47 +234,45 @@ export default function AdminOverviewPage() {
         </ChartCard>
 
         <ChartCard
-          title="نشاط المختبرات وتسليمات الواجبات"
-          subtitle="تسليمات الطلاب الفعلية وجلسات التدريب في المختبرات"
+          title="زوار الموقع آخر 30 يوم"
+          subtitle="زوار فريدين ومشاهدات كل يوم"
           className="lg:col-span-5"
+          action={
+            <Link href="/admin/visitors" className="text-xs font-semibold text-[#2F6BFF] hover:underline">
+              التفاصيل
+            </Link>
+          }
         >
           <div className="h-[220px] sm:h-64 w-full" dir="ltr">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={realLabActivityData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" />
-                <XAxis
-                  dataKey="lab"
-                  tick={{ fontSize: 11, fill: '#526077' }}
-                  axisLine={{ stroke: '#E3E8F0' }}
-                />
-                <YAxis
-                  tick={{ fontSize: 11, fill: '#526077' }}
-                  axisLine={{ stroke: '#E3E8F0' }}
-                  allowDecimals={false}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#0A1630',
-                    border: '1px solid #1E325C',
-                    borderRadius: '10px',
-                    color: '#FAFBFC',
-                    fontSize: '12px',
-                  }}
-                />
-                <Bar
-                  dataKey="sessions"
-                  name="جلسات التدريب"
-                  fill="#2F6BFF"
-                  radius={[4, 4, 0, 0]}
-                />
-                <Bar
-                  dataKey="submissions"
-                  name="تسليمات الواجبات"
-                  fill="#0A1630"
-                  radius={[4, 4, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
+            {visitorsState === 'ok' && visitors ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={visitors.daily.map((d) => ({
+                    ...d,
+                    label: `${Number(d.day.slice(8))}/${Number(d.day.slice(5, 7))}`,
+                  }))}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E3E8F0" />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#526077' }} axisLine={{ stroke: '#E3E8F0' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#526077' }} axisLine={{ stroke: '#E3E8F0' }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#0A1630',
+                      border: '1px solid #1E325C',
+                      borderRadius: '10px',
+                      color: '#FAFBFC',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Area type="monotone" dataKey="pageViews" name="مشاهدات" stroke="#94A3B8" fill="#94A3B8" fillOpacity={0.15} />
+                  <Area type="monotone" dataKey="visitors" name="زوار" stroke="#2F6BFF" fill="#2F6BFF" fillOpacity={0.2} />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-xs text-[#526077] dark:text-[#94A3B8]" dir="rtl">
+                {visitorsState === 'loading' ? 'جارٍ تحميل الزوار...' : 'تعذّر تحميل إحصائيات الزوار.'}
+              </div>
+            )}
           </div>
         </ChartCard>
       </div>

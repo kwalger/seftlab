@@ -41,6 +41,12 @@ export interface SyncServerSessionResult {
   role?: UserRole;
   username?: string;
   syncedToFirestore?: boolean;
+  profile?: {
+    email: string;
+    displayName: string;
+    organizationOrUniversity: string;
+    photoURL: string;
+  } | null;
   error?: string;
 }
 
@@ -327,6 +333,8 @@ export async function syncServerSessionWithFirebaseUser(
       role: data.role as UserRole | undefined,
       username: typeof data.username === 'string' ? data.username : undefined,
       syncedToFirestore: Boolean(data.syncedToFirestore),
+      profile:
+        data.profile && typeof data.profile === 'object' ? data.profile : null,
     };
   } catch (err) {
     console.warn('[AuthClient] sync-session request failed:', err);

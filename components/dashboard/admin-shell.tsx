@@ -3,6 +3,7 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  Newspaper,
   Users,
   ShieldCheck,
   GraduationCap,
@@ -10,6 +11,7 @@ import {
   ClipboardCheck,
   Building2,
   BarChart3,
+  Activity,
   Megaphone,
   Bell,
   FileClock,
@@ -85,6 +87,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       label: pick('التقارير والتحليلات', 'Reports & Analytics'),
       href: '/admin/reports',
       icon: BarChart3,
+    },
+    {
+      label: pick('زوار الموقع', 'Site Visitors'),
+      href: '/admin/visitors',
+      icon: Activity,
+    },
+    {
+      label: pick('مقالات المدونة', 'Blog Posts'),
+      href: '/admin/blog',
+      icon: Newspaper,
     },
     {
       label: pick('الإعلانات', 'Announcements'),

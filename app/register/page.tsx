@@ -32,9 +32,8 @@ import {
   peekPendingAuthRedirect,
   setClientRoleCookies,
   startGoogleAuth,
-  syncServerSessionWithFirebaseUser,
 } from '@/lib/auth-client';
-import { ensureFirestoreUserDocument } from '@/lib/client-user-sync';
+import { syncProfileAndSession } from '@/lib/user-sign-in';
 import { useAppStore } from '@/store/use-app-store';
 import { useKeyboardOffset } from '@/hooks/use-keyboard-offset';
 import { triggerHaptic } from '@/lib/haptics';
@@ -134,23 +133,13 @@ export default function RegisterPage() {
         UNIVERSITIES[0];
       const preferredPhoto = user.photoURL || '';
 
-      const resolved = await ensureFirestoreUserDocument({
-        uid: user.uid,
-        email: userEmail,
+      const { syncRes, resolved } = await syncProfileAndSession(user, {
         displayName: preferredDisplayName,
         photoURL: preferredPhoto,
         role: preferredRole,
         organizationOrUniversity: preferredOrg,
-        createdAt: user.metadata?.creationTime || undefined,
       });
-
       const resolvedRole: UserRole = isSuper ? 'admin' : resolved.role;
-      const syncRes = await syncServerSessionWithFirebaseUser(user, {
-        name: resolved.displayName,
-        role: resolvedRole,
-        photoURL: resolved.photoURL || undefined,
-        organizationOrUniversity: resolved.organizationOrUniversity,
-      });
 
       if (!syncRes.ok) {
         toast.error(
@@ -430,23 +419,13 @@ export default function RegisterPage() {
         displayName: name.trim(),
       }).catch(() => {});
 
-      const resolved = await ensureFirestoreUserDocument({
-        uid: user.uid,
-        email: normalizedEmail,
-        displayName: name.trim(),
-        role,
-        organizationOrUniversity: organizationOrUniversity.trim(),
-        createdAt: user.metadata?.creationTime || undefined,
-      });
-
       const isSuper = isSuperAdminEmail(normalizedEmail);
-      const initialRole: UserRole = isSuper ? 'admin' : resolved.role;
-
-      const syncRes = await syncServerSessionWithFirebaseUser(user, {
-        name: resolved.displayName,
-        role: initialRole,
-        organizationOrUniversity: resolved.organizationOrUniversity,
+      const { syncRes, resolved } = await syncProfileAndSession(user, {
+        displayName: name.trim(),
+        role: isSuper ? 'admin' : role,
+        organizationOrUniversity: organizationOrUniversity.trim(),
       });
+      const initialRole: UserRole = isSuper ? 'admin' : resolved.role;
 
       if (!syncRes.ok) {
         triggerHaptic('error');

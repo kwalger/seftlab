@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FOUNDER_NAME } from '@/components/legal/founder-portrait';
+import { FOUNDER_NAME, FOUNDER_NAME_EN } from '@/components/legal/founder-portrait';
 import { useI18n } from '@/lib/i18n';
 import { LanguageToggleButton } from '@/components/providers/locale-sync';
 import { PWAInstallButton } from '@/components/pwa/pwa-install-button';
@@ -133,6 +133,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/blog"
+                  className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
+                >
+                  {pick('المدونة والشروحات', 'Blog')}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/leaderboard"
                   className="inline-flex min-h-[36px] items-center text-[#FAFBFC]/85 transition-colors hover:text-[#2F6BFF]"
                 >
@@ -237,7 +245,7 @@ export function Footer() {
           <p className="leading-relaxed">
             {pick(
               `مبادرة تطوعية فردية مجانية غير ربحية © 2026 منصة SEFT Lab (seftlab.com) — مؤسس المبادرة: ${FOUNDER_NAME}`,
-              'Free non-profit individual volunteering initiative © 2026 SEFT Lab (seftlab.com) — Founded by Hasan Al-Arjan'
+              `Free non-profit individual volunteering initiative © 2026 SEFT Lab (seftlab.com) — Founded by ${FOUNDER_NAME_EN}`
             )}
           </p>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">

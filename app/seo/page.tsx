@@ -2,16 +2,14 @@ import type { Metadata } from 'next';
 import { LegalArticle, LegalShell } from '@/components/legal/legal-shell';
 import { SeoHubClient } from '@/components/seo/seo-hub-client';
 import { safeJsonLdStringify } from '@/lib/seo/json-ld';
-import {
-  FOUNDER_NAME,
-  FOUNDER_TITLE,
-} from '@/components/legal/founder-portrait';
+import { FOUNDER_NAME } from '@/components/legal/founder-portrait';
 
 const getValidBaseUrl = () => {
   const envUrl = process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL;
   if (envUrl) {
     try {
-      return new URL(envUrl).toString();
+      // no trailing slash, so `${baseUrl}/#organization` matches the root JSON-LD ids
+      return new URL(envUrl).origin;
     } catch {
       // fallback
     }
@@ -56,24 +54,6 @@ export default function SeoHubPage() {
         },
         about: {
           '@id': `${baseUrl}/#organization`,
-        },
-      },
-      {
-        '@type': 'EducationalOrganization',
-        '@id': `${baseUrl}/#organization`,
-        name: 'منصة SEFT Lab — seftlab.com',
-        url: baseUrl,
-        founder: {
-          '@type': 'Person',
-          name: FOUNDER_NAME,
-          jobTitle: FOUNDER_TITLE,
-          image: `${baseUrl}/founder-hasan-alarjan.jpg`,
-          sameAs: ['https://ibb.co/qY9QF7wS'],
-        },
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Amman',
-          addressCountry: 'JO',
         },
       },
       {

@@ -5,9 +5,6 @@
  */
 import { mapFirestoreDocToStudentTalent } from '@/lib/student-profile';
 
-/** Anatomy XP per mastered structure, kept in sync with `XP_PER_MASTERY` in lib/labs/anatomy/quiz.ts. */
-const ANATOMY_XP: Record<string, number> = { 'identify-mcq': 2, 'identify-typed': 4, locate: 3, label: 2 };
-
 export const LAUNCH_UNIVERSITY_AR = 'جامعة الزرقاء';
 
 export interface RankableUser {
@@ -17,7 +14,7 @@ export interface RankableUser {
   isPublicToCompanies?: unknown;
   labProgress?: {
     accountingCycle?: Record<string, { xp?: unknown } | undefined>;
-    anatomy?: { mastered?: Record<string, Record<string, unknown> | undefined> };
+    marketingLab?: Record<string, { xp?: unknown } | undefined>;
   };
 }
 
@@ -55,15 +52,15 @@ export function isLaunchUniversity(raw: unknown): boolean {
 export function verifiedResults(user: RankableUser): { points: number; completions: number } {
   let points = 0;
   let completions = 0;
-  for (const run of Object.values(user.labProgress?.accountingCycle ?? {})) {
+  const runs = [
+    ...Object.values(user.labProgress?.accountingCycle ?? {}),
+    ...Object.values(user.labProgress?.marketingLab ?? {}),
+  ];
+  for (const run of runs) {
     if (!run) continue;
     completions += 1;
     const xp = Number(run.xp);
     if (Number.isFinite(xp) && xp > 0) points += Math.round(xp);
-  }
-  for (const [mode, ids] of Object.entries(user.labProgress?.anatomy?.mastered ?? {})) {
-    if (!ids) continue;
-    points += Object.keys(ids).length * (ANATOMY_XP[mode] ?? 0);
   }
   return { points, completions };
 }

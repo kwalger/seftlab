@@ -230,6 +230,12 @@ function mergeAndSortUsers(
 export function useFirestoreUsers() {
   const [users, setUsers] = useState<LiveFirestoreUser[]>([]);
   const [serverUsersCount, setServerUsersCount] = useState<number | null>(null);
+  // من السيرفر: كم حساب دخول (Firebase Auth) وكم ملف (Firestore users)
+  const [accountCounts, setAccountCounts] = useState<{
+    authUsersCount: number;
+    firestoreCount: number;
+  } | null>(null);
+  const [accountCountsError, setAccountCountsError] = useState<string | null>(null);
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [authUid, setAuthUid] = useState<string | null>(
@@ -314,6 +320,11 @@ export function useFirestoreUsers() {
 
         if (data?.ok && Array.isArray(data.users)) {
           serverState = 'succeeded';
+          setAccountCounts({
+            authUsersCount: typeof data.authUsersCount === 'number' ? data.authUsersCount : 0,
+            firestoreCount: typeof data.firestoreCount === 'number' ? data.firestoreCount : 0,
+          });
+          setAccountCountsError(null);
           currentServerUsersList = data.users;
           const resolvedServerCount = Math.max(
             typeof data.totalCount === 'number' ? data.totalCount : 0,
@@ -329,12 +340,14 @@ export function useFirestoreUsers() {
         }
 
         serverState = 'failed';
+        setAccountCountsError(`/api/admin/users (${res.status})`);
         if (!clientUsersLoaded && latestClientError) {
           setError(latestClientError);
           setHasLoadedOnce(true);
           setCompletedTick(refreshTick);
         }
       } catch {
+        if (isMounted) setAccountCountsError('/api/admin/users (network)');
         if (!isMounted) return;
         serverState = 'failed';
         if (!clientUsersLoaded && latestClientError) {
@@ -448,42 +461,28 @@ export function useFirestoreUsers() {
     [users]
   );
 
-  // Dynamic Growth Chart based on real users
+  // منحنى النمو الحقيقي: عدد الحسابات التراكمي بنهاية كل شهر حسب تاريخ التسجيل.
+  // الحسابات اللي ما إلها تاريخ تسجيل بتنحسب من أول الفترة.
   const userGrowthData = useMemo(() => {
     const now = new Date();
-    const currentMonthIdx = now.getMonth();
-    const months: {
-      month: string;
-      students: number;
-      teachers: number;
-      companies: number;
-    }[] = [];
-
-    for (let i = 5; i >= 0; i--) {
-      const targetIdx = (currentMonthIdx - i + 12) % 12;
-      const mName = AR_MONTH_NAMES[targetIdx];
-      months.push({
-        month: mName,
-        students: 0,
-        teachers: 0,
-        companies: 0,
-      });
-    }
-
-    const totalS = studentCount;
-    const totalT = teacherCount;
-    const totalC = companyCount;
-
-    return months.map((m, idx) => {
-      const factor = (idx + 1) / months.length;
+    return Array.from({ length: 6 }, (_, idx) => {
+      const i = 5 - idx;
+      const monthEnd = new Date(now.getFullYear(), now.getMonth() - i + 1, 1).getTime();
+      const upTo = users.filter((u) => u.createdAtMs < monthEnd);
+      const monthIdx = (now.getMonth() - i + 12) % 12;
       return {
-        month: m.month,
-        students: Math.round(totalS * factor),
-        teachers: Math.round(totalT * factor),
-        companies: Math.round(totalC * factor),
+        month: AR_MONTH_NAMES[monthIdx],
+        students: upTo.filter((u) => u.role === 'student').length,
+        teachers: upTo.filter((u) => u.role === 'teacher').length,
+        companies: upTo.filter((u) => u.role === 'company').length,
       };
     });
-  }, [studentCount, teacherCount, companyCount]);
+  }, [users]);
+
+  const newUsersLast30Days = useMemo(() => {
+    const since = new Date().getTime() - 30 * 86_400_000;
+    return users.filter((u) => u.createdAtMs >= since).length;
+  }, [users]);
 
   return {
     users,
@@ -500,5 +499,8 @@ export function useFirestoreUsers() {
     activeUsersCount,
     pendingUsersCount,
     userGrowthData,
+    newUsersLast30Days,
+    accountCounts,
+    accountCountsError,
   };
 }

@@ -5,10 +5,15 @@ import { StudentProfileClient } from '@/components/students/student-profile-clie
 import { findStudentProfileServer } from '@/lib/firebase-admin';
 import { normalizeStudentIdentifier } from '@/lib/student-profile';
 import {
-  getPersonJsonLd,
+  getStudentProfileJsonLd,
   getBreadcrumbJsonLd,
   safeJsonLdStringify,
 } from '@/lib/seo/json-ld';
+import {
+  getStudentIndexability,
+  getStudentSeoDescription,
+  getStudentShareImage,
+} from '@/lib/seo/student-profile-seo';
 import { StudentTalent } from '@/types';
 
 export const runtime = 'edge';
@@ -39,10 +44,12 @@ const resolveStudentServer = cache(
   }
 );
 
+const NOINDEX = { index: false, follow: true } as const;
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { username } = await params;
   const { raw } = normalizeStudentIdentifier(username);
-  const { student } = await resolveStudentServer(username);
+  const { student, isSimulated } = await resolveStudentServer(username);
 
   if (!student) {
     return {
@@ -52,19 +59,52 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/students/${encodeURIComponent(raw)}`,
       },
+      robots: NOINDEX,
     };
   }
 
+  const indexability = getStudentIndexability(student, isSimulated);
+  const canonical = `/students/${student.username}`;
+
+  // A private profile never puts the student's name in titles or previews.
+  if (indexability === 'private') {
+    return {
+      title: 'بروفايل خاص',
+      description: 'هذا البروفايل خاص ولا يظهر للعموم بطلب من صاحبه.',
+      alternates: { canonical },
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = getStudentSeoDescription(student);
+  const title =
+    indexability === 'demo'
+      ? `${student.fullName} (بروفايل توضيحي)`
+      : `${student.fullName} — بروفايل الأعمال العملي`;
+  const image = getStudentShareImage(student);
+  // Setting openGraph here replaces the inherited one, so without a photo name the
+  // site-wide card (app/opengraph-image.tsx) explicitly.
+  const images = [image ? { url: image, alt: student.fullName } : { url: '/opengraph-image' }];
+
   return {
-    title: student.fullName,
-    description: `بروفايل الأعمال العملي لـ ${student.fullName} (${student.major} - ${student.university}) في SEFT Lab: مخرجات عملية ومهارات موثقة في المختبرات الأربعة.`,
-    alternates: {
-      canonical: `/students/${student.username}`,
-    },
+    title,
+    description,
+    alternates: { canonical },
+    ...(indexability === 'indexable' ? {} : { robots: NOINDEX }),
     openGraph: {
-      title: `SEFT Lab - ${student.fullName}`,
-      description: `بروفايل الأعمال العملي لـ ${student.fullName} (${student.major} - ${student.university}) في SEFT Lab: مخرجات عملية ومهارات موثقة في المختبرات الأربعة.`,
+      title: `SEFT Lab - ${title}`,
+      description,
       type: 'profile',
+      url: canonical,
+      siteName: 'SEFT Lab',
+      locale: 'ar_JO',
+      images,
+    },
+    twitter: {
+      card: image ? 'summary' : 'summary_large_image',
+      title: `SEFT Lab - ${title}`,
+      description,
+      ...(image ? { images: [image] } : {}),
     },
   };
 }
@@ -74,12 +114,16 @@ export default async function StudentPublicProfilePage({ params }: PageProps) {
   const { raw } = normalizeStudentIdentifier(username);
   const { student, isSimulated } = await resolveStudentServer(username);
 
-  const personJsonLd = student ? getPersonJsonLd(student) : null;
+  const indexability = student ? getStudentIndexability(student, isSimulated) : null;
+  const isPrivate = indexability === 'private';
+  // Structured data only for real profiles that Google may index.
+  const profileJsonLd =
+    student && indexability === 'indexable' ? getStudentProfileJsonLd(student) : null;
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: 'الرئيسية', path: '/' },
     { name: 'المتصدرون', path: '/leaderboard' },
     {
-      name: student ? student.fullName : raw || 'ملف الطالب',
+      name: student && !isPrivate ? student.fullName : 'ملف الطالب',
       path: student ? `/students/${student.username}` : `/students/${encodeURIComponent(raw)}`,
     },
   ]);
@@ -90,14 +134,16 @@ export default async function StudentPublicProfilePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: safeJsonLdStringify(
-            personJsonLd ? [breadcrumbJsonLd, personJsonLd] : [breadcrumbJsonLd]
+            profileJsonLd ? [breadcrumbJsonLd, profileJsonLd] : [breadcrumbJsonLd]
           ),
         }}
       />
       <StudentProfileClient
         initialUsername={raw}
-        initialStudent={student}
+        // A private profile's data is never sent to the browser from the server.
+        initialStudent={isPrivate ? null : student}
         isSimulatedProfile={isSimulated}
+        isPrivateProfile={isPrivate}
       />
     </>
   );

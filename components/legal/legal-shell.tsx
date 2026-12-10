@@ -17,20 +17,21 @@ import { cn } from '@/lib/utils';
 import {
   FOUNDER_ENGLISH_TITLE,
   FOUNDER_NAME,
+  FOUNDER_NAME_EN,
   FOUNDER_TITLE,
   FounderPortrait,
 } from '@/components/legal/founder-portrait';
 import { useI18n } from '@/lib/i18n';
 
 export interface LegalNavItem {
-  href: '/impact' | '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
+  href: '/impact' | '/about' | '/press' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
   label: string;
 }
 
 const DEFAULT_JURISDICTION_AR = 'المملكة الأردنية الهاشمية — اختصاص محاكم عمّان';
 
 interface LegalShellProps {
-  activePath: '/impact' | '/about' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
+  activePath: '/impact' | '/about' | '/press' | '/privacy' | '/terms' | '/disclaimer' | '/seo';
   title: string;
   subtitle: string;
   documentCode: string;
@@ -55,6 +56,7 @@ export function LegalShell({
   const navItems: LegalNavItem[] = [
     { href: '/impact', label: pick('الأثر المجتمعي', 'Community Impact') },
     { href: '/about', label: pick('عن المنصة والمؤسس', 'About & Founder') },
+    { href: '/press', label: pick('المركز الإعلامي', 'Press Kit') },
     { href: '/privacy', label: pick('سياسة الخصوصية', 'Privacy Policy') },
     { href: '/terms', label: pick('الشروط والأحكام', 'Terms & Conditions') },
     { href: '/disclaimer', label: pick('إخلاء المسؤولية', 'Disclaimer') },
@@ -185,7 +187,7 @@ export function LegalShell({
                 {pick('الاعتماد والإشراف العام للمبادرة', 'Initiative Governance & Oversight')}
               </span>
               <h2 className="mt-0.5 text-base font-semibold text-[#0A1630] sm:text-lg dark:text-[#FAFBFC]">
-                {pick(FOUNDER_NAME, 'Hassan Abdulrahman Al-Arjan')}
+                {pick(FOUNDER_NAME, FOUNDER_NAME_EN)}
               </h2>
               <p className="text-xs font-medium text-[#64748B] sm:text-sm dark:text-[#94A3B8]">
                 {pick(FOUNDER_TITLE, 'Founder & Initiative Lead — SEFT Lab')}

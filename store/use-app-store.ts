@@ -103,7 +103,6 @@ export const INITIAL_STUDENT_STATE: StudentTalent = {
     marketing: 0,
     management: 0,
     python: 0,
-    anatomy: 0,
   },
   totalXp: 0,
   earnedBadges: [],
@@ -183,8 +182,7 @@ export const useAppStore = create<AppState>()(
             nextLabXp.accounting +
             nextLabXp.marketing +
             nextLabXp.management +
-            nextLabXp.python +
-            (nextLabXp.anatomy || 0);
+            nextLabXp.python;
 
           const nextAchievements = achievementNote
             ? [

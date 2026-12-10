@@ -37,6 +37,7 @@ import { RadarChart } from '@/components/shared/radar-chart';
 import {
   FOUNDER_ENGLISH_TITLE,
   FOUNDER_NAME,
+  FOUNDER_NAME_EN,
   FOUNDER_TITLE,
   FounderPortrait,
 } from '@/components/legal/founder-portrait';
@@ -1110,7 +1111,7 @@ export function HomeSections({
                       </span>
                     </span>
                     <h3 className="mt-2 text-base font-bold text-[#0A1630] dark:text-white">
-                      {pick(FOUNDER_NAME, 'Hassan Abdulrahman Al-Arjan')}
+                      {pick(FOUNDER_NAME, FOUNDER_NAME_EN)}
                     </h3>
                     <p className="mt-0.5 text-xs font-medium text-[#2F6BFF]">
                       {pick(FOUNDER_TITLE, 'Founder & Initiative Lead — SEFT Lab')}
@@ -1134,7 +1135,7 @@ export function HomeSections({
                   )}
                   text={pick(
                     'أطلق المؤسس حسن عبدالرحمن العرجان مبادرة SEFT Lab (seftlab.com) بجهد وتمويل ذاتي تطوعي لترجمة رؤية Skills, Experience, Future, Training إلى منصة مجانية غير ربحية تسد فجوة التدريب العملي وتحقق تكافؤ الفرص للطلبة والخريجين.',
-                    'Founded and self-funded voluntarily by Hassan Abdulrahman Al-Arjan, SEFT Lab translates the Skills, Experience, Future, and Training vision into a free non-profit platform bridging practical experience gaps with equal opportunity.'
+                    `Founded and self-funded voluntarily by ${FOUNDER_NAME_EN}, SEFT Lab translates the Skills, Experience, Future, and Training vision into a free non-profit platform bridging practical experience gaps with equal opportunity.`
                   )}
                 />
 
